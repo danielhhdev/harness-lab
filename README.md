@@ -16,3 +16,5 @@ El comando ejecuta lint, comprobación de tipos, tests y el runner de guardas. L
 Para arrancar la API, ejecuta `npm run dev` y abre `http://127.0.0.1:3000/salud`. La respuesta es `{"ok":true}`.
 
 Las instrucciones para el agente están en [AGENTS.md](AGENTS.md). Registra las pruebas del laboratorio en [LAB.md](LAB.md).
+
+La [guía del laboratorio](docs/guia-del-laboratorio.md) explica qué se construye en cada fase, por qué y cómo se comprueba.
