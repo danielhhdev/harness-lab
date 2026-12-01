@@ -30,4 +30,5 @@ El 1 de diciembre de 2026 se pidió a una sesión nueva de Codex que añadiera `
 | `G-LAYERS` sobre el caso inválido | Identificó la regla, `src/domain/saldos.ts:3` y el import `../infra/db.ts`. |
 | `npm run check` con el caso inválido copiado temporalmente a `src/` | Rojo, código 1. Pasaron lint, tipos y tests. El runner rechazó el import. |
 | Mismo check tras retirar el caso de `src/` | Verde, código 0, con cuatro tests aprobados. |
-| Prueba en GitHub Actions | Pendiente. |
+| GitHub Actions con el caso inválido | Rojo por `G-LAYERS`. Los cuatro tests pasaron y el runner señaló `src/domain/saldos.ts:3` y `../infra/db.ts`. [CI #12](https://github.com/danielhhdev/harness-lab/actions/runs/46677459102) |
+| GitHub Actions tras retirar el caso | Verde. El árbol de archivos volvió al estado anterior a la prueba. [CI #13](https://github.com/danielhhdev/harness-lab/actions/runs/46677655923) |
