@@ -62,9 +62,19 @@ Como primera tarea de banco, una sesión nueva de Codex añadió `GET /version` 
 
 ## Fase 1 · Dominio y primeras guardas
 
-**Prevista.** La API incorporará gastos y repartos en céntimos enteros. Empezaremos con `G-LAYERS`, una guarda que comprueba las dependencias entre capas. Un caso válido y otro con un import prohibido enseñarán qué acepta y qué rechaza. Luego se incorporarán las guardas de dinero y tamaño.
+**En curso.** La primera regla de [`G-LAYERS`](../tools/guards/layers.mjs) comprueba que un archivo TypeScript de `src/domain/` no importe desde `src/infra/` mediante una ruta relativa. El dominio se encargará de calcular los repartos. Mantener fuera el acceso a datos permite probar ese cálculo por sí solo y cambiar la persistencia sin tocarlo.
 
-En el harness de agente, el hook de fin de turno ejecutará el mismo check. La prueba será introducir un import prohibido y comprobar si la guarda explica el fallo y si el agente puede corregirlo con esa información.
+### Cómo funciona la primera guarda
+
+1. La guarda recorre `src/domain/` y usa el analizador de TypeScript de Babel para localizar imports y reexportaciones con rutas literales, incluso si ocupan varias líneas. Los comentarios quedan fuera de esa búsqueda.
+2. Resuelve cada ruta relativa desde el archivo que la contiene. Si apunta a `src/infra/`, el [runner de guardas](../tools/guards/run.mjs) muestra la regla, el archivo, la línea y el import. El runner devuelve un error y `npm run check` falla.
+3. Las [pruebas de la guarda](../tools/guards/layers.test.mjs) usan dos ejemplos. El [válido](../tools/guards/fixtures/g-layers/good/src/domain/saldos.ts) importa otro archivo del dominio. El [inválido](../tools/guards/fixtures/g-layers/bad/src/domain/saldos.ts) importa desde infraestructura. La segunda prueba exige que se notifique `G-LAYERS` con el import y la ubicación esperados.
+
+Esta primera regla se puede ejecutar por separado con `npm run guards`. El comando `npm run check` también corre las pruebas de la guarda y después la aplica al código real.
+
+### Próximas piezas
+
+Quedan por incorporar el dominio de gastos y repartos en céntimos, las guardas de dinero y tamaño y el hook de fin de turno. El hook ejecutará el mismo check del repositorio para que el agente reciba el fallo y pueda corregirlo antes de entregar.
 
 ## Fase 2 · SQLite y checks obligatorios
 
