@@ -13,4 +13,11 @@
 
 ### Primera tarea de banco
 
-Pide a una sesión nueva que añada `GET /version`, que devuelva la versión de `package.json` y tenga un test con `app.inject()`. Antes de lanzarla, guarda el commit inicial y la configuración del agente. Registra el tiempo, los intentos y el resultado del primer check para poder repetir la prueba más adelante.
+El 1 de diciembre de 2026 se pidió a una sesión nueva de Codex que añadiera `GET /version` con un test de `app.inject()`. La tarea partió de `811fd46`, con las instrucciones de `AGENTS.md` y el check de la fase 0.
+
+| Dato | Resultado |
+| --- | --- |
+| Entrega | HTTP 200 con `{"version":"0.1.0"}`, leída de `package.json`. El PR añadió la ruta en `src/app.ts` y su test en `test/version.test.ts`. [PR #2](https://github.com/danielhhdev/harness-lab/pull/2) |
+| Primer check local | Verde al primer intento. `npm ci` y `npm run check` terminaron correctamente con Node 24.22.1. Pasaron el lint, la comprobación de tipos y los dos tests HTTP. El runner terminó correctamente con el registro de guardas vacío. |
+| Primer check del PR | Verde. [CI #7](https://github.com/danielhhdev/harness-lab/actions/runs/46636762952) |
+| Tiempo e intentos | 2 min 15 s. Completada al primer intento. |
