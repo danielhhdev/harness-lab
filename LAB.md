@@ -21,3 +21,14 @@ El 1 de diciembre de 2026 se pidió a una sesión nueva de Codex que añadiera `
 | Primer check local | Verde al primer intento. `npm ci` y `npm run check` terminaron correctamente con Node 24.22.1. Pasaron el lint, la comprobación de tipos y los dos tests HTTP. El runner terminó correctamente con el registro de guardas vacío. |
 | Primer check del PR | Verde. [CI #7](https://github.com/danielhhdev/harness-lab/actions/runs/46636762952) |
 | Tiempo e intentos | 2 min 15 s. Completada al primer intento. |
+
+## Fase 1 · Dominio y primeras guardas
+
+| Prueba | Resultado |
+| --- | --- |
+| `G-LAYERS` sobre el caso válido | Aceptó un import dentro del dominio y el comentario que mostraba un import prohibido. |
+| `G-LAYERS` sobre el caso inválido | Identificó la regla, `src/domain/saldos.ts:3` y el import `../infra/db.ts`. |
+| `npm run check` con el caso inválido copiado temporalmente a `src/` | Rojo, código 1. Pasaron lint, tipos y tests. El runner rechazó el import. |
+| Mismo check tras retirar el caso de `src/` | Verde, código 0, con cuatro tests aprobados. |
+| GitHub Actions con el caso inválido | Rojo por `G-LAYERS`. Los cuatro tests pasaron y el runner señaló `src/domain/saldos.ts:3` y `../infra/db.ts`. [CI #12](https://github.com/danielhhdev/harness-lab/actions/runs/46677459102) |
+| GitHub Actions tras retirar el caso | Verde. El árbol de archivos volvió al estado anterior a la prueba. [CI #13](https://github.com/danielhhdev/harness-lab/actions/runs/46677655923) |
