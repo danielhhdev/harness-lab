@@ -8,8 +8,8 @@
 | `npm run check` con el test de `GET /salud` esperando 200 | Verde, código de salida 0 |
 | Mismo check con el test esperando 201 | Rojo, código de salida 1. La API devolvió 200 |
 | Mismo check tras restaurar la aserción a 200 | Verde, código de salida 0 |
-| Check rojo en el pull request | Pendiente. Añadir enlace a la ejecución de GitHub Actions |
-| Check verde tras restaurar el test | Pendiente. Añadir enlace a la ejecución de GitHub Actions |
+| Check rojo en el pull request | [CI #2 · fallo esperado al exigir HTTP 201](https://github.com/danielhhdev/harness-lab/actions/runs/46633466435) |
+| Check verde tras restaurar el test | [CI #3 · correcto al volver a exigir HTTP 200](https://github.com/danielhhdev/harness-lab/actions/runs/46633737575) |
 
 ### Primera tarea de banco
 
