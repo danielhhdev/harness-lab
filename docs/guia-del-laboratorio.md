@@ -56,7 +56,9 @@ flowchart LR
 2. Se cambió solo la expectativa del test a HTTP 201. La API devolvió 200 y Vitest hizo fallar el check. [Ejecución roja en Actions](https://github.com/danielhhdev/harness-lab/actions/runs/46633466435)
 3. Se restauró la expectativa a HTTP 200 y el check pasó de nuevo. [Ejecución verde en Actions](https://github.com/danielhhdev/harness-lab/actions/runs/46633737575)
 
-Esta prueba demuestra que el circuito detecta un fallo de comportamiento en la API y que el resultado llega al PR. Queda por hacer la primera tarea de banco, `GET /version`, desde una sesión nueva. Servirá para registrar tiempo, intentos y resultado del primer check antes de comparar configuraciones del agente.
+Esta prueba demuestra que el circuito detecta un fallo de comportamiento en la API y que el resultado llega al PR.
+
+Como primera tarea de banco, una sesión nueva de Codex añadió `GET /version` y su test en dos archivos. Tardó **2 min 15 s** y pasó al primer intento tanto el check local como el del PR. El [diario del laboratorio](../LAB.md) recoge el commit de partida y los resultados para compararlos con ejecuciones posteriores. [PR #2](https://github.com/danielhhdev/harness-lab/pull/2) · [CI #7](https://github.com/danielhhdev/harness-lab/actions/runs/46636762952)
 
 ## Fase 1 · Dominio y primeras guardas
 
