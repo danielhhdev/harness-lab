@@ -1,12 +1,16 @@
 # Harness Engineering — Volumen 07: AI Software Factory
 
-> Harness Lab · Edición 1.0 · 12 de diciembre de 2026
+> Harness Lab · Edición 2.0 · 13 de diciembre de 2026
+
+[Ruta de estudio](../README.md) · [PDF](Harness_Engineering_Volumen_07_AI_Software_Factory.pdf) · [Unidad 08](../v2/08.md) · [Repaso](../../auditoria-formacion/repaso-07.md) · [Laboratorio ZIP](Harness_Engineering_Volumen_07_Laboratorio.zip)
+
+**Cómo utilizar esta edición.** Escribe una primera respuesta a la pregunta de cada capítulo. Busca después el caso resuelto y contrasta tu criterio con el de la práctica. [Guía de ejecución](../v2/practicas/README.md) · [Cuaderno](../v2/cuaderno.md).
 
 ## Guía de estudio
 
 Una fábrica de software agéntica no nace al conectar cinco agentes a un repositorio. Nace al convertir una intención de negocio en un proceso de ingeniería repetible, auditable y capaz de entregar cambios verificables. En ese proceso, los agentes aportan capacidad de análisis y ejecución; la plataforma conserva la autoridad sobre el estado, los permisos, los presupuestos y las decisiones de integración. Una fábrica puede utilizar un único agente y seguir siendo una fábrica; un equipo de veinte agentes puede no serlo.
 
-Los seis primeros volúmenes aportan los fundamentos: runtime y loop, patrones de coordinación, harness de repositorio, evaluación y seguridad, y selección tecnológica. Aquí se ensamblan esas piezas. El volumen 8 llevará esta arquitectura a prácticas más extensas. En este volumen se incluye un laboratorio autónomo, sin API de modelos, que demuestra la lógica de control entre fases y la separación de autoría, verificación e integración.
+Los seis primeros volúmenes aportan los fundamentos: runtime y loop, patrones de coordinación, harness de repositorio, evaluación y seguridad, y selección tecnológica. Aquí se ensamblan esas piezas. La [defensa final](../v2/reto/README.md) integra los siete volúmenes con un cambio verificable de Cuentas claras. En este volumen se incluye un laboratorio autónomo, sin API de modelos, que demuestra la lógica de control entre fases y la separación de autoría, verificación e integración.
 
 **Objetivos.** Al terminar podrás dibujar una arquitectura de referencia, definir contratos de tareas y evidencias, diseñar una cadena de desarrollo y otra de migración, decidir dónde situar las puertas de calidad y las aprobaciones, gestionar la recuperación y los presupuestos, y estimar el valor económico de una fábrica sin confundir generación de código con software aceptado.
 
@@ -35,17 +39,24 @@ k --> c
 
 ## Índice de capítulos
 
-- 32. Arquitectura de una AI Software Factory.
-- 33. Ciclo de vida y workflows de desarrollo.
-- 34. Integración de harnesses y operación a escala.
-- 35. Aplicaciones empresariales, adopción y retorno.
-- Anexos: casos integrados, laboratorio ejecutable, autoevaluación, glosario y bibliografía.
+- [32. Arquitectura de una AI Software Factory](#32-arquitectura-de-una-ai-software-factory)
+- [33. Ciclo de vida y workflows de desarrollo](#33-ciclo-de-vida-y-workflows-de-desarrollo)
+- [34. Integración de harnesses y operación a escala](#34-integración-de-harnesses-y-operación-a-escala)
+- [35. Aplicaciones empresariales, adopción y retorno](#35-aplicaciones-empresariales-adopción-y-retorno)
+- [Anexo A. Caso integrado: de Cuentas claras a una fábrica mínima](#anexo-a-caso-integrado-de-cuentas-claras-a-una-fábrica-mínima)
+- [Anexo B. Laboratorio ejecutable: mini Software Factory](#anexo-b-laboratorio-ejecutable-mini-software-factory)
+- [Anexo C. Caso de arquitectura empresarial: migrar una aplicación Java/JSP](#anexo-c-caso-de-arquitectura-empresarial-migrar-una-aplicación-javajsp)
+- [Anexo D. Autoevaluación con soluciones razonadas](#anexo-d-autoevaluación-con-soluciones-razonadas)
+- [Anexo E. Glosario técnico](#anexo-e-glosario-técnico)
+- [Bibliografía y referencias](#bibliografía-y-referencias)
 
 # 32. Arquitectura de una AI Software Factory
 
+**Cinco agentes dejan informes en una carpeta compartida. Tras un reinicio, ¿quién puede determinar si aún corresponde integrar?** [Unidad 08](../v2/08.md) · [Caso resuelto](#caso-32)
+
 ## 32.1. Qué es una AI Software Factory
 
-En este manual, una AI Software Factory es una capacidad de ingeniería que transforma entradas de trabajo —historias, defectos, especificaciones, objetivos de migración— en entregables de software mediante procesos versionados en los que participan agentes de IA, automatización convencional y personas. La palabra fábrica alude a la repetibilidad de la cadena, no a fabricar todo de forma automática. El producto puede ser un PR, un informe de discovery, un conjunto de pruebas, una migración validada o un paquete desplegable; el contrato de entrada determina qué se considera terminado.
+Una **AI Software Factory** establece un proceso repetible para convertir un encargo en un resultado verificable. Combina agentes, programas convencionales y decisiones humanas mediante reglas versionadas. El primer paso es definir la entrega. Para una petición de análisis podría bastar un inventario con evidencias. Una migración puede exigir demostrar equivalencia funcional y obtener una aprobación. Una PR preparada para revisión y un despliegue confirmado corresponden a contratos de cierre distintos.
 
 El concepto conecta con platform engineering: una plataforma ofrece caminos preferentes y servicios compartidos para que equipos distintos no reinventen sus mecanismos de ejecución y entrega. La diferencia es que ahora la plataforma debe prestar esos servicios también a actores no deterministas. Un agente puede leer instrucciones de manera incorrecta, elegir herramientas diferentes en dos ejecuciones o producir una solución plausible que no preserve un requisito. Por eso se necesita una infraestructura que traduzca esas acciones en resultados inspeccionables.
 
@@ -115,6 +126,21 @@ El control plane puede empezar como un script con una base de datos. Para tareas
 El plano de ejecución no debe poder editar el registro de aprobaciones ni la política que evalúa su resultado. Si la fábrica dispone de una API de cambio de estado, el worker puede enviar `task_result`; no puede enviar `approve_my_task` con autoridad sobre sí mismo. La transición debe comprobar tarea, intento, lease, revisión y evidencia.
 
 Un tercer espacio lógico, el plano de datos, puede compartir almacenes de código, artefactos, conocimiento y telemetría. Debe conservar aislamiento por tenant y ACL. Separarlo conceptualmente facilita reconocer que el permiso para leer un repositorio no implica acceso a trazas de otros equipos. La arquitectura de componentes separados de agentes gestionados de Anthropic [R5] ilustra la utilidad de desacoplar sesión, harness y sandbox; nuestro control plane añade autoridad sobre el ciclo de entrega y no equivale al harness de inferencia.
+
+<a id="caso-32"></a>
+
+### El controlador que puedes reconstruir después de una caída
+
+El plano de control necesita una respuesta inequívoca a tres preguntas. Qué encargo está vigente, qué candidato se está juzgando y quién puede ordenar el siguiente efecto. Para una fábrica pequeña basta empezar con una tabla de encargos, un registro de eventos y referencias a artefactos conservados fuera de la sesión.
+
+| Dato | Para qué sirve | Qué sería peligroso inferir |
+|---|---|---|
+| Estado REVIEW | Indica qué decisión queda pendiente | Que la revisión ya fue favorable |
+| Huella del candidato | Permite reconocer los mismos bytes | Que satisfacen el requisito |
+| Informe de pruebas | Relaciona resultado, versión y criterio | Que concede autorización de integración |
+| Aprobación vigente | Registra una decisión sobre el candidato | Que la base sigue siendo la misma |
+
+**Ejercicio de recuperación.** Elimina de la escena la conversación de los agentes. Si no puedes decidir con los registros, el proceso depende de una memoria que puede desaparecer. Si sí puedes, identifica el dato mínimo que invalidaría la siguiente acción.
 
 ## 32.4. Orquestador: quién toma las decisiones
 
@@ -438,6 +464,8 @@ Una traza puede contener spans `workflow.run`, `task.lease`, `agent.session`, `t
 
 # 33. Ciclo de vida y workflows de desarrollo
 
+**¿Cómo distinguir un grafo que se puede ejecutar de un proceso que se debe permitir?** [Unidad 08](../v2/08.md) · [Caso resuelto](#caso-33)
+
 Este capítulo propone una cadena de entrega de referencia. Los límites de las fases son lógicos: pueden coexistir en una misma ejecución o materializarse en distintos jobs. No todos los encargos necesitan discovery largo, arquitectura formal o varios agentes. La política selecciona el recorrido en función de riesgo, incertidumbre y alcance.
 
 ```mermaid
@@ -464,7 +492,7 @@ v --> i
 
 ## 33.1. Recepción de requisitos: el contrato de entrada
 
-El origen puede ser Jira, GitHub Issues, ServiceNow, un formulario o una petición de API. El sistema crea un encargo interno inmutable en lo que respecta a su identificador y a su procedencia. No trata el texto del ticket como instrucciones privilegiadas: es información aportada por un usuario o sistema externo. Una petición puede incluir comandos o referencias manipuladas. La política del solicitante y del repositorio sigue teniendo precedencia.
+Al recibir una petición de Jira, GitHub Issues, ServiceNow o una API, crea un encargo interno con identidad estable, procedencia y revisión de entrada. Separa la descripción que aporta el solicitante de las capacidades que realmente puede delegar. Si la descripción cambia durante el análisis, conserva la versión sobre la que se preparó el plan y decide qué conclusiones deben revisarse. El texto de un ticket puede describir una operación sin tener autoridad para ordenarla.
 
 El contrato inicial debe identificar objetivo, repositorio o producto, restricciones, criterios de aceptación conocidos, solicitante, clasificación de datos, riesgos y fecha o prioridad. Un requisito incompleto no se vuelve completo porque el agente lo reescriba con estilo convincente. La plataforma puede clasificarlo `NEEDS_CLARIFICATION`, devolver preguntas concretas o proponer hipótesis explícitas para aprobación.
 
@@ -595,6 +623,16 @@ Por ejemplo, separar todos los ficheros Java en tareas individuales puede dejar 
 | Gran coste de handoff | Agrupar en una unidad coherente |
 
 El contrato de tarea contiene el contexto mínimo: referencia de especificación, base de código, artefactos de dependencias, rutas permitidas, herramientas, aceptación, límites y procedimiento de escalado. El worker debe poder resolverla sin conocer toda la conversación anterior. Los handoffs en forma de artefactos reducen la pérdida de contexto que aparece al copiar resúmenes entre sesiones.
+
+<a id="caso-33"></a>
+
+### Un plan ejecutable puede omitir el paso decisivo
+
+Un plan construir → integrar tiene una ordenación topológica válida. También permite publicar antes de verificar. Añadir un nodo de verificación aislado no corrige el defecto. El motor podría ejecutar ese nodo después de integrar.
+
+Para una política de dependencias obligatorias, recorre hacia atrás desde integrar. Exige que revisión y verificación sean antecesores necesarios y que la revisión dependa de la verificación. Comprueba además que ambas se refieren al mismo candidato. Si el lenguaje de planes permite ramas opcionales, fallos tolerados o rutas alternativas, comprobar la mera existencia de un camino deja huecos. Cada ruta que autoriza la integración debe satisfacer las condiciones.
+
+**Decisión del anexo.** El laboratorio admite un único plan protegido tras comprobar su estructura. Este diseño descarta algunos planes potencialmente válidos a cambio de una política pequeña y comprobable. Amplíalo solo cuando puedas expresar y probar qué variantes deseas admitir.
 
 ## 33.7. Asignación y aprovisionamiento
 
@@ -743,11 +781,13 @@ La wiki se actualiza a partir del cambio aceptado: nuevos contratos, ADR, reglas
 
 # 34. Integración de harnesses y operación a escala
 
+**Un trabajador recupera conexión después de que otra ejecución haya reclamado la tarea. Ambos se identifican con el mismo nombre. ¿Cuál puede entregar?** [Unidad 08](../v2/08.md) · [Caso resuelto](#caso-34)
+
 El error de arquitectura más frecuente es dibujar el agente en el centro y conectar todo lo demás como herramientas. En una fábrica, la tarea de entregar software exige controles que el agente no gobierna. El agent harness optimiza la ejecución de una sesión; el repository harness protege las propiedades del software; el evaluation harness mide los resultados del sistema y su evolución. Un orquestador externo conecta las tres responsabilidades.
 
 ## 34.1. Contratos entre los harnesses
 
-El contrato entre componentes debe ser explícito y verificable. Una sesión de agente puede terminar con un patch y un estado `candidate_ready`. El repository harness recibe una revisión identificada y devuelve resultados de checks. El evaluation harness recibe escenarios, configuraciones y resultados para producir métricas. Ninguno debe interpretar directamente el estado privado de otro como si fuera un contrato estable.
+La separación entre componentes se comprueba observando qué ocurre al sustituir uno de ellos. El agente entrega un candidato identificado. El harness de repositorio recibe esa revisión y devuelve resultados ligados a ella. El de evaluación compara escenarios y configuraciones. Si el verificador necesita leer la conversación privada del agente para averiguar qué debe probar, falta una parte del contrato. Incluye el requisito, la identidad del artefacto y la referencia al criterio de aceptación en el intercambio.
 
 ```mermaid
 flowchart TD
@@ -889,6 +929,16 @@ En motores durables, separa el código del workflow, que debe obedecer las restr
 
 Aplica retry con backoff y jitter para fallos transitorios, límites acumulados y circuit breaker ante caída generalizada. Evita lanzar una tormenta de reintentos por una caída de proveedor. Distingue la espera legítima de aprobación de un bloqueo técnico y conserva la capacidad de cancelar. Las sesiones de agente pueden ser efímeras; el estado del encargo no debe depender de mantener viva una conversación.
 
+<a id="caso-34"></a>
+
+### Por qué un trabajador lento pierde la autoridad
+
+Una concesión temporal decide durante cuánto tiempo se puede trabajar. Un identificador de intento permite al receptor distinguir una respuesta anterior de la vigente. Supón que el primer intento obtiene el token A en el instante 0 y vence en el 10. Un segundo intento recibe B en el 10. Cuando llegan las dos respuestas en el 11, el receptor comprueba token y vigencia junto con la actualización del estado.
+
+El nombre del trabajador coincide y el contenido podría ser idéntico. Aun así, aceptar A podría sobrescribir un resultado posterior o consumir una autorización ya sustituida. El laboratorio comprueba el rechazo del token antiguo y contabiliza dos intentos.
+
+**Límite de la garantía.** Rechazar una entrega tardía protege el estado del controlador. Si el trabajador ya produjo un efecto en otro servicio, el rechazo local no lo deshace. Ese servicio necesita su propio contrato de idempotencia o de control de vigencia.
+
 ## 34.6. Gates, checkpoints y aprobaciones
 
 Un gate aplica una decisión de política sobre evidencia actual. Un checkpoint conserva suficiente estado para recuperar un proceso. Una aprobación registra una decisión humana o de una autoridad autorizada. Un checkpoint puede existir sin aprobación, y aprobar no significa que se hayan ejecutado comprobaciones. Mezclar los conceptos hace imposible explicar qué garantías se poseen.
@@ -1010,11 +1060,13 @@ Una arquitectura central sin capacidad de adaptación local puede convertirse en
 
 # 35. Aplicaciones empresariales, adopción y retorno
 
+**Una pantalla migrada de Java/JSP a una API y Angular muestra el mismo número de facturas. ¿Qué evidencia falta?** [Unidad 08](../v2/08.md) · [Caso resuelto](#caso-35)
+
 Una fábrica puede servir a muchos procesos de ingeniería, pero no todos deben compartir el mismo workflow. La diferencia entre migrar una aplicación bancaria, arreglar una errata y desplegar una actualización de seguridad no está solo en el prompt: están en juego permisos, contratos, evidencias, tiempos y consecuencias distintas. Este capítulo ofrece criterios de aplicación y una ruta de adopción gradual.
 
 ## 35.1. Desarrollo de software nuevo (greenfield)
 
-En greenfield hay menos comportamiento previo que preservar, pero más decisiones por tomar. El riesgo es generar rápidamente una estructura técnica que no responde al producto. Empieza por especificar un recorrido de usuario completo, con un contrato de aceptación. Establece un esqueleto de aplicación con check reproducible, documentación mínima, modelo de seguridad y un ADR inicial. Luego deja que el agente trabaje sobre unidades pequeñas, con feedback rápido.
+Al desarrollar desde cero, el equipo tiene pocos resultados históricos con los que contrastar una propuesta. Empieza por un recorrido que un usuario pueda completar y define la evidencia de que funciona. Para Cuentas claras podría ser introducir un gasto y consultar el saldo por persona. Construye una primera sección funcional con un comando reproducible, documentación mínima, reglas de acceso y una decisión de arquitectura registrada. Amplía el sistema en cambios pequeños que atraviesen las capas necesarias y mantengan ese recorrido verificable.
 
 ```mermaid
 flowchart TD
@@ -1066,6 +1118,22 @@ v --> a
 *Figura 22. Migración basada en evidencias. La referencia de equivalencia no procede exclusivamente de la implementación nueva.*
 
 Las fases pueden organizarse por capacidad de negocio, módulo o lote de programas con dependencias conocidas. Si el legacy no puede ejecutarse, conserva la limitación: los tests comparan contra evidencia documental y casos certificados, no demuestran equivalencia completa. Prioriza tareas con comportamiento observable y dependencias disponibles para un piloto. No selecciones solo por cantidad de líneas convertibles.
+
+<a id="caso-35"></a>
+
+### Definir equivalencia antes de migrar una pantalla
+
+El listado anterior filtra por día de negocio. La API nueva filtra por fecha UTC. Para un día con desfase +01:00, las 23:30 UTC del 14 de enero pertenecen al día 15 local. Una consulta que solo compare cantidades puede perder una factura al principio del día y ganar otra al final.
+
+| Factura | Instante UTC | Fecha con desfase +01:00 | ¿Se incluye el 15 local? |
+|---|---|---|---|
+| A | 14 ene, 23:30 | 15 ene, 00:30 | Sí |
+| B | 15 ene, 10:00 | 15 ene, 11:00 | Sí |
+| C | 15 ene, 23:30 | 16 ene, 00:30 | No |
+
+El filtro UTC devuelve B y C. El local devuelve A y B. Ambos devuelven dos registros. Una prueba de caracterización debe conservar entradas, versión, zona, claves y campos relevantes del resultado de referencia. Para fechas reales con cambio de hora, obtén los límites de cada día a partir de la zona de negocio.
+
+**Cierre funcional.** Pregunta al responsable qué comportamiento se debe preservar. Si se acuerda corregir el sistema anterior, registra la excepción y el nuevo resultado esperado. La comparación histórica conserva valor explicativo aunque ya no determine por sí sola la aceptación.
 
 ## 35.3. Modernización incremental y sustitución progresiva
 
@@ -1347,36 +1415,46 @@ La consola también imprime el identificador de integración y el registro de ev
 
 Cada transición modifica el estado y añade su evento dentro de una transacción `BEGIN IMMEDIATE`. SQLite serializa las escrituras relevantes del ejemplo; una excepción provoca rollback. Las peticiones que incumplen una precondición se rechazan. El agotamiento de presupuesto, en cambio, es una transición terminal que debe quedar confirmada en la base de datos, no provocar una excepción que haga rollback de `BLOCKED`.
 
+**Figura 27a · Preparar el primer candidato**
+
 ```mermaid
 flowchart TD
-r["RECEIVED"]
-d["DISCOVERED"]
-s["SPECIFIED"]
-p["PLANNED"]
-a["RUNNING: lease + intento"]
-c["CANDIDATE"]
-v["REVIEW"]
-f["REPAIR"]
-b["BLOCKED"]
-g["READY"]
-e["DONE"]
-r --> d
-d --> s
-s --> p
-p --> a
-a --> c
-c --> v
-c --> f
-c --> b
-f --> a
-v --> f
-v --> g
-g --> e
-g --> c
-a --> b
+r["RECEIVED"] --> d["DISCOVERED"]
+d -->|Aclarar| d
+d -->|Aprobar| s["SPECIFIED"]
+s --> p["PLANNED"]
+p --> a["RUNNING"]
+a -->|Renovar tras caducidad| a
+a -->|Sin presupuesto| b["BLOCKED"]
+a -->|Entrega vigente| c["CANDIDATE"]
 ```
 
-*Figura 27. Estados implementados. READY vuelve a CANDIDATE al cambiar la política; el worker no puede saltar directamente a DONE.*
+**Figura 27b · Verificar, reparar e integrar**
+
+```mermaid
+flowchart TD
+c["CANDIDATE"] -->|Verificado| v["REVIEW"]
+c -->|Fallo con margen| f["REPAIR"]
+c -->|Fallo sin margen| b["BLOCKED"]
+v -->|Cambios con margen| f
+v -->|Cambios sin margen| b
+v -->|Nueva política| c
+f --> a["RUNNING"]
+v -->|Aprobado| g["READY"]
+g -->|Nueva política| c
+g -->|Base vigente| e["DONE"]
+```
+
+Los diagramas se unen en CANDIDATE y RUNNING. El código local verifica directamente desde CANDIDATE. El diseño general del capítulo 32 puede interponer una fase explícita de verificación. Para reproducir las transiciones ejecuta `python docs/formacion/v2/lab.py 7`.
+
+| Situación del ensayo | Transición | Intentos ya gastados | Evidencia |
+|---|---|---:|---|
+| Aclaración tras una duda | DISCOVERED → DISCOVERED | 0 | Evento DISCOVERED sin dudas |
+| Vence la primera concesión y se reclama otra | RUNNING → RUNNING | 2 | LEASED y rechazo del token previo |
+| Revisor pide cambios sin margen | REVIEW → BLOCKED | 1 | CHANGES_REQUESTED |
+| Cambia la política antes de aprobar | REVIEW → CANDIDATE | 1 | POLICY_CHANGED e informe invalidado |
+
+Un cambio de política en CANDIDATE conserva el estado y actualiza la política. Repetir la integración completada en DONE recupera el identificador previamente registrado. No consume un nuevo intento ni produce otro evento de integración. El alcance es una transacción en SQLite. El [modelo de transacciones de SQLite](https://www.sqlite.org/lang_transaction.html) no incluye acciones externas en un servidor Git.
 
 ## B.4. Leer el código: cinco mecanismos centrales
 
@@ -1465,7 +1543,7 @@ Un servidor Git real no participa en la transacción SQLite. Por eso se necesita
 
 Ejercicio 1: modifica el oráculo para que solo compruebe conservación. Ejecuta los tests y observa qué regresiones se detectan. Restaura la comprobación. El objetivo es comprobar la utilidad de un test negativo, no debilitar un entorno real.
 
-Ejercicio 2: añade un modo `rounded-wrong` y especifica primero un escenario con importe impar y política explícita de reparto. El comportamiento correcto debe conservar la suma y asignar el resto de manera definida. No introduzcas el cambio directamente en la especificación aprobada de otro encargo.
+**Entrega 2 · Caso impar.** En una nueva versión de la tarea, Ana paga 1001 y el orden es Ana, Bea. Las cuotas deben ser 501 y 500. Los saldos de Ana y Bea son +500 y −500. Exige rechazar el candidato `rounded-wrong` con +501 y −501 aunque sume cero. Ahora invierte el orden manteniendo a Ana como pagadora. La distribución rechazada pasa a ser correcta. Añade después el caso de tres participantes del volumen 01. Conserva las expectativas por nombre fuera del candidato y solicita una nueva aprobación del contrato ampliado.
 
 Ejercicio 3: implementa una transición de rebase que invalidaría candidato, informe y aprobación y crearía una nueva revisión de trabajo. Decide si el coste anterior sigue imputándose al mismo encargo. Añade pruebas que demuestren que un informe antiguo no puede autorizar la integración nueva.
 
@@ -1723,3 +1801,7 @@ Las referencias sustentan los conceptos generales y las prácticas descritas. Lo
 - Volúmenes 1–6 de Harness Engineering, ediciones de diciembre de 2026.
 
 **Cierre.** Diseñar una fábrica de software es diseñar el sistema que convierte intención en evidencia de entrega. La calidad depende tanto de las especificaciones, los entornos y las verificaciones como de los modelos. El siguiente paso es practicar esas decisiones con agentes reales en un entorno autorizado y comprobar qué controles aportan valor.
+
+## Defensa de la segunda edición
+
+[Abre el encargo de reparto porcentual](../v2/reto/README.md). Entrega una predicción, el contrato aprobado, una ejecución completa, una prueba que rechace un reparto incorrecto, una recuperación tras interrupción y la decisión de revisión. Después cambia el destinatario del resto sin reutilizar la aprobación anterior. Conserva una variante reservada para repetir la defensa una semana después. Si el mismo procedimiento se aplicara a la migración del anexo C, explica quién aprobaría una desviación funcional y qué pruebas habría que volver a ejecutar.

@@ -1,17 +1,10 @@
-"""Añade validación al orquestador del manual sin sustituir el original."""
+"""Comprueba la validación del orquestador de la segunda edición."""
 from dataclasses import replace
 from unittest.mock import Mock
 from orchestrator import builder, demo_plan, reader, run, verifier
 
 
 def ejecutar(plan, workers, presupuesto):
-    if type(presupuesto) is not int or presupuesto < 0:
-        raise ValueError("presupuesto")
-    for tarea in plan:
-        if type(tarea.max_attempts) is not int or tarea.max_attempts < 1:
-            raise ValueError("intentos")
-        if len(set(tarea.deps)) != len(tarea.deps):
-            raise ValueError("dependencia repetida")
     return run(plan, workers, verifier, presupuesto)
 
 

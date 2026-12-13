@@ -1,6 +1,10 @@
 # Harness Engineering — Volumen 01: Fundamentos
 
-> Harness Lab · Edición 1.0 · 11 de diciembre de 2026
+> Harness Lab · Edición 2.0 · 13 de diciembre de 2026
+
+[Ruta de estudio](../README.md) · [PDF](Harness_Engineering_Volumen_01_Fundamentos.pdf) · [Unidad 01](../v2/01.md) · [Repaso](../../auditoria-formacion/repaso-01.md)
+
+**Cómo utilizar esta edición.** Escribe una primera respuesta a la pregunta de cada capítulo. Busca después el caso resuelto y contrasta tu criterio con el de la práctica. [Guía de ejecución](../v2/practicas/README.md) · [Cuaderno](../v2/cuaderno.md).
 
 ## Guía de estudio
 
@@ -8,9 +12,9 @@ Este es el primer volumen de una colección dedicada a Harness Engineering. Part
 
 **Objetivos.** Al finalizar podrás definir un harness, distinguir un runtime de un modelo o framework, explicar el ciclo de ejecución de un agente, elegir entre workflows y agentes, clasificar los mecanismos que rodean una ejecución y diseñar una arquitectura mínima con responsabilidades claras.
 
-**Ruta de lectura.** El capítulo 1 desarrolla los fundamentos de ingeniería. El capítulo 2 describe cómo funcionan los agentes. El capítulo 3 conecta los tipos de harness y sus fronteras. Cada sección ocupa una unidad de estudio; los repasos incluyen soluciones. El caso integrado permite comprobar si puedes aplicar las ideas sin depender de un producto concreto.
+**Ruta de lectura.** El capítulo 1 desarrolla los fundamentos de ingeniería. El capítulo 2 describe cómo funcionan los agentes. El capítulo 3 conecta los tipos de harness y sus fronteras. Las secciones se agrupan en unidades prácticas y los repasos incluyen soluciones. El caso integrado permite comprobar si puedes aplicar las ideas sin depender de un producto concreto.
 
-**Criterio editorial.** Las referencias numeradas apuntan a la bibliografía final. Los diagramas, ejemplos, taxonomía y escala de autonomía son elaboraciones didácticas propias; los ejemplos con datos inventados se identifican como tales. Las referencias L1–L3 corresponden a los roadmaps del proyecto, no a fuentes externas. El manual no verifica el estado actual del repositorio ni pretende reproducir las configuraciones de herramientas que cambian con las versiones.
+**Criterio editorial.** Las referencias numeradas apuntan a la bibliografía final. Los diagramas, la taxonomía y la escala de autonomía son modelos didácticos. L1–L3 identifican los planes del proyecto. Los casos remiten al código de referencia cuando describen una función implementada. Las ampliaciones de producto se indican como propuestas.
 
 > **Cómo estudiar:** Lee una unidad, reproduce el diagrama sin mirar y explica quién decide, quién ejecuta y quién verifica. Después contesta las preguntas de repaso. Los detalles de implementación pertenecen a los volúmenes posteriores.
 
@@ -67,15 +71,17 @@ n0 --> n1 --> n2 --> n3
 
 ## Capítulo 1. Fundamentos del Harness Engineering
 
+**¿Aceptarías una API que supera mil pruebas de conservación del dinero y devuelve cero a todos los participantes?** [Unidad 01](../v2/01.md) · [Caso resuelto](#caso-1)
+
 <a id="seccion-1-1"></a>
 
 ### 1.1 · Qué es un harness
 
-**Un harness es la infraestructura que convierte las capacidades de un modelo en un comportamiento operativo, observable y limitado por reglas.**
+**Un harness reúne los mecanismos que convierten las propuestas de un modelo en acciones controladas y en resultados que podemos comprobar.** Para reconocerlo en un sistema, sigue una solicitud de principio a fin. Identifica quién selecciona la información, quién puede ejecutar la acción y quién decide que el resultado es suficiente.
 
 En inglés, harness significa arnés. La metáfora es útil si no se reduce a una correa de seguridad: además de limitar, el arnés proporciona capacidades. Un LLM recibe una entrada y produce una salida. Para que esa salida se convierta en una búsqueda, una edición o una ejecución, necesitamos software que interprete la propuesta, determine si está autorizada, la ejecute y devuelva al modelo la evidencia obtenida.
 
-En sentido estricto, el **Agent Harness** es ese software de ejecución: bucle, integración con el modelo, herramientas, contexto, persistencia y controles. No es el modelo, ni el conjunto de prompts, ni la interfaz del chat. En sentido amplio, Harness Engineering también abarca el diseño del entorno externo en el que trabaja un agente: repositorio, validaciones, documentación, CI y mecanismos de revisión. Conviene especificar qué acepción estamos usando. [1, 2, 9]
+En sentido estricto, el **Agent Harness** es ese software de ejecución: bucle, integración con el modelo, herramientas, contexto, persistencia y controles. Tiene una responsabilidad distinta de la interfaz de chat y del modelo que invoca. En sentido amplio, Harness Engineering también abarca el diseño del entorno externo en el que trabaja un agente: repositorio, validaciones, documentación, CI y mecanismos de revisión. Conviene especificar qué acepción estamos usando. [1, 2, 9]
 
 **Interacción mínima de un agente**
 
@@ -253,13 +259,29 @@ n0 --> n1 --> n2 --> n3
 
 Si una prueba revela una ambigüedad, se revisa el contrato antes de seguir.
 
-**Ejemplo de especificación:** POST /grupos/:id/gastos registra un gasto con un importe entero de céntimos. Solo los miembros pueden registrarlo. Los importes deben ser positivos. Si el reparto no es exacto, el residuo se asigna de manera determinista. No se incluye autenticación real en esta práctica. Aceptación: un gasto de 1000 céntimos repartido entre tres miembros produce 334, 333 y 333; la suma se conserva.
+**Ejemplo de especificación para una futura ruta HTTP.** POST /grupos/:id/gastos registra un importe entero de céntimos. En esta propuesta solo se admiten miembros del grupo y un importe positivo. Se presupone una identidad de prueba. En el reparto igual, cada uno de los primeros participantes recibe un céntimo adicional hasta agotar el resto. Así, 1000 entre tres da 334, 333 y 333. La función de cálculo de la base admite también cero. La restricción positiva pertenece a esta propuesta de entrada HTTP.
 
 El harness de agente proporciona la lectura de la spec, herramientas de implementación y feedback. El de repositorio verifica restricciones y tests. La propia spec debe revisarse por quien conoce el negocio: si el requisito omite un caso, una implementación que lo cumpla literalmente puede ser inadecuada.
 
 SDD no significa que toda decisión de diseño se fije antes de programar. Puedes dejar al agente escoger detalles dentro de fronteras explícitas. Tampoco todos los tests deben ser generados por el mismo agente que implementa: los criterios independientes disminuyen el riesgo de confirmar sus propios errores.
 
 > **Artefacto útil:** Relaciona cada requisito crítico con al menos un criterio de aceptación y la comprobación que lo respalda. Revisa cambios simultáneos de código y especificación.
+
+<a id="caso-1"></a>
+
+### Qué puede prometer una prueba
+
+Supón que Ana paga 1000 céntimos por Ana, Bea y Carlos, en ese orden. Su cuota es 334 y ya adelantó 1000. Por eso su saldo es +666. Los otros dos deben 333 cada uno. El contrato contiene una **invariante**, una condición que debe valer para cualquier entrada válida, y una **regla de asignación**, que determina qué valor recibe cada persona.
+
+| Implementación | Saldos en el orden indicado | Suma | Veredicto por persona |
+|---|---|---:|---|
+| Acierta el reparto | +666, −333, −333 | 0 | Aceptar este caso |
+| Olvida todas las deudas | 0, 0, 0 | 0 | Rechazar |
+| Invierte los signos | −666, +333, +333 | 0 | Rechazar |
+
+Una condición necesaria excluye ciertos errores. Para saber cuáles sobreviven, inventa una función incorrecta que la satisfaga. Esta operación orienta el siguiente test. Repetir la misma propiedad sobre un millón de entradas seguiría dejando pasar la función constante.
+
+**Compruébalo.** Calcula el saldo de Carlos si ahora paga él y el orden permanece fijo. Su cuota sigue siendo 333. Una implementación que colocase siempre al pagador al principio le devolvería 666 en lugar de 667.
 
 <a id="seccion-1-8"></a>
 
@@ -346,27 +368,60 @@ Estas funciones pueden corresponder a la misma persona en un laboratorio. En pro
 
 **1.** Un agente implementa una API inventando una dependencia que no existe. ¿Qué mecanismo incorporarías antes de cambiar de modelo?
 
+<details>
+<summary>Solución 1</summary>
+
+Recuperar la lista real de dependencias y ejecutar la compilación. Si el problema es una API inexistente, el feedback del compilador resulta más directo que añadir un prompt genérico.
+
+</details>
+
 **2.** AGENTS.md prohíbe modificar migraciones antiguas, pero un agente lo hace. ¿Por qué una instrucción no basta? ¿Dónde pondrías una comprobación vinculante?
+
+<details>
+<summary>Solución 2</summary>
+
+La instrucción orienta, pero la herramienta podría seguir ejecutando una edición. Implementar una guarda sobre el diff y hacerla obligatoria mediante CI y protección externa de la rama; proteger la guarda.
+
+</details>
 
 **3.** Una herramienta de IA consigue más aciertos que otra, pero cuesta tres veces más. ¿Qué datos faltan para elegir una configuración?
 
+<details>
+<summary>Solución 3</summary>
+
+Mismo conjunto de tareas, presupuesto, modelo, versiones, repeticiones, riesgo y coste por éxito; también retrabajo y latencia.
+
+</details>
+
 **4.** Diferencia intención y especificación usando la API de gastos compartidos. Escribe una propiedad que pueda verificarse.
+
+<details>
+<summary>Solución 4</summary>
+
+Intención: reparto justo y explicable. Spec: importes enteros, suma conservada y residuo determinista. Propiedad: suma de todos los saldos =
+
+</details>
 
 **5.** Explica por qué un sistema agent-first no exige que el agente pueda fusionar una PR sin intervención humana.
 
-#### Soluciones razonadas
+<details>
+<summary>Solución 5</summary>
 
-1. Recuperar la lista real de dependencias y ejecutar la compilación. Si el problema es una API inexistente, el feedback del compilador resulta más directo que añadir un prompt genérico. 2. La instrucción orienta, pero la herramienta podría seguir ejecutando una edición. Implementar una guarda sobre el diff y hacerla obligatoria mediante CI y protección externa de la rama; proteger la guarda. 3. Mismo conjunto de tareas, presupuesto, modelo, versiones, repeticiones, riesgo y coste por éxito; también retrabajo y latencia. 4. Intención: reparto justo y explicable. Spec: importes enteros, suma conservada y residuo determinista. Propiedad: suma de todos los saldos = 0. 5. Agent-first prepara el entorno para la implementación, no elimina la responsabilidad ni los controles del servidor.
+5. Agent-first prepara el entorno para la implementación, no elimina la responsabilidad ni los controles del servidor.
+
+</details>
 
 > **Resultado de aprendizaje:** Si puedes identificar qué elemento falta en cada caso y justificar dónde se verifica, has comprendido el núcleo de Harness Engineering.
 
 ## Capítulo 2. Fundamentos de los agentes de IA
 
+**Un modelo afirma que ha guardado un informe. ¿Qué observación convertiría esa frase en una afirmación comprobable?** [Unidad 01](../v2/01.md) · [Caso resuelto](#caso-2)
+
 <a id="seccion-2-1"></a>
 
 ### 2.1 · Qué es un agente
 
-**Un agente de IA es un sistema que utiliza un modelo para seleccionar acciones hacia un objetivo y adaptar su comportamiento según lo que observa.**
+**Un agente utiliza un modelo para escoger acciones y adaptar el siguiente paso a lo que observa.** Si le pides investigar una prueba rota, puede empezar por leer el error, decidir qué fichero necesita y cambiar de estrategia al descubrir que el problema está en los datos. El objetivo se mantiene mientras se ajusta el recorrido.
 
 La definición es operativa. No exige conciencia, un número mínimo de herramientas ni autonomía ilimitada. Un agente puede tener una única herramienta de lectura y una política muy restrictiva. Lo distintivo es que el sistema delega al modelo parte de la selección de los pasos, en vez de especificar de antemano toda la ruta de ejecución.
 
@@ -551,6 +606,23 @@ El ejecutor no debe concatenar argumentos arbitrarios del modelo en comandos de 
 
 > **Manejo de errores:** Una herramienta que devuelve un error es evidencia útil. Distingue fallo transitorio, denegación, argumentos inválidos y resultado desconocido. Solo reintenta automáticamente efectos externos cuando sea seguro.
 
+<a id="caso-2"></a>
+
+### Qué significa que una herramienta responda
+
+Separa cuatro hechos. El modelo ha emitido una solicitud, el ejecutor ha admitido sus argumentos, la acción ha producido un efecto y el resultado satisface el objetivo. Un identificador de llamada sirve para asociar la respuesta a su petición. Por sí solo no identifica el contenido persistido.
+
+| Observación disponible | Conclusión defendible | Incertidumbre pendiente |
+|---|---|---|
+| Llamada 17 a guardar | El modelo lo ha solicitado | Si fue autorizada |
+| Operación aceptada en una cola | El servicio la ha admitido | Si llegó a ejecutarse |
+| Se recupera el documento de la revisión B | Existe esa versión | Si es la solicitada |
+| El documento B coincide con la huella y con los importes esperados | Conocemos versión y resultado para el caso | Qué ocurre con otras entradas |
+
+Si la conexión cae después de guardar, la información del cliente ha cambiado menos que el mundo exterior. Este desfase explica por qué un reintento puede duplicar un efecto. Conserva una identidad estable para la operación de negocio y otra para cada intento. El capítulo 23 desarrolla la recuperación.
+
+**Para razonar.** Si dos peticiones leen el mismo documento en versiones distintas, ¿basta registrar el nombre? Guarda también la versión observada para poder reconstruir la decisión.
+
 <a id="seccion-2-7"></a>
 
 ### 2.7 · Workflows deterministas y agentes autónomos
@@ -680,27 +752,60 @@ Los agentes también pueden optimizar la métrica incorrecta: si solo se comprue
 
 **1.** ¿Una aplicación que llama a un LLM, valida un JSON y lo guarda siguiendo siempre la misma ruta es necesariamente un agente autónomo?
 
+<details>
+<summary>Solución 1</summary>
+
+No: la topología está fijada por el programa; es un workflow con una etapa probabilística.
+
+</details>
+
 **2.** El modelo devuelve `run_check` con parámetros válidos. ¿Qué falta antes de ejecutar la herramienta?
+
+<details>
+<summary>Solución 2</summary>
+
+Validar significado, permisos, presupuesto y recurso; después ejecutar con aislamiento y asociar la respuesta al identificador.
+
+</details>
 
 **3.** Un agente ha agotado los intentos y la última ejecución no confirma si el cambio remoto se aplicó. ¿Qué estado devolverías? ¿Qué evitarías hacer?
 
+<details>
+<summary>Solución 3</summary>
+
+`blocked` o `unknown`, con evidencia y reconciliación; no repetir una operación con efecto externo sin comprobar su estado.
+
+</details>
+
 **4.** Diseña una arquitectura para buscar tres fuentes independientes y reunir sus resultados. ¿Cuándo justificarías varios agentes?
+
+<details>
+<summary>Solución 4</summary>
+
+Si las búsquedas son independientes y el contexto de cada una es grande, distribuirlas puede ser útil; un único agente o un fan-out programático también pueden ser suficientes.
+
+</details>
 
 **5.** Distingue memoria, contexto y sesión usando un trabajo que se interrumpe al final de una jornada.
 
-#### Soluciones razonadas
+<details>
+<summary>Solución 5</summary>
 
-1. No: la topología está fijada por el programa; es un workflow con una etapa probabilística. 2. Validar significado, permisos, presupuesto y recurso; después ejecutar con aislamiento y asociar la respuesta al identificador. 3. `blocked` o `unknown`, con evidencia y reconciliación; no repetir una operación con efecto externo sin comprobar su estado. 4. Si las búsquedas son independientes y el contexto de cada una es grande, distribuirlas puede ser útil; un único agente o un fan-out programático también pueden ser suficientes. 5. La sesión registra eventos, la memoria conserva conocimiento útil y el contexto es el subconjunto seleccionado para una inferencia. Guardar progreso fuera de la ventana permite reconstruir una sesión útil sin copiar todo el historial.
+La sesión registra eventos, la memoria conserva conocimiento útil y el contexto es el subconjunto seleccionado para una inferencia. Guardar progreso fuera de la ventana permite reconstruir una sesión útil sin copiar todo el historial.
+
+</details>
 
 > **Resultado de aprendizaje:** Si puedes dibujar el bucle, identificar quién tiene autoridad sobre una acción y distinguir un workflow de un agente, puedes pasar al diseño de harnesses.
 
 ## Capítulo 3. Tipos y niveles de harness
 
+**Una regla aparece en las instrucciones, en un script local y en el servidor. ¿Qué se pierde si eliminas cada copia?** [Unidad 01](../v2/01.md) · [Caso resuelto](#caso-3)
+
 <a id="seccion-3-1"></a>
 
 ### 3.1 · Harness de agente (Agent Harness)
 
-**Es el arnés de ejecución que conecta el modelo con herramientas, contexto, estado y mecanismos de control.**
+**El harness de agente gobierna una ejecución.** Gestiona qué ve el modelo en cada turno, qué operaciones puede solicitar, qué estado se conserva y cuándo se detiene el trabajo. Una pregunta permite localizar su frontera en una arquitectura compleja. Si se sustituye el modelo por una lista fija de decisiones, ¿qué partes siguen siendo necesarias para ejecutar y verificar la tarea?
 
 Puede ser un runtime creado por ti o uno reutilizado mediante CLI, API o SDK. En el segundo caso, tu trabajo consiste principalmente en configurar qué información recibe, qué capacidades usa y qué límites se aplican. En el primero, debes implementar esas responsabilidades, incluida la recuperación de errores y el ciclo de ejecución.
 
@@ -891,6 +996,23 @@ Separar las fronteras permite sustituir un runtime sin rediseñar todo el proces
 
 > **Regla:** El loop interno no es quien concede por sí mismo el éxito de entrega. La autoridad de validación debe ubicarse donde pueda comprobar el resultado con evidencia independiente.
 
+<a id="caso-3"></a>
+
+### Localizar un control por su autoridad
+
+Imagina una única restricción de arquitectura. El dominio debe poder calcular saldos sin abrir una base de datos. Para localizar el control, pregunta quién puede actuar después de un fallo.
+
+| Lugar | Qué ocurre al detectar el problema | Qué queda si se retira |
+|---|---|---|
+| Instrucción de trabajo | El agente puede anticipar la frontera | Aún se puede detectar el import después |
+| Guarda invocada por el agente | El agente puede reparar en su sesión | La integración puede seguir protegida si tiene control propio |
+| Validación de la revisión exigida por el servidor | La revisión infractora queda pendiente | Solo quedan controles que el autor puede omitir si no hay otra barrera |
+| Banco de evaluación | Se mide cuántas veces aparece el fallo | Se pierde visibilidad de tendencias |
+
+Dos ejecuciones del mismo script detectan el mismo defecto del script. La segunda aporta una autoridad diferente cuando el servidor decide sobre una revisión concreta. Para cubrir un error compartido de implementación, añade ejemplos conocidos que deban activar la guarda. Este es el motivo de separar los capítulos 18 y 19.
+
+**Transfiere el criterio.** Si mañana un desarrollador realiza la tarea sin agente, identifica qué capas siguen funcionando. Esa pregunta delimita el alcance del harness de repositorio.
+
 <a id="seccion-3-8"></a>
 
 ### 3.8 · Meta-harness y gestión de múltiples harnesses
@@ -1006,17 +1128,48 @@ El criterio de éxito debe definirse antes: no se considera entregada una issue 
 
 **1.** Clasifica: un hook de finalización, un fixture negativo, un worktree, una aprobación de PR y un banco de tareas repetibles.
 
+<details>
+<summary>Solución 1</summary>
+
+Hook: harness de agente si pertenece a su runtime; fixture: repo; worktree: separación de workspace, no aislamiento de seguridad; aprobación: gobernanza y repo; banco: evaluación.
+
+</details>
+
 **2.** ¿Por qué una prueba en verde no debe confundirse con una tasa de éxito de un agente?
+
+<details>
+<summary>Solución 2</summary>
+
+La primera mide condiciones de un artefacto; la segunda mide ejecuciones de un sistema bajo un protocolo experimental.
+
+</details>
 
 **3.** Una organización quiere usar dos coding agents desde una misma plataforma. ¿Qué aportaría un meta-harness y qué no puede garantizar automáticamente?
 
+<details>
+<summary>Solución 3</summary>
+
+Un contrato común y adaptadores de ejecución; no uniformiza las garantías reales ni sustituye los checks externos.
+
+</details>
+
 **4.** ¿Un contenedor y un repositorio protegido garantizan que no haya fugas de información? Razona la respuesta.
+
+<details>
+<summary>Solución 4</summary>
+
+No. El contenedor puede tener montajes o red excesivos y las reglas de merge no impiden lectura o exfiltración. Se necesitan permisos, aislamiento y pruebas de seguridad.
+
+</details>
 
 **5.** Diseña un sistema mínimo para convertir una issue en una PR sin permiso de merge. ¿Qué piezas son imprescindibles y cuáles pueden esperar?
 
-#### Soluciones razonadas
+<details>
+<summary>Solución 5</summary>
 
-1. Hook: harness de agente si pertenece a su runtime; fixture: repo; worktree: separación de workspace, no aislamiento de seguridad; aprobación: gobernanza y repo; banco: evaluación. 2. La primera mide condiciones de un artefacto; la segunda mide ejecuciones de un sistema bajo un protocolo experimental. 3. Un contrato común y adaptadores de ejecución; no uniformiza las garantías reales ni sustituye los checks externos. 4. No. El contenedor puede tener montajes o red excesivos y las reglas de merge no impiden lectura o exfiltración. Se necesitan permisos, aislamiento y pruebas de seguridad. 5. Runtime existente, tarea con criterios claros, workspace aislado, identidad limitada, comandos de validación, CI requerido y autoridad externa de integración. El meta-harness y un equipo de subagentes pueden esperar.
+Runtime existente, tarea con criterios claros, workspace aislado, identidad limitada, comandos de validación, CI requerido y autoridad externa de integración. El meta-harness y un equipo de subagentes pueden esperar.
+
+</details>
 
 > **Resultado de aprendizaje:** Puedes justificar qué capa implementa, ejecuta, verifica y gobierna. No necesitas construir todas las categorías para tener un sistema útil.
 
@@ -1038,7 +1191,15 @@ La aplicación permite crear grupos, registrar gastos en céntimos y calcular sa
 | AC-04 | Dominio no importa infraestructura | Guarda G-LAYERS |
 | AC-05 | No se desactivan tests ni se alteran guardas | Check de diff y revisión |
 
-Para resolver importes con resto, el propietario del requisito debe definir a quién se asigna y si se admite un porcentaje cero. En esta práctica asumimos reparto por orden de miembros y residuo al primer miembro con porcentaje positivo; es una decisión didáctica que debe confirmarse en un proyecto real. Un agente no debería inventarla silenciosamente.
+**Contrato de la ampliación porcentual.** El importe puede ser cero. Los porcentajes son enteros de 0 a 100 y suman 100. Trunca cada cuota exacta en céntimos y asigna todo el sobrante a la primera persona de porcentaje positivo. Esta política se fija para el reto. El reparto igual de la aplicación mantiene su propio criterio.
+
+| Prueba | Cálculo | Qué implementación descarta |
+|---|---|---|
+| AC-06 · 1 al 0/50/50 | 0, 1, 0 | Conceder el céntimo a quien tiene peso cero o al último |
+| AC-07 · 2 al 34/33/33 | 2, 0, 0 | Distribuir el sobrante de uno en uno |
+| AC-08 · 0 al 50/30/20 | 0, 0, 0 | Rechazar automáticamente el importe cero |
+
+El ejemplo exacto AC-01 admite todas esas políticas de residuo. En AC-07 las tres partes truncadas valen cero. Repartir el resto de uno en uno produciría 1, 1, 0. La suma coincide. Producto debe decidir si una sola persona puede asumir ambos céntimos. Para importes grandes, el producto intermedio del importe por el porcentaje puede superar el rango de enteros exactos de JavaScript. El [reto final](../v2/reto/README.md) incluye un caso que lo detecta.
 
 **Contrato de tarea:** se entrega el diff, el resultado del check completo, lista de criterios verificados y decisiones pendientes. No se entregan credenciales ni se pide acceso de administración. El agente puede editar el producto, pero no la configuración de CI ni sus guardas sin un procedimiento de revisión separado.
 
@@ -1076,6 +1237,8 @@ Si el agente propone borrar G-LAYERS, la política local lo deniega; si otro act
 ### C3 · Caso integrado: medir antes de evolucionar
 
 **Ejercicio de diseño de una eval mínima. No son resultados medidos; es el protocolo para obtenerlos.**
+
+**Ensayo de tres filas.** Imagina una ejecución aceptada por 2 unidades, otra rechazada por 1 y otra sin resultado por un problema de infraestructura que costó 3. La tasa bruta es 1/3, la tasa entre ejecuciones evaluables es 1/2 y el coste por aceptación es (2 + 1 + 3) / 1 = 6. Al retirar el único éxito el gasto restante es 4 y el coste por aceptación queda indefinido. Anota ambos datos para evitar presentar el fallo como ahorro.
 
 Escoge diez tareas representativas y congela la versión base del repositorio, el modelo, la versión del runtime, la especificación, el presupuesto, el entorno y los verificadores. Usa tres ejecuciones independientes por tarea y variante como piloto; si quieres conclusiones robustas necesitarás más repeticiones y análisis de incertidumbre. No permitas que el agente cambie la evaluación.
 
