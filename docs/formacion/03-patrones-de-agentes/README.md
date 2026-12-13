@@ -1,6 +1,10 @@
 # Harness Engineering — Volumen 03: Patrones y arquitecturas de agentes
 
-> Harness Lab · Edición 1.0 · 12 de diciembre de 2026
+> Harness Lab · Edición 2.0 · 13 de diciembre de 2026
+
+[Ruta de estudio](../README.md) · [PDF](Harness_Engineering_Volumen_03_Patrones_y_Arquitecturas.pdf) · [Unidad 05](../v2/05.md) · [Repaso](../../auditoria-formacion/repaso-03.md) · [Laboratorio ZIP](Harness_Engineering_Volumen_03_Laboratorio.zip)
+
+**Cómo utilizar esta edición.** Escribe una primera respuesta a la pregunta de cada capítulo. Busca después el caso resuelto y contrasta tu criterio con el de la práctica. [Guía de ejecución](../v2/practicas/README.md) · [Cuaderno](../v2/cuaderno.md).
 
 ## Guía de estudio
 
@@ -24,6 +28,8 @@ En el volumen 1 vimos qué distingue un agente de un modelo; en el volumen 2 con
 - [Bibliografía](#bibliografía-y-documentación)
 
 # 12. Patrones de workflows y orquestación
+
+**Dos lectores tardan 4 y 6 segundos y el ensamblador tarda 2. ¿Cuánto ahorras realmente al añadir paralelismo?** [Unidad 05](../v2/05.md) · [Caso resuelto](#caso-12)
 
 ## Modelo mental: separar topología, decisión y rol
 
@@ -56,7 +62,7 @@ La clasificación de Anthropic de 2024 sigue siendo útil para workflows [R1]; l
 
 ## 12.1. Sequential / Prompt Chaining
 
-**Concepto.** Una secuencia predefinida de etapas transforma una entrada en salidas intermedias que la siguiente etapa consume. En prompt chaining, las etapas pueden ser simples llamadas al modelo; en una cadena de agentes, cada etapa puede tener su propio runtime. El orden lo conoce el diseñador antes de ejecutar. Si se permite retroceder o elegir otro paso, la cadena empieza a convertirse en un grafo.
+**Concepto.** Una cadena sirve cuando conoces de antemano el orden de las transformaciones y puedes verificar qué debe producir cada eslabón. En una migración, inventariar campos precede a diseñar su correspondencia y esta precede a generar pruebas. Una etapa puede consistir en una llamada al modelo o en una sesión completa con herramientas. En ambos casos conviene definir qué sucede si el inventario está incompleto. Continuar con un dato ausente propagaría el error a todas las etapas posteriores.
 
 ```mermaid
 flowchart LR
@@ -147,6 +153,16 @@ F --> G["Decisión según política"]
 Con tiempos de 5, 8 y 12 segundos, una ejecución ideal secuencial tarda 25 s; en paralelo, unos 12 s más planificación y unión. El número de llamadas y su coste no desaparecen. Las colas y cuotas pueden reducir la ganancia. Para modificaciones de código, usa worktrees y contratos de propiedad; para revisiones del mismo diff, el acceso solo lectura hace el patrón especialmente sencillo.
 
 **Riesgos.** Saturación del proveedor, carreras sobre recursos compartidos, duplicación, resultados incompatibles, cancelación tardía y fallos del agregador. Limita `max_concurrency`, reserva presupuesto antes de despachar y usa un timeout global. Evalúa p50/p95 y éxito final, no solo el tiempo de la rama más rápida. Si una rama depende de la salida de otra, exprésalo como una dependencia en lugar de paralelizarlas artificialmente.
+
+<a id="caso-12"></a>
+
+### El tiempo que impone la rama más lenta
+
+Si B necesita un identificador producido por A, el camino completo dura 4 + 6 + 2 = 12 segundos. Si ambos reciben sus identificadores desde la entrada y pueden ejecutarse a la vez, el ensamblador espera al último. El mínimo ideal es 6 + 2 = 8 segundos. El **camino crítico** es la secuencia de dependencias que fija ese mínimo con recursos suficientes.
+
+Añade 3 segundos de preparación común al diseño paralelo y otro segundo de coordinación. Los dos diseños vuelven a durar 12 segundos. Además, la suma del tiempo de los lectores sigue siendo 10. Ahorrar tiempo de espera del usuario y ahorrar consumo del proveedor son objetivos distintos.
+
+**Variante.** Si una sola llamada puede recuperar los dos registros en 5 segundos con el mismo alcance de permisos, esa alternativa tardaría 7 segundos incluyendo el ensamblado. Antes de dividir el trabajo, compara con la mejor operación individual que tengas disponible.
 
 ## 12.5. Evaluator-Optimizer
 
@@ -496,6 +512,8 @@ Ejemplo: Cuentas claras. Para documentación, una sola sesión; para cambios de 
 
 # 13. Roles y especialización de agentes
 
+**Dos revisores llegan a la misma conclusión porque ambos leyeron el mismo resumen. ¿Qué incertidumbre ha disminuido?** [Unidad 05](../v2/05.md) · [Caso resuelto](#caso-13)
+
 ## De la responsabilidad al componente
 
 Un rol es una responsabilidad. Una implementación puede ser una función, un agente con loop propio, una skill que se carga dentro de otro agente, o una persona. Crear un archivo `reviewer.md` define comportamiento esperado, pero no garantiza aislamiento ni independencia. Para que un rol sea una frontera operativa, el harness debe materializar permisos, contexto, herramientas y validación de su contrato.
@@ -528,7 +546,7 @@ F --> G["Autoridad humana / servidor"]
 
 ## 13.1. Coordinador
 
-**Responsabilidad.** Mantener la coherencia del objetivo global. Recibe una intención, identifica qué capacidades necesita y consolida resultados parciales. En un flujo dinámico puede decidir que hace falta más investigación, pedir a un planner que descomponga el trabajo o solicitar aclaración. Su entrada incluye objetivo, restricciones, catálogo de especialistas y estado resumido; su salida es una propuesta de tareas o un resultado consolidado con evidencias y bloqueos.
+**Responsabilidad.** El coordinador conserva el objetivo global y determina qué trabajo parcial sigue siendo útil. Recibe el encargo, sus restricciones, las capacidades disponibles y un resumen del progreso. Cuando dos especialistas discrepan, debe precisar si falta evidencia, si hace falta otro plan o si el usuario debe decidir una regla. Su salida puede ser una petición de trabajo adicional o un resultado consolidado que identifique los hechos verificados, las dudas y los bloqueos.
 
 **Implementación.** En un sistema con LLM coordinador, registra las operaciones de delegación como herramientas con esquemas cerrados. No permitas que invente workers fuera del catálogo. El coordinador no necesita acceso a todas las credenciales de los especialistas; invoca por identidad y recibe únicamente sus resultados. El motor controla la profundidad y presupuesto de las delegaciones.
 
@@ -658,6 +676,23 @@ Un rol no presupone un proceso; un agente puede desempeñar varios roles. Un sub
 
 Para separar roles de forma útil, pregunta: ¿necesito independencia de contexto, herramientas distintas, paralelismo, responsabilidad separada, otro modelo o evidencia independiente? Si la respuesta es no, una función, instrucción o skill puede bastar. Si es sí, una nueva ejecución con un contrato y permisos distintos puede tener sentido.
 
+<a id="caso-13"></a>
+
+### Independencia de criterio y de evidencia
+
+En una migración, el agente de implementación resume «todos los pedidos coinciden» a partir del número total de filas. El revisor consulta ese resumen y confirma el resultado. Una factura perdida y otra duplicada mantienen el recuento. Aunque cambies de proveedor de modelo, ambos verán la misma observación insuficiente.
+
+| Responsabilidad | Entrada que necesita | Afirmación que puede sostener |
+|---|---|---|
+| Implementación | Contrato y muestras permitidas | El cambio está disponible |
+| Validación | Conjunto de referencia y salida del candidato | Coinciden claves, multiplicidades y valores elegidos |
+| Revisión | Diferencias, alcance y excepciones | Las desviaciones tienen justificación |
+| Aceptación funcional | Regla y casos límite acordados | El comportamiento corresponde al negocio |
+
+Añadir otro revisor tiene valor cuando introduce una perspectiva o fuente de evidencia distinta. Si el mismo resumen alimenta todas las revisiones, invierte primero en una comparación independiente con los datos de referencia.
+
+**Pregunta de diseño.** ¿Qué harías si una factura puede tener varias líneas legítimas? Cambiar la clave a factura y línea evita clasificar esas líneas como duplicados.
+
 ## 13.17. Cuándo utilizar una skill en lugar de un subagente
 
 Una skill es adecuada cuando el agente ya sabe qué objetivo persigue pero necesita el procedimiento de la organización: crear un endpoint, escribir una migración, abrir una PR o preparar un ADR. El agente carga instrucciones y recursos pertinentes, trabaja en su propio contexto y conserva su autoridad. Un subagente resulta útil cuando la tarea necesita una sesión especializada, otro presupuesto o aislamiento de contexto y herramientas.
@@ -695,9 +730,11 @@ Esta matriz es una política de referencia didáctica, no una característica qu
 
 # 14. Diseño de sistemas multiagente
 
+**¿Puede Git combinar dos cambios que superan sus pruebas por separado y producir un programa incorrecto?** [Unidad 05](../v2/05.md) · [Caso resuelto](#caso-14)
+
 ## 14.1. Orquestación determinista frente a orquestación mediante IA
 
-En la orquestación determinista, la siguiente transición es una función del estado y de las reglas. Un resultado `FAIL` en un check obligatorio lleva a reparación si quedan intentos y a bloqueo si no. En la orquestación mediante IA, el modelo puede interpretar la situación y proponer una acción. Esta flexibilidad tiene valor cuando no sabemos qué subtarea será necesaria o cómo interpretar una petición ambigua. También introduce variabilidad en la trayectoria, no solo en el texto.
+Una transición es determinista cuando el estado observado y las reglas bastan para elegir el paso siguiente. Ante un fallo obligatorio, el controlador puede ordenar reparación si quedan intentos y bloquear en caso contrario. Elegir qué parte del programa investigar quizá requiera interpretar el problema. Ahí puede ayudar el modelo. Mantén separadas la elección de una hipótesis y la autorización para continuar. La primera puede variar entre ejecuciones sin que cambien las condiciones de entrega.
 
 | Decisión | Código por defecto | IA cuando aporta valor |
 |---|---|---|
@@ -913,6 +950,29 @@ git worktree remove ../lab-T1
 No se debe eliminar un worktree con cambios pendientes sin conservarlos. El scheduler registra base, rama, directorio y propietario. Evita compartir puertos, ficheros temporales y bases de datos; usa nombres y entornos por ejecución. Un coordinador de integración valida conflictos y vuelve a correr los checks sobre la unión final. Un check verde por separado no garantiza verde en conjunto.
 
 **Ejercicio.** Crea dos worktrees desde el mismo SHA y realiza cambios en archivos distintos. Después provoca un conflicto semántico con una interfaz compartida. Observa que Git puede aceptar ambas modificaciones pero los tests de integración detectan la incompatibilidad. El aislamiento de contexto del agente tampoco reemplaza el aislamiento de archivos.
+
+<a id="caso-14"></a>
+
+### Una integración limpia puede ser incorrecta
+
+Una rama amplía los datos de entrada en un archivo. Otra optimiza la función de cálculo en un archivo distinto. Git puede combinar ambos textos sin pedir intervención. El contrato implícito sobre la longitud de los datos ha cambiado.
+
+```python
+base = [1, 2]
+nueva_entrada = [1, 2, 3]
+
+def optimizada(xs):
+    return xs[0] + xs[1]
+
+assert sum(nueva_entrada) == 6             # Rama de datos
+assert optimizada(base) == 3               # Rama de cálculo
+assert optimizada(nueva_entrada) != 6      # La unión pierde el 3
+assert sum(nueva_entrada) == 1 + 2 + 3     # Reparación
+```
+
+La tercera aserción documenta la reproducción del defecto. Para una prueba de regresión permanente, exige que la función pública acepte la nueva entrada y devuelva 6. Comprueba que falla con la versión defectuosa y pasa con la corregida. Añade una lista de longitud distinta para evitar otra solución de tamaño fijo.
+
+Al trabajar con dos worktrees, conserva los commits y los informes antes de retirar ambos directorios de trabajo. Verifica la revisión que integra las dos ramas. Si el orden de integración cambia, registra cuál has evaluado.
 
 ## 14.12. Selección de modelos por agente
 
@@ -1198,6 +1258,8 @@ E -->|agotado| H["Bloquear dependientes"]
 
 Copia el siguiente bloque en un fichero `orchestrator.py`. Requiere Python 3.10+ y utiliza únicamente la biblioteca estándar. Los agentes simulados son funciones con entradas y salidas; en un sistema real, cada una sería un adaptador que invoca un runtime como el estudiado en el volumen 2. La función `run` conserva el control del proceso.
 
+**Contrato del plan.** El presupuesto es un entero mayor o igual que cero. Los intentos por tarea son enteros positivos. Una misma dependencia solo puede aparecer una vez. Validamos antes del primer trabajador. En Python, [bool es una subclase de int](https://docs.python.org/3/library/functions.html#bool). Una cota 3,5 dejaría entrar una cuarta llamada al cumplirse 3 < 3,5. El controlador exige el tipo entero exacto y verifica las dependencias antes de convertirlas en conjuntos para [TopologicalSorter](https://docs.python.org/3/library/graphlib.html).
+
 ```python
 from dataclasses import dataclass
 from graphlib import TopologicalSorter, CycleError
@@ -1235,8 +1297,12 @@ def validate_plan(tasks: list[Task], roles: set[str]):
     if len(by_id) != len(tasks) or not tasks:
         raise ValueError("duplicate or empty plan")
     for t in tasks:
-        if t.role not in roles or t.max_attempts < 1:
-            raise ValueError("invalid role or attempts")
+        if t.role not in roles:
+            raise ValueError("invalid role")
+        if type(t.max_attempts) is not int or t.max_attempts < 1:
+            raise ValueError("intentos")
+        if len(set(t.deps)) != len(t.deps):
+            raise ValueError("dependencia repetida")
         if not set(t.deps) <= by_id.keys():
             raise ValueError("unknown dependency")
     try:
@@ -1250,8 +1316,8 @@ def validate_plan(tasks: list[Task], roles: set[str]):
 
 def run(tasks: list[Task], workers: dict[str, Worker],
         validate: Validator, budget: int):
-    if budget < 0:
-        raise ValueError("negative budget")
+    if type(budget) is not int or budget < 0:
+        raise ValueError("presupuesto")
     by_id, order = validate_plan(tasks, set(workers))
     results: dict[str, Result] = {}
     events: list[tuple[str, str, int]] = []
@@ -1368,6 +1434,34 @@ class OrchestratorTests(unittest.TestCase):
         self.assertEqual(r["C"].status, "BLOCKED")
         self.assertEqual(spent, 3)
 
+    def test_rejects_bad_limits_before_any_work(self):
+        from unittest.mock import Mock
+        worker = Mock()
+        workers = {"reader": worker, "builder": worker}
+        for limit in [True, -1, 3.5]:
+            with self.assertRaisesRegex(ValueError, "presupuesto"):
+                run(demo_plan(), workers, verifier, limit)
+        for limit in [False, 0, -1, 1.5]:
+            plan = [Task("A", "reader", max_attempts=limit)]
+            with self.assertRaisesRegex(ValueError, "intentos"):
+                run(plan, workers, verifier, 4)
+        plan = [Task("A", "reader"), Task("B", "builder", ("A", "A"))]
+        with self.assertRaisesRegex(ValueError, "dependencia repetida"):
+            run(plan, workers, verifier, 4)
+        worker.assert_not_called()
+
+    def test_zero_budget(self):
+        r, _, spent = run(demo_plan(), self.workers, verifier, 0)
+        self.assertEqual((spent, r["C"].status), (0, "BLOCKED"))
+
+    def test_combined_contract(self):
+        original, extended = [1, 2], [1, 2, 3]
+        def first_two(xs):
+            return xs[0] + xs[1]
+        self.assertEqual(first_two(original), 3)
+        self.assertNotEqual(first_two(extended), 6)
+        self.assertEqual(sum(extended), 6)
+
     def test_cycle(self):
         with self.assertRaises(ValueError):
             run([Task("A", "reader", ("B",)),
@@ -1416,7 +1510,7 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-**Verificación de esta edición.** Se extrajeron y ejecutaron ambos bloques con Python. Las diez pruebas pasaron; la demostración consumió cuatro intentos y terminó con C en PASS. No se conectaron agentes ni servicios reales.
+**Verificación de esta edición.** Se extrajeron y ejecutaron ambos bloques con Python. Las trece pruebas pasaron y el trabajador no recibió llamadas con las ocho entradas inválidas. La demostración consumió cuatro intentos y terminó con C en PASS. No se conectaron agentes ni servicios reales.
 
 ## Evolución del laboratorio
 
@@ -1437,21 +1531,32 @@ El laboratorio Cuentas claras sirve para practicar ambos harnesses [L1–L3]. Im
 
 ## Diseño de flujo
 
+**Figura 34a · Planificación e integración de T3**
+
 ```mermaid
 flowchart TD
-A["Issue / criterios"] --> B["Router: feature DB"]
-B --> C["Planner / DAG"]
-C --> D["Gate plan si necesario"]
-D --> E["T1 migración"]
-D --> F["T2 dominio"]
-E --> G["T3 integración API"]
-F --> G
-G --> H["Check confiable"]
-H -->|fallo reparable| G
-H -->|PASS| I["Reviewer solo lectura"]
-I --> J["PR / evidencia"]
-J --> K["Servidor + aprobación"]
+A["Issue y criterios"] --> B["Elegir flujo de datos"]
+B --> C["Preparar y validar el plan"]
+C --> D["T1 · Migración"]
+C --> E["T2 · Dominio"]
+D --> F["T3 · Integración de API"]
+E --> F
 ```
+
+**Figura 34b · Decidir sobre el candidato T3**
+
+```mermaid
+flowchart TD
+F["T3 · Candidato"] --> G["Comprobación independiente"]
+G -->|Fallo con margen| R["Corregir T3"]
+R --> F
+G -->|Fallo sin margen| X["Bloquear y escalar"]
+G -->|PASS| H["Revisión de lectura"]
+H --> I["PR con evidencia"]
+I --> J["Decisión del servidor"]
+```
+
+**Ruta de error.** T3 espera a T1 y T2. Si el verificador rechaza T3, el controlador consulta el presupuesto. Con margen, el implementador entrega otra revisión y el verificador vuelve a empezar. Al agotar los intentos se registra el bloqueo sin enviar el candidato como válido. Solo una revisión verificada pasa al revisor.
 
 El orquestador recibe la issue y conserva el identificador de ejecución. El router elige el flujo de feature de datos. El planner propone tareas y criterios; el motor valida el DAG, ámbitos y presupuesto. Si la especificación contiene una decisión sensible no resuelta, la tarea se pausa. Cada worker trabaja en un worktree sobre la base definida; los cambios se integran solo con su evidencia. El validador ejecuta el check completo sobre el commit integrado, no sobre un estado local distinto. El revisor examina la intención y emite hallazgos; no aprueba la PR. El servidor aplica checks obligatorios y protección de ramas.
 
@@ -1626,7 +1731,7 @@ Las fuentes primarias se usan para nomenclatura, orientación de diseño y evide
 | R8 | [Capable language models can outgrow the benefits of collaboration](https://www.nature.com/articles/s42256-026-01268-y) — Nature Machine Intelligence | Investigación, 2026 |
 | R9 | [Building a C compiler with parallel Claudes](https://www.anthropic.com/research/building-c-compiler) — Anthropic | Prototipo de investigación, 2026 |
 | R10 | [MCP Python SDK: First steps](https://py.sdk.modelcontextprotocol.io/get-started/first-steps/) | Documentación viva |
-| R11 | [A2A Protocol specification](https://a2a-protocol.org/latest/specification/agent-card/) | Especificación viva |
+| R11 | [A2A Protocol specification](https://a2a-protocol.org/v1.0.1/specification/) | Versión 1.0.1 |
 | R12 | [git-worktree](https://git-scm.com/docs/git-worktree) | Documentación oficial Git |
 | R13 | [MAS-Orchestra](https://proceedings.mlr.press/v306/ke26c.html) — ICML | Investigación, jul. 2026 |
 | R14 | [Scaling Multi-Agent Intelligence with Substrate-Centric Coordination](https://arxiv.org/abs/2610.16120) | Preprint, oct. 2026 |

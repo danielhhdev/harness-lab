@@ -4,7 +4,7 @@
 
 ¿Qué tendrías que comprobar para aceptar un cambio escrito por un agente? En la primera práctica recibirás tres respuestas. Las tres pasan una prueba y solo una reparte bien el dinero. A partir de ahí vas a construir el criterio para decidir cuándo una ejecución puede avanzar, cuándo necesita reparar y quién acepta el resultado.
 
-Esta es la **ruta de estudio v2** que acompaña a los siete manuales de la edición 1.0. Cada unidad empieza con una decisión, contiene un caso corregible y termina con un problema nuevo. Los números de unidad marcan el orden de trabajo. Los volúmenes mantienen su numeración original.
+Esta es la **ruta de estudio v2** que acompaña a los siete manuales de la edición 2.0. Cada unidad empieza con una decisión, contiene un caso corregible y termina con un problema nuevo. Los números de unidad marcan el orden de trabajo. Los volúmenes mantienen su numeración original.
 
 ## Primera vuelta
 
@@ -40,15 +40,17 @@ La última orden es una comprobación técnica separada. Puedes ejecutar un volu
 
 ## Biblioteca de consulta
 
-| Manual | Capítulos | Práctica v2 |
-|---|---|---|
-| [01 · Fundamentos](01-fundamentos/) | 1–3 | [Contrato de aceptación](v2/01.md) |
-| [02 · Agent Harness](02-agent-harness/) | 4–11 | [Bucle](v2/02.md) y [configuración](v2/03.md) |
-| [03 · Patrones de agentes](03-patrones-de-agentes/) | 12–14 | [Orquestación](v2/05.md) |
-| [04 · Repository Harness](04-repository-harness/) | 15–21 | [Comando común](v2/02.md) y [guardas](v2/04.md) |
-| [05 · Advanced Harness Engineering](05-advanced-harness/) | 22–27 | [Recuperación y evaluación](v2/06.md) |
-| [06 · Herramientas, frameworks y protocolos](06-herramientas-y-frameworks/) | 28–31 | [Selección y contratos](v2/07.md) |
-| [07 · AI Software Factory](07-ai-software-factory/) | 32–35 | [Integración](v2/08.md) |
+Los siete manuales contienen un caso resuelto por capítulo. En cada volumen puedes alternar entre su versión de lectura en GitHub y el PDF. Desde el segundo también puedes descargar el laboratorio independiente. Las prácticas adicionales y el reto viven en esta ruta.
+
+| Manual | Capítulos | Práctica v2 | Descargas |
+|---|---|---|---|
+| [01 · Fundamentos](01-fundamentos/) | 1–3 | [Contrato de aceptación](v2/01.md) | [PDF](01-fundamentos/Harness_Engineering_Volumen_01_Fundamentos.pdf) |
+| [02 · Agent Harness](02-agent-harness/) | 4–11 | [Bucle](v2/02.md) y [configuración](v2/03.md) | [PDF](02-agent-harness/Harness_Engineering_Volumen_02_Agent_Harness.pdf) · [ZIP](02-agent-harness/Harness_Engineering_Volumen_02_Laboratorio.zip) |
+| [03 · Patrones de agentes](03-patrones-de-agentes/) | 12–14 | [Orquestación](v2/05.md) | [PDF](03-patrones-de-agentes/Harness_Engineering_Volumen_03_Patrones_y_Arquitecturas.pdf) · [ZIP](03-patrones-de-agentes/Harness_Engineering_Volumen_03_Laboratorio.zip) |
+| [04 · Repository Harness](04-repository-harness/) | 15–21 | [Comando común](v2/02.md) y [guardas](v2/04.md) | [PDF](04-repository-harness/Harness_Engineering_Volumen_04_Repository_Harness.pdf) · [ZIP](04-repository-harness/Harness_Engineering_Volumen_04_Laboratorio.zip) |
+| [05 · Advanced Harness Engineering](05-advanced-harness/) | 22–27 | [Recuperación y evaluación](v2/06.md) | [PDF](05-advanced-harness/Harness_Engineering_Volumen_05_Advanced_Harness_Engineering.pdf) · [ZIP](05-advanced-harness/Harness_Engineering_Volumen_05_Laboratorio.zip) |
+| [06 · Herramientas, frameworks y protocolos](06-herramientas-y-frameworks/) | 28–31 | [Selección y contratos](v2/07.md) | [PDF](06-herramientas-y-frameworks/Harness_Engineering_Volumen_06_Herramientas_Frameworks_Protocolos.pdf) · [ZIP](06-herramientas-y-frameworks/Harness_Engineering_Volumen_06_Laboratorio.zip) |
+| [07 · AI Software Factory](07-ai-software-factory/) | 32–35 | [Integración](v2/08.md) | [PDF](07-ai-software-factory/Harness_Engineering_Volumen_07_AI_Software_Factory.pdf) · [ZIP](07-ai-software-factory/Harness_Engineering_Volumen_07_Laboratorio.zip) |
 
 [Índice de los 35 capítulos](v2/indice.md) · [Cambios y límites de la edición](v2/edicion.md) · [Guía del proyecto](../guia-del-laboratorio.md)
 

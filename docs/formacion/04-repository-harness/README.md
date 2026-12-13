@@ -1,6 +1,10 @@
 # Harness Engineering — Volumen 04: Repository Harness
 
-> Harness Lab · Edición 1.0 · 12 de diciembre de 2026
+> Harness Lab · Edición 2.0 · 13 de diciembre de 2026
+
+[Ruta de estudio](../README.md) · [PDF](Harness_Engineering_Volumen_04_Repository_Harness.pdf) · [Unidad 02](../v2/02.md) · [Unidad 04](../v2/04.md) · [Repaso](../../auditoria-formacion/repaso-04.md) · [Laboratorio ZIP](Harness_Engineering_Volumen_04_Laboratorio.zip)
+
+**Cómo utilizar esta edición.** Escribe una primera respuesta a la pregunta de cada capítulo. Busca después el caso resuelto y contrasta tu criterio con el de la práctica. [Guía de ejecución](../v2/practicas/README.md) · [Cuaderno](../v2/cuaderno.md).
 
 ## Guía de estudio
 
@@ -30,11 +34,28 @@ C --> B
 
 *Figura 1. Del objetivo al cambio aceptado; ninguna etapa sustituye a la siguiente.*
 
+## Índice de capítulos
+
+- [15. Fundamentos del harness de repositorio](#15-fundamentos-del-harness-de-repositorio)
+- [16. Arquitectura de un harness de repositorio](#16-arquitectura-de-un-harness-de-repositorio)
+- [17. Contexto y conocimiento del repositorio](#17-contexto-y-conocimiento-del-repositorio)
+- [18. Guardas y restricciones arquitectónicas](#18-guardas-y-restricciones-arquitectónicas)
+- [19. Testing del propio harness](#19-testing-del-propio-harness)
+- [20. CI/CD y protección del repositorio](#20-cicd-y-protección-del-repositorio)
+- [21. Construcción de un harness de repositorio](#21-construcción-de-un-harness-de-repositorio)
+- [Anexo A. Laboratorio ejecutable: un Repository Harness mínimo](#anexo-a-laboratorio-ejecutable-un-repository-harness-mínimo)
+- [Anexo B. Caso integrado: de una issue a una PR aceptable](#anexo-b-caso-integrado-de-una-issue-a-una-pr-aceptable)
+- [Anexo C. Preguntas de autoevaluación](#anexo-c-preguntas-de-autoevaluación)
+- [Anexo D. Glosario técnico](#anexo-d-glosario-técnico)
+- [Bibliografía y referencias](#bibliografía-y-referencias)
+
 # 15. Fundamentos del harness de repositorio
+
+**¿Cuántos controles tienes si el editor, el agente y la CI invocan la misma guarda?** [Unidad 02](../v2/02.md) · [Caso resuelto](#caso-15)
 
 ## 15.1. Qué es un Repository Harness
 
-Un harness de repositorio es el conjunto de conocimiento, herramientas, pruebas, reglas ejecutables, políticas de integración y mecanismos de evidencia que rodean el ciclo de modificación de un repositorio. Hace que el código sea comprensible para los ejecutores y que su aceptación dependa de propiedades observables. Su alcance incluye elementos versionados (scripts, pruebas, configuración) y elementos externos (rulesets, identidad, infraestructura de CI, protecciones de secretos). No se reduce al directorio `tools/guards`.
+El **harness de repositorio** reúne los mecanismos que orientan el trabajo y permiten decidir qué cambios pueden incorporarse. Una parte se versiona con el proyecto, por ejemplo las instrucciones, los scripts y las pruebas. Otra reside fuera del árbol de archivos, como la identidad de la CI y las reglas de integración del servidor. Para averiguar qué propiedad está garantizada hay que seguir la cadena desde la entrada que inspecciona el comprobador hasta la decisión que consume su resultado.
 
 Imagina que un agente recibe «añade un endpoint para consultar gastos». Puede conocer el framework y aun así violar una regla de capas, usar decimales para representar dinero o dejar una autorización incompleta. Un harness proporciona referencias sobre cómo se construyen endpoints y, además, comprueba los resultados contra reglas independientes. En un flujo de integración, la decisión del modelo es una propuesta, nunca el único certificado de calidad.
 
@@ -153,6 +174,16 @@ La diferencia es de autoridad, no de tecnología. Una ayuda facilita el comporta
 
 La prueba práctica es intentar omitir la capa en un repositorio desechable y observar qué ocurre. Si el commit se puede integrar pese al incumplimiento, no se ha demostrado una barrera de admisión. Un job con salida cero por error es una comprobación defectuosa aunque su nombre esté en una lista de checks requeridos.
 
+<a id="caso-15"></a>
+
+### De un aviso rápido a una condición de integración
+
+Hay varias oportunidades de detectar el defecto y un solo algoritmo de detección. El editor reduce el tiempo hasta el primer aviso. El agente puede corregirlo durante la sesión. La CI vuelve a comprobar la revisión en un entorno compartido. La política del servidor decide si se admite una revisión con resultado ausente o desfavorable.
+
+Prueba dos fallos diferentes. En el primero, omite la ejecución local de una práctica de laboratorio. Una validación independiente sobre el candidato puede recuperar la evidencia. En el segundo, imagina que el algoritmo devuelve siempre una lista vacía. Todas las invocaciones del mismo algoritmo podrían aprobar la infracción. Necesitas entonces una prueba conocida que exija un rechazo concreto.
+
+**Principio de diseño.** Para evaluar la redundancia, enumera qué causa de fallo puede dejar inoperantes a todos los controles simultáneamente. Un segundo punto de ejecución aporta valor incluso con el mismo código, aunque comparte los defectos del detector.
+
 ## 15.8. Reglas deterministas frente a probabilísticas
 
 Una regla determinista debería devolver el mismo veredicto para las mismas entradas y versión de herramienta. El test de una suma, el análisis de dependencias y la comprobación de una ruta son ejemplos. El determinismo no implica ausencia de errores: el analizador puede tener limitaciones o la regla puede representar mal el requisito. Una regla puede depender del tiempo o de datos externos; se hace reproducible suministrando una fecha o un snapshot de entradas.
@@ -246,9 +277,11 @@ El verificador externo no debe ejecutar scripts no confiables con sus credencial
 
 # 16. Arquitectura de un harness de repositorio
 
+**Una tarea falla durante la comprobación de tipos. Al abrir el informe tampoco ves infracciones de arquitectura. ¿Pasaron las guardas?** [Unidad 02](../v2/02.md) · [Caso resuelto](#caso-16)
+
 ## 16.1. Capa de conocimiento e instrucciones
 
-Esta capa entrega contexto de trabajo: alcance de la aplicación, arquitectura, reglas de negocio, convenciones, procedimientos y criterios de aceptación. Tiene una interfaz de consumo humana y agéntica. Un agente que abre el repositorio debería poder responder: qué comando ejecuta, dónde está un ejemplo similar, qué restricciones afectan a la ruta y cómo comprobar el resultado.
+La capa de conocimiento debe permitir que una persona o un agente lleguen desde una petición de negocio hasta una prueba concreta. Ante «cambia el reparto», el lector necesita localizar el dominio, encontrar un ejemplo parecido, descubrir qué restricciones se aplican a esa ruta y ejecutar la validación. Una buena prueba de esta capa consiste en dar una tarea pequeña a alguien que acaba de abrir el repositorio y anotar qué decisiones tuvo que adivinar.
 
 Elige documentos con responsabilidades distintas: `AGENTS.md` como entrada, `ARCHITECTURE.md` como mapa de límites, `docs/specs/` para contratos, `docs/adr/` para motivos y `README.md` para puesta en marcha. Evita múltiples instrucciones divergentes. Las políticas efectivas no deben duplicarse manualmente en veinte documentos; referencia un ID de regla y su registro. Usa validaciones de enlaces y un dueño por área.
 
@@ -379,6 +412,23 @@ Una evidencia es un registro de que cierta comprobación se ejecutó sobre ciert
 
 El ejemplo es un contrato didáctico, no una attestation firmada. Un actor no confiable puede escribir el mismo JSON. Verifica quién lo produjo y el vínculo con el resultado del CI. Para artefactos de distribución, la procedencia (*provenance*) añade información del proceso de build y puede firmarse mediante mecanismos como SLSA [R15, R16]. No implica que el software sea correcto o libre de vulnerabilidades. Conserva evidencias según política de retención, minimiza datos sensibles y permite reproducir las comprobaciones críticas.
 
+<a id="caso-16"></a>
+
+### Qué demuestra una línea verde
+
+En la base de Cuentas claras, [package.json](../../../package.json) encadena las etapas de `npm run check` con `&&`. Esto permite reconstruir la ejecución cuando hay un fallo temprano.
+
+| Paso | Estado en el ejemplo | Dato disponible |
+|---|---|---|
+| Lint | Superado | Terminó con código cero |
+| Tipos | Fallido | El compilador devolvió un error |
+| Tests | Sin ejecutar | Ninguna observación nueva |
+| Guardas | Sin ejecutar | El escaneo sigue pendiente |
+
+Un informe que cuente los dos últimos como cero fallos hará parecer que la cobertura mejora cuando el proceso se interrumpe antes. Guarda un estado explícito por etapa, junto con la revisión y el identificador de ejecución. Si decides ejecutar controles independientes en paralelo, podrías obtener más diagnósticos a cambio de consumir recursos incluso en candidatos que ya sabes que van a rechazarse.
+
+**Comprueba el límite.** Un informe de la revisión anterior puede ayudar a localizar un cambio. Etiquétalo como histórico y evita mezclar sus etapas con las de la ejecución actual.
+
 ## 16.10. Capa de observabilidad
 
 Observa la salud del harness y del producto. Para una guarda registra su ID, estado, duración, versión y tipo de fallo. Para la CI registra revisiones, duración, resultado y causas. Para el proceso mide tasa de integración a la primera, retrabajo, defectos escapados y excepciones. El número de bloqueos no basta para decidir qué guarda aporta valor.
@@ -397,9 +447,11 @@ Una ejecución nocturna puede descubrir deuda, excepciones caducadas, vulnerabil
 
 # 17. Contexto y conocimiento del repositorio
 
+**¿Cómo decides si una tarea de un plan de trabajo ya está hecha cuando la guía dice una cosa y el código otra?** [Unidad 04](../v2/04.md) · [Caso resuelto](#caso-17)
+
 ## 17.1. Organización del repositorio
 
-Organizar un repositorio es diseñar interfaces para descubrir, modificar y verificar conocimiento. Las carpetas deben tener semántica y propietario; un agente no debería tener que inferir dónde está la composición o si `utils/` contiene lógica de negocio. Un ejemplo de estructura para Cuentas claras, inspirado en L3, es el siguiente. No presupone que todas las carpetas existan ya en el proyecto.
+Organizar un repositorio implica decidir qué información se puede deducir de una ruta y quién responde de mantenerla. Si el cálculo de dinero vive en una carpeta genérica de utilidades, resulta más difícil descubrir tanto su contrato como las reglas que deberían protegerlo. Una separación explícita entre dominio, entrada HTTP y persistencia facilita la navegación y permite comprobar las dependencias entre ellos. La siguiente estructura, inspirada en L3, representa el objetivo de diseño. Varias carpetas todavía son propuestas.
 
 ```text
 harness-lab/
@@ -599,11 +651,27 @@ Mide cobertura de mapeo entre páginas y módulos, número de enlaces rotos, tie
 
 > Repaso del capítulo 17. Diseña un mapa de documentación para una aplicación de tres capas. Para cada documento indica dueño, fuente autorizada, mecanismo de actualización y qué comprobación puede automatizarse.
 
+<a id="caso-17"></a>
+
+### Reconstruir el estado de Cuentas claras
+
+Usa la [revisión de referencia](https://github.com/danielhhdev/harness-lab/tree/95f4e854e4dbdc15d06c70aa0de56ee1c195f121) para distinguir tres preguntas.
+
+1. **¿Qué existe?** El [dominio](../../../src/domain/saldos.ts) define Grupo, Gasto y calcularSaldos. La [suite](../../../test/saldos.test.ts) contiene ejemplos y una prueba de propiedades que genera 1000 listas de gastos. Son mil entradas dentro de una prueba.
+2. **¿Qué se expone?** [La aplicación](../../../src/app.ts) publica salud y versión. Invocar la función de dominio no demuestra que exista un endpoint de saldos.
+3. **¿Qué falta?** La [guía revisada](../../guia-del-laboratorio.md) sitúa el registro de guardas, las reglas de dinero y tamaño y el hook de fin de turno entre los trabajos pendientes de la fase 1.
+
+La documentación antigua sigue siendo útil para explicar la secuencia de trabajo. Para afirmar qué se puede ejecutar hoy, contrasta cada instrucción con un archivo localizable y, cuando sea posible, un resultado reproducible.
+
+**Transferencia a una wiki de migración.** En cada regla registra tecnología, versión, procedencia y ejemplo de aplicación. Si cambia una convención de la plataforma, localiza las páginas derivadas de aquella versión antes de regenerarlas.
+
 # 18. Guardas y restricciones arquitectónicas
+
+**¿Qué significa exactamente un PASS de G-LAYERS si la regla tiene implementaciones distintas?** [Unidad 04](../v2/04.md) · [Caso resuelto](#caso-18)
 
 ## 18.1. Qué es una guarda (guard)
 
-Una guarda es un mecanismo que evalúa una propiedad y produce una decisión o una lista de violaciones. En el contexto de este volumen, la guarda del repositorio inspecciona una revisión candidata y sus entradas, no el pensamiento del agente. Una guarda puede ser código propio o un adaptador de una herramienta existente. Su eficacia depende de la regla, de la extracción de datos y de la política que consume el resultado.
+Una **guarda** comprueba una propiedad sobre una representación del cambio y comunica los incumplimientos. Hay tres lugares distintos en los que puede fallar. El extractor puede omitir una dependencia, la regla puede clasificarla mal o el sistema de integración puede ignorar el resultado. Diseña una prueba para cada etapa. Una herramienta existente puede proporcionar el análisis y un adaptador propio traducirlo al contrato común del repositorio.
 
 ```mermaid
 flowchart TD
@@ -715,6 +783,22 @@ export default { forbidden: [{
 ```
 
 Verifica que se analizan todos los módulos relevantes y se resuelven alias de TypeScript. Las reglas sobre dependencias de bytecode y código fuente tienen coberturas diferentes. Prueba también el adaptador: un archivo que no se importa nunca puede quedar fuera de un análisis que parte solo de puntos de entrada. Las dependencias por reflexión, configuración o red requieren otras evidencias. El capítulo no pretende que una regla de imports pruebe aislamiento total.
+
+<a id="caso-18"></a>
+
+### Dos reglas con el mismo identificador
+
+La [guarda del proyecto](../../../tools/guards/layers.mjs) localiza imports y reexportaciones con rutas relativas literales de TypeScript desde domain hacia infra. El anexo A recibe un grafo resuelto y exige que las dependencias internas de domain se mantengan en domain. La iteración práctica prevé restringir también las dependencias de app hacia infra y http.
+
+| Arista directa | Proyecto de referencia | Motor del anexo A |
+|---|---|---|
+| domain → domain | Admitida | Admitida |
+| domain → infra | Infracción | Infracción |
+| domain → shared | Sin diagnóstico | Infracción |
+
+La tercera fila es la más informativa. Los dos primeros casos producirían la misma captura de pantalla con cualquiera de las políticas. La tercera permite identificar cuál se está ejecutando. Para ensayar el límite transitivo, añade una ruta domain → shared → infra. Distingue prohibir la primera arista de demostrar que ningún camino acaba en infra. Este último requisito necesita recorrer el grafo y controlar las dependencias que no se han podido resolver.
+
+**Reproducción.** Ejecuta `python docs/formacion/v2/lab.py 4` desde la raíz con las dependencias instaladas. El ejercicio construye ficheros temporales para la guarda real y proporciona un grafo equivalente al motor didáctico.
 
 ## 18.7. Guardas de convenciones
 
@@ -887,9 +971,11 @@ La política del fragmento no detecta por sí sola checks ausentes: requiere val
 
 # 19. Testing del propio harness
 
+**¿Un equipo con un 10 % de falsos positivos puede encontrar un aviso equivocado de cada tres?** [Unidad 04](../v2/04.md) · [Caso resuelto](#caso-19)
+
 ## 19.1. Por qué hay que probar el harness
 
-Una guarda es software y puede tener defectos. Si una regla deja de detectar imports porque cambia el formato del grafo, es posible que todos los pipelines sigan en verde. Esto es peor que una avería visible: el equipo confía en un mecanismo que ha perdido su función. La pregunta no es «¿la guarda existe?», sino «¿qué experimento demuestra que distingue casos válidos e inválidos y que el servidor hace cumplir su resultado?».
+La prueba más reveladora de una guarda es presentar una infracción conocida en condiciones controladas. Una lista vacía puede significar que todo está bien o que el extractor ha dejado de reconocer el formato de entrada. Comprueba un caso válido, otro inválido y otro que carezca de la información necesaria para decidir. Exige el motivo preciso del rechazo. Por último, comprueba por separado qué hace el servidor con el resultado publicado.
 
 Hay tres niveles de verificación. Primero se prueba la lógica de la regla con datos controlados. Después se prueba el adaptador con archivos reales y escenarios de infraestructura. Finalmente se prueba la aplicación de la política con una PR o MR sintética en un repositorio de pruebas. Los niveles detectan fallos diferentes. Un test de función no demuestra que la CI la invoca, ni una sonda de rama demuestra que las reglas detectan todos los defectos. El análisis de Marmelab de septiembre de 2026 enfatiza esta diferencia entre pruebas del harness y evaluaciones de sus efectos sobre agentes [R2].
 
@@ -1030,6 +1116,21 @@ Un falso positivo es un caso permitido por la política real que la guarda recha
 
 Precisión = TP / (TP + FP); sensibilidad = TP / (TP + FN). La tasa de falsos positivos es FP / (FP + TN). No confundas esta tasa con uno menos la precisión. Con 8 violaciones detectadas, 2 omitidas, 4 bloqueos incorrectos y 36 válidos permitidos, precisión = 8/12 (66,7%), sensibilidad = 8/10 (80%) y FPR = 4/40 (10%). Son datos inventados para practicar. Si una categoría crítica tiene baja sensibilidad, revisa cobertura antes de añadir más alertas. Si el coste de falsos positivos es alto, ajusta alcance, parser o política, y vuelve a probar.
 
+<a id="caso-19"></a>
+
+### El denominador cambia la decisión
+
+Supón que 50 cambios han sido clasificados por revisión independiente. De 10 infracciones se detectan 8. De 40 cambios permitidos se bloquean 4. La matriz reconstruye qué población participa en cada tasa.
+
+| Resultado de la guarda | Infracción real | Cambio permitido |
+|---|---:|---:|
+| Avisa | 8 | 4 |
+| Deja pasar | 2 | 36 |
+
+La tasa de falsos positivos es 4/40 = 10 %. Entre los avisos, en cambio, 4/12 son incorrectos. La precisión es 8/12 y la sensibilidad es 8/10. Las dos afirmaciones de la pregunta son compatibles. Si el equipo recibe muchos más cambios válidos, el número de avisos equivocados puede aumentar con las mismas tasas condicionales.
+
+**Decisión.** Etiqueta también una muestra de los cambios admitidos. Revisar únicamente los avisos permite estimar su utilidad para el desarrollador, pero deja sin observar las infracciones que se escaparon.
+
 ## 19.12. Pruebas de regresión del harness
 
 Cada defecto escapado o bloqueo incorrecto debería alimentar una regresión reproducible cuando sea viable. El proceso: documentar el fallo, aislar una entrada, añadir un test que inicialmente falla, corregir la regla o el adaptador y comprobar que el test nuevo pasa sin romper casos anteriores. Mantén un historial de versiones y cambios de política.
@@ -1055,9 +1156,11 @@ El selftest prueba el mecanismo; una evaluación de tareas prueba sus efectos so
 
 # 20. CI/CD y protección del repositorio
 
+**Dos cambios pasan sus pruebas sobre la misma base. ¿Qué falta antes de aceptar la combinación?** [Unidad 04](../v2/04.md) · [Caso resuelto](#caso-20)
+
 ## 20.1. Comando único de validación
 
-Un comando único es una interfaz estable que agrupa las comprobaciones necesarias. En Node puede ser `npm run check`; en Java, `./mvnw verify` con plugins y perfiles acordados o un wrapper que invoque varias herramientas. La CI consume la misma lógica que el desarrollador. «Único» no obliga a un proceso secuencial gigante: el runner puede paralelizar etapas independientes, pero debe conservar resultados, orden cuando importa y código de salida correcto.
+El comando de validación es un contrato entre quien modifica el proyecto y quien evalúa la revisión. En Node puede ser `npm run check`. En Java, `./mvnw verify` ejecutará las comprobaciones ligadas a las fases y perfiles configurados. La equivalencia entre local y CI exige también comparar versiones, opciones, dependencias y etapas activas. El comando puede paralelizar trabajos independientes si conserva el resultado de cada etapa y termina con un código que refleje los fallos obligatorios.
 
 ```json
 {
@@ -1242,6 +1345,16 @@ F --> G
 
 La figura es conceptual; el proveedor puede agrupar, cancelar o recalcular candidatos. En GitHub Actions añade el disparador `merge_group` si se usa merge queue; en GitLab habilita los tipos de pipeline que requiere merge train y revisa sus opciones. Las colas no sustituyen tests completos ni permiten ignorar cambios de contrato. Asegúrate de que las reglas sobre diff entienden la base y el conjunto de cambios del candidato combinado. Mide tiempos de espera y tasa de invalidaciones; evita PR enormes que bloqueen la cola durante mucho tiempo.
 
+<a id="caso-20"></a>
+
+### La revisión que pasó y la que se integra
+
+Imagina que A añade un campo obligatorio y B crea registros sin ese campo. Las revisiones base+A y base+B pueden ser correctas en sus propios contratos. La integración necesita evidencia sobre base+A+B. El identificador de la PR sirve para conversar sobre el cambio, mientras que la revisión probada permite determinar si el resultado sigue siendo aplicable.
+
+El [workflow del proyecto](../../../.github/workflows/check.yml) comprueba las solicitudes dirigidas a main y los envíos a main. La plantilla de este capítulo ilustra también una [cola de integración de GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue). Cuando se exige una comprobación de Actions para esa cola, hay que atender el evento `merge_group` correspondiente. Antes de aplicar la plantilla, confirma si la rama utiliza cola y qué resultado exige.
+
+**Transferencia.** En GitLab diferencia el pipeline de la rama del que evalúa un resultado fusionado. Solicita el identificador de la revisión evaluada y la regla que consume esa evidencia. Cambiar PR por MR en el título no resuelve esta diferencia.
+
 ## 20.11. Protección de pipelines y guardas
 
 El candidato es código no confiable. Un workflow que ejecuta sus scripts puede ser manipulado a través de YAML, archivos de configuración, dependencias o scripts llamados indirectamente. Un cambio en `package.json` puede tener tanta autoridad efectiva como un cambio en el workflow. OWASP describe este tipo de riesgo como PPE [R4]. La defensa empieza con un inventario de la cadena de ejecución.
@@ -1318,9 +1431,11 @@ Diseña identidades separadas, tokens de mínimo alcance, trazabilidad y recuper
 
 # 21. Construcción de un harness de repositorio
 
+**¿Qué puedes ejecutar hoy sin convertir una plantilla de estudio en la política real del proyecto?** [Unidad 04](../v2/04.md) · [Caso resuelto](#caso-21)
+
 ## 21.1. Análisis inicial del repositorio
 
-Antes de escribir guardas, entiende el estado real de la aplicación y su proceso de integración. Haz inventario de lenguajes, gestores de paquetes, tests, estructura, entorno, reglas existentes, CI, accesos, dependencias externas y cambios de contrato. Pregunta al equipo qué incidentes han ocurrido y qué atajos son recurrentes. La prioridad no es contar controles, sino identificar los riesgos que no están cubiertos.
+Empieza por reconstruir cómo llegó a producción un defecto conocido. Localiza el cambio, el requisito que vulneró, las pruebas que llegaron a ejecutarse y la regla que permitió integrarlo. Después inventaría las herramientas, accesos, dependencias y contratos disponibles para detectar ese fallo. Si una prueba existente nunca se invocó, incorporarla al recorrido obligatorio puede resultar más eficaz que escribir otra guarda. El inventario debe terminar con una decisión de prioridad y un caso que permita comprobarla.
 
 En Harness Lab, una consulta de lectura a `AGENTS.md` y `package.json` de `main` realizada para esta edición confirma que el proyecto usa Node 24 como runtime previsto, TypeScript, Fastify, Biome, Vitest y un comando `npm run check` que encadena lint, tipos, tests y guardas. Las instrucciones exigen rama de trabajo y PR. Esta observación no verifica el estado de todos los archivos de guardas, ni la configuración efectiva del servidor, ni el éxito actual de CI. Las propuestas posteriores son un diseño objetivo y no deben confundirse con un diagnóstico de controles ya activos.
 
@@ -1446,6 +1561,20 @@ E --> F
 
 En Cuentas claras, una guarda de dinero que busca literales decimales tiene limitaciones: un importe puede ser decimal calculado en ejecución o llegar de la red. Por tanto, usa tipos o validación de frontera y test de propiedad para la garantía principal. La guarda estructural puede detectar ciertos patrones, no toda representación incorrecta. Para G-LAYERS usa el grafo resuelto; comprueba casos con alias y dependencias indirectas. Cada regla debería tener documentación de alcance y un diagnóstico accionable. Las reglas pasan a modo bloqueante después de probar su detección y calibrar falsos positivos.
 
+<a id="caso-21"></a>
+
+### Tres entornos para una misma lección
+
+| Entorno | Qué ejecutar | Qué observar |
+|---|---|---|
+| Proyecto con Node 24 | `npm ci` y después `npm run check` | Lint, tipos, tests y guardas sobre el proyecto |
+| Anexo A extraído | `node --test harness.test.mjs` y los tres modos de demo | Conducta del motor sintético y códigos de salida |
+| Plantillas de adopción | Revisión de configuración y dependencias | Qué faltaría para instalarlas en el entorno elegido |
+
+En el directorio extraído ejecuta por separado `node demo.mjs good`, `node demo.mjs bad` y `node demo.mjs missing`. Debes observar 0, 1 y 2 respectivamente. El segundo indica una infracción evaluada. El tercero señala que faltan datos del escaneo. Ambos impiden aceptar el candidato, pero solo el segundo permite atribuir una infracción al código.
+
+**Diagnóstico operativo.** Si el tercer caso origina una tarea automática para modificar código de negocio, el controlador está enviando trabajo al responsable equivocado. Primero hay que restablecer la capacidad de medir.
+
 ## 21.8. Registro, fixtures y selftests
 
 Añade cada regla al registro con identificador y dueño. Escribe fixtures antes de activar la regla: uno permitido, uno prohibido y, cuando proceda, casos de límite y error. El selftest debe usar la función real, comparar códigos y fallar si la regla revienta. Añade una meta-guarda que compruebe reglas sin fixture, fixtures huérfanos y duplicados.
@@ -1480,7 +1609,7 @@ Cuando el check exista y se ejecute, crea una política de integración para `ma
 
 Realiza sondas en un entorno propio con la identidad ordinaria que usaría el agente. No basta con leer la configuración: prueba cambio rojo, check ausente, cambio crítico sin revisión y cambio válido. Si el plan no soporta un mecanismo, documenta la alternativa y su alcance. Una aprobación de otro usuario es una garantía de separación de funciones solo si ese usuario está autorizado e inspecciona el cambio; no crees cuentas ficticias para presentar cumplimiento real.
 
-Registra quién puede modificar las reglas, cómo se aplican cambios de emergencia y cómo se audita el bypass. Una vez demostrada la protección, conserva los resultados en el diario del laboratorio. El ejemplo de este manual no modifica la configuración de Harness Lab; las sondas reales se reservan para la práctica autorizada del volumen 8.
+Registra quién puede modificar las reglas, cómo se aplican cambios de emergencia y cómo se audita el bypass. Una vez demostrada la protección, conserva los resultados en el diario del laboratorio. El ejemplo de este manual no modifica la configuración de Harness Lab; las sondas reales requieren un entorno de prueba autorizado. La unidad 04 permite ensayar en local los casos de aceptación y rechazo.
 
 ## 21.12. Incorporación de un revisor IA
 
@@ -2076,7 +2205,7 @@ E --> F
 F --> G
 ```
 
-**Ampliación de producción.** Construye adaptadores que materialicen contenido y diff desde Git con revisión exacta, control de tamaño y procesamiento seguro de rutas; valida la completitud del grafo y reportes; protege el código de verificación; utiliza una lista de excepciones aprobada y con identidad; ejecuta pruebas del producto de manera aislada; conserva resultados ligados al SHA y versión de política; publica el check mediante una identidad autorizada y exige su aceptación desde el servidor. Añade tests de adaptadores, integración y sondas de política. El ejemplo no proporciona un sandbox de seguridad ni un analizador completo de lenguajes. Es una unidad de aprendizaje para el volumen 8.
+**Ampliación de producción.** Construye adaptadores que materialicen contenido y diff desde Git con revisión exacta, control de tamaño y procesamiento seguro de rutas; valida la completitud del grafo y reportes; protege el código de verificación; utiliza una lista de excepciones aprobada y con identidad; ejecuta pruebas del producto de manera aislada; conserva resultados ligados al SHA y versión de política; publica el check mediante una identidad autorizada y exige su aceptación desde el servidor. Añade tests de adaptadores, integración y sondas de política. El ejemplo no proporciona un sandbox de seguridad ni un analizador completo de lenguajes. El reto final de esta edición permite practicar la separación de autor y verificador sin modificar la política del servidor.
 
 # Anexo B. Caso integrado: de una issue a una PR aceptable
 

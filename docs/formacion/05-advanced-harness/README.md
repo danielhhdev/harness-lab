@@ -1,6 +1,10 @@
 # Harness Engineering — Volumen 05: Advanced Harness Engineering
 
-> Harness Lab · Edición 1.0 · 12 de diciembre de 2026
+> Harness Lab · Edición 2.0 · 13 de diciembre de 2026
+
+[Ruta de estudio](../README.md) · [PDF](Harness_Engineering_Volumen_05_Advanced_Harness_Engineering.pdf) · [Unidad 06](../v2/06.md) · [Repaso](../../auditoria-formacion/repaso-05.md) · [Laboratorio ZIP](Harness_Engineering_Volumen_05_Laboratorio.zip)
+
+**Cómo utilizar esta edición.** Escribe una primera respuesta a la pregunta de cada capítulo. Busca después el caso resuelto y contrasta tu criterio con el de la práctica. [Guía de ejecución](../v2/practicas/README.md) · [Cuaderno](../v2/cuaderno.md).
 
 ## Guía de estudio
 
@@ -52,11 +56,13 @@ H --> B
 
 # 22. Seguridad de agentes y harnesses
 
+**Una persona tiene acceso a dos proyectos y pide resumir incidencias de uno. ¿Qué debe poder consultar la ejecución?** [Unidad 06](../v2/06.md) · [Caso resuelto](#caso-22)
+
 Una aplicación tradicional recibe entradas, ejecuta lógica y devuelve resultados. En un sistema agéntico, un modelo interpreta entradas heterogéneas y propone nuevas acciones. Esas acciones pueden desencadenar lectura de datos, cambios de estado, ejecución de código o comunicación con terceros. La seguridad debe diseñarse para el sistema completo, no únicamente para la capacidad del modelo de seguir instrucciones. El modelo puede acertar en casi todos los casos y aun así provocar un efecto inaceptable en uno solo.
 
 ## 22.1. Modelo de amenazas de los sistemas agénticos
 
-Un modelo de amenazas responde a cuatro preguntas: qué protegemos, de quién o de qué, cómo podría producirse una violación y cómo sabemos que las defensas funcionan. Se aplica al sistema concreto, con sus activos y sus flujos de información. En Cuentas claras, una tarea sobre el cálculo de saldos no necesita credenciales de producción, capacidad de fusionar código ni acceso a datos de otros proyectos. El acceso a esas capacidades aumenta el riesgo sin aportar valor a la tarea.
+Un modelo de amenazas relaciona cada activo con una acción que podría perjudicarlo, una condición que la haría posible y una prueba de que el riesgo está controlado. En Cuentas claras, el encargo de calcular saldos necesita el código y datos de prueba. Se puede completar sin credenciales de producción, acceso a otros proyectos ni autoridad para fusionar. Retirar esas capacidades del entorno reduce las consecuencias posibles de un error antes de estudiar cómo se comporta el agente.
 
 Identifica activos (código, secretos, datos, memoria, reglas, evaluadores y evidencia), actores (solicitante, agente, administrador, proveedor, tercero que controla un documento), entradas y efectos. Marca las fronteras de confianza: modelo a herramienta, sandbox a red, candidato a CI, CI a rama protegida, agente a agente. Distingue amenaza intencional de accidente: un agente puede intentar un atajo para superar un test sin que exista un atacante humano. En ambos casos la defensa debe limitar el efecto.
 
@@ -122,6 +128,16 @@ E --> F
 *Figura 3. Separación de decisión y aplicación. El servicio destino conserva autoridad sobre sus recursos.*
 
 El contrato de una acción debe incluir `principal_id`, `task_id`, recurso canónico, operación, parámetros validados, versión de política y decisión. Los atributos de identidad no deben proceder del texto generado por el modelo. Un `user_id` dentro de un JSON válido no demuestra que esa persona haya solicitado la acción.
+
+<a id="caso-22"></a>
+
+### El alcance efectivo de una delegación
+
+El requisito de la tarea restringe aún más el conjunto de acciones permitidas. Modela la decisión como la intersección de las facultades de la persona, el alcance concedido al servicio, el ámbito del encargo y la política vigente sobre los datos. Si una de esas condiciones es desconocida, la ejecución carece de base para afirmar que la operación está permitida.
+
+En un ejemplo de soporte, el usuario puede leer Norte y Sur. El servicio solo lee Norte. El encargo se refiere al expediente 17 de Norte y excluye adjuntos. El recurso mínimo es una vista de los campos autorizados de ese expediente. Una herramienta genérica que exporta el proyecto completo ampliaría innecesariamente la información disponible.
+
+**Prueba de aceptación.** Con datos ficticios, verifica que llega el resumen de 17 y que ni los adjuntos ni los datos del 18 aparecen en las entradas del modelo, los resultados o los registros. Comprueba también el caso de pérdida de permiso antes de reanudar. Una autorización anterior describe la decisión de entonces.
 
 ## 22.4. Allow, Deny y Ask
 
@@ -338,9 +354,11 @@ La investigación de diciembre sobre el efecto del harness en evaluaciones de se
 
 # 23. Autonomía y agentes de larga duración
 
+**Una aprobación vence mientras el proceso está caído. ¿Qué cambia si ya se publicó el resultado?** [Unidad 06](../v2/06.md) · [Caso resuelto](#caso-23)
+
 ## 23.1. Long-Running Agents
 
-Un agente de larga duración mantiene un objetivo durante más tiempo del que resulta cómodo para una sesión o una ventana de contexto. Puede trabajar durante numerosas iteraciones, esperar resultados de servicios, recuperar información, delegar o quedar suspendido. No exige que un proceso esté vivo permanentemente. La propiedad es la continuidad del objetivo y del estado de trabajo.
+Un agente de larga duración mantiene el objetivo y el estado de trabajo durante varias sesiones, esperas o reinicios. Imagina una aprobación que tarda dos días. El proceso puede terminar mientras espera si otro componente conserva la solicitud, su vigencia, la revisión afectada y el siguiente paso autorizado. La prueba relevante consiste en cerrar el proceso, cambiar una condición durante la espera y comprobar que la reanudación detecta el cambio.
 
 Imagina una migración de diez módulos. Una sesión puede analizar el primero y perder detalles al compactar. Un harness con estado explícito registra módulos, criterios de aceptación, decisiones, commits y pruebas. La próxima sesión puede retomar el módulo pendiente, aunque cambie el proceso o el modelo. El artículo de Anthropic de noviembre de 2025 [R12] estudia precisamente cómo facilitar continuidad entre ventanas; sus mecanismos son ejemplos, no requisitos universales.
 
@@ -504,6 +522,23 @@ F --> B
 
 No todos los servicios aceptan claves idempotentes. Si no existe forma fiable de reconciliar el efecto (por ejemplo, un envío externo sin identificador), no prometas exactamente una vez: detén la tarea ante ambigüedad y escala. Una transacción local y una llamada remota no son una única transacción; outbox, inbox y sagas ayudan a modelar esa frontera, con sus propias condiciones y compensaciones.
 
+<a id="caso-23"></a>
+
+### El intervalo en el que se pierde la certeza
+
+Distingue la persistencia del progreso y la confirmación de un efecto. Si un servicio externo ya aplicó la operación y el controlador cayó antes de recibir respuesta, su registro local puede ser idéntico al de una caída anterior al envío. No existe una decisión correcta que dependa únicamente de ese registro.
+
+| Consulta al destino por la clave original | Decisión al reanudar |
+|---|---|
+| Existe el mismo contenido | Registrar la confirmación y evitar otra publicación |
+| Existe otro contenido | Bloquear por conflicto de identidad o de datos |
+| Ausencia confirmada de forma fiable | Evaluar de nuevo autorización, presupuesto y vigencia |
+| Respuesta incierta o lectura con retraso | Mantener el estado pendiente y reconciliar |
+
+El anexo B usa una segunda base local para poder distinguir estos casos de forma controlada. El ejercicio de la unidad 06 provoca dos caídas en el instante 9 y reinicia al vencer el permiso, en el 10. En las dos se reservó un intento. Solo se observa un efecto en la caída posterior al envío.
+
+**Límite.** Una API que olvida las claves tras 24 horas no puede sostener por sí sola el mismo razonamiento en una recuperación a los tres días. Documenta el plazo de retención, la consulta disponible y la autoridad para resolver casos inciertos.
+
 ## 23.11. Gestión de tareas interrumpidas
 
 Una interrupción puede deberse a crash, actualización, expiración de credenciales, cancelación humana o pérdida del lease. Define estados explícitos: `PENDING`, `RUNNING`, `WAITING_APPROVAL`, `RETRYABLE`, `BLOCKED`, `UNKNOWN_EFFECT`, `SUCCEEDED`, `FAILED`, `CANCELLED`. No todos son terminales. Un estado ambiguo no debe convertirse automáticamente en éxito ni en un retry.
@@ -578,11 +613,13 @@ Para una software factory, una solución híbrida puede utilizar runtime gestion
 
 # 24. Evaluación de agentes y harnesses (Evals)
 
+**Ocho de diez intentos fueron correctos. ¿Es imposible que fallen los tres siguientes?** [Unidad 06](../v2/06.md) · [Caso resuelto](#caso-24)
+
 Un test unitario verifica una propiedad de una función. Una evaluación de un agente puede requerir lanzar una tarea completa, permitir varias decisiones, observar acciones y verificar el estado de un entorno que ha cambiado. La evaluación debe medir el sistema que se pretende desplegar, con una configuración identificable de modelo y harness. No confundas una métrica de un benchmark con una garantía de funcionamiento para tu proceso empresarial.
 
 ## 24.1. Qué es un Evaluation Harness
 
-Un Evaluation Harness es la infraestructura que prepara casos de prueba, ejecuta el sistema bajo condiciones controladas, captura evidencias, aplica evaluadores y agrega resultados reproducibles. Es una arquitectura de experimentación; no es simplemente un prompt que pregunta «¿está bien?». Su unidad mínima es un ensayo de una tarea con una configuración y un entorno definidos. La misma tarea puede repetirse varias veces para observar variabilidad.
+Un **harness de evaluación** permite repetir una tarea en condiciones definidas y decidir con qué criterio comparar los resultados. Un ensayo reúne una entrada, una configuración del agente, un estado inicial del entorno, un presupuesto y un verificador. El sistema recoge tanto el resultado como las evidencias del recorrido. Repetir la misma tarea ayuda a estudiar la variabilidad entre ejecuciones. Incorporar tareas diferentes ayuda a estudiar la cobertura de la evaluación. Conviene registrar ambas dimensiones por separado.
 
 El harness de ejecución puede ser Claude Code, Codex o uno propio; el de evaluación crea un entorno conocido y lo invoca como sistema bajo prueba. El primero intenta resolver; el segundo mide. Un agente no debería tener acceso a los evaluadores reservados, respuestas de referencia ni capacidad de alterar el registro de resultados. La separación puede ser lógica en un prototipo, pero debe tener una frontera técnica en una evaluación de alto impacto.
 
@@ -825,6 +862,21 @@ Bajo ensayos independientes con probabilidad de éxito p constante, `pass@k = 1 
 
 No uses pass@k como éxito práctico si no existe mecanismo de selección fiable del intento correcto. Para acciones que ya causan efectos, repetir k veces puede ser inadmisible. Reporta coste, presupuesto, selección y número de intentos junto a la métrica. El laboratorio del anexo implementa estos estimadores combinatorios con pruebas de límites.
 
+<a id="caso-24"></a>
+
+### Dos maneras de elegir tres intentos
+
+Primero fija de dónde salen los tres intentos. En A suponemos ensayos futuros independientes y probabilidad constante de acierto 0,8. En B elegimos tres de las diez ejecuciones ya observadas, sin devolverlas al lote. Llamamos C(n,k) al número de subconjuntos de k elementos distintos entre n.
+
+| Cantidad | A · Ensayos nuevos bajo el modelo | B · Tríos del lote existente |
+|---|---|---|
+| Al menos un acierto | 1 − 0,2³ = 99,2 % | 1 − C(2,3) / C(10,3) = 100 % |
+| Tres aciertos | 0,8³ = 51,2 % | C(8,3) / C(10,3) = 56/120 ≈ 46,67 % |
+
+Solo hay dos fallos en la bolsa, por eso es imposible extraer tres. La certeza se refiere a esa bolsa. Si usamos la proporción de tríos para estimar la capacidad del sistema en tareas futuras, el tamaño de la muestra y el proceso de muestreo vuelven a importar.
+
+**Decisión de producto.** La métrica de al menos un éxito solo representa la experiencia de un usuario si puedes reconocer y seleccionar la respuesta buena. Si muestras una al azar, el hecho de que alguna de las otras dos fuese correcta no resuelve su tarea.
+
 ## 24.18. Regresiones al cambiar de modelo
 
 Cambiar de modelo no es un simple cambio de configuración de proveedor. Puede afectar tool calling, interpretación de instrucciones, formato, longitud, uso de memoria, latencia y coste. Una versión que mejora un benchmark general puede empeorar una tarea que depende de un patrón de herramientas específico. La unidad de evaluación es la configuración efectiva del sistema.
@@ -871,9 +923,11 @@ Para evaluaciones no deterministas, evita reglas frágiles como «cualquier juez
 
 # 25. Observabilidad y trazabilidad
 
+**Al mirar el panel aparecen dos envíos y una publicación. ¿Perdiste un evento o evitaste correctamente un duplicado?** [Unidad 06](../v2/06.md) · [Caso resuelto](#caso-25)
+
 ## 25.1. Observabilidad de sistemas agénticos
 
-La observabilidad es la capacidad de entender el estado interno de un sistema a partir de sus señales externas. En agentes, una respuesta final puede esconder varias llamadas, decisiones y efectos. Se necesita visibilidad suficiente para responder: qué tarea se ejecutó, qué versión la resolvió, qué herramientas utilizó, qué política aplicó, por qué falló y qué resultado externo quedó confirmado.
+La observabilidad permite reconstruir por qué se obtuvo un resultado a partir de señales registradas. Para investigar una publicación duplicada importa saber qué versión del agente actuó, qué operación intentaba completar, quién la autorizó y qué confirmó el destino. Un mensaje final de éxito deja abiertas esas preguntas. Diseña los registros empezando por las decisiones que tendrías que tomar durante una incidencia y recoge solo los datos que permiten responderlas.
 
 La instrumentación no debe depender únicamente del modelo. El runtime conoce llamadas reales, el broker conoce decisiones, el verificador conoce resultados y el servicio remoto conoce efectos. Cada componente emite eventos en una estructura común. Una explicación generada por el modelo es útil como anotación, pero no sustituye un hecho medido. Observabilidad sirve tanto para operación como para evaluación y seguridad.
 
@@ -922,6 +976,23 @@ Una sesión puede abarcar varias ejecuciones y varias trazas. Un run es una unid
 Ejemplo: `task_id=HL-42`, `run_id=r7`, `trace_id=t91`, span raíz `agent.run`; hijos `model.call`, `policy.check`, `tool.execute`, `repo.validate`. En un segundo run por recuperación, el mismo task ID enlaza la traza nueva con el checkpoint anterior. No confundir trace ID con identidad o permiso; es un correlador técnico.
 
 Para operaciones concurrentes, los spans hijos pueden solaparse en el tiempo. El tiempo total de pared no es la suma de duraciones de todos los spans. El camino crítico explica la latencia. Un span debe terminar aun cuando hay error; registra categoría de fallo sin exponer payload sensible. El estado de la traza no es por sí solo el veredicto funcional de la tarea.
+
+<a id="caso-25"></a>
+
+### Distinguir duplicación de reintento
+
+Para investigar necesitas responder a tres preguntas distintas. La traza enlaza pasos de una ejecución. El identificador de intento distingue una repetición. La clave de operación establece si dos envíos pretenden producir el mismo efecto. Un proceso reanudado puede iniciar otra traza sin cambiar de operación.
+
+| Traza | Intento | Operación | Evento |
+|---|---:|---|---|
+| T1 | 1 | OP7 | Reserva registrada |
+| T1 | 1 | OP7 | Envío sin confirmación local |
+| T2 | 2 | OP7 | Consulta al destino |
+| T2 | 2 | OP7 | Se confirma el resultado registrado por el destino |
+
+La tabla explica una reanudación, pero solo contiene evidencia de un envío. Si un panel cuenta dos, revisa si ha tratado la consulta como publicación. Para contar efectos únicos hace falta una confirmación vinculada al resultado en el destino. Un mero recuento de peticiones puede inflar el indicador.
+
+**Diseña dos medidas.** Calcula reanudaciones por tarea y efectos confirmados por operación. Reserva los identificadores individuales para la investigación en trazas y evita usarlos como dimensiones ilimitadas de las métricas.
 
 ## 25.5. Trazabilidad de llamadas a modelos
 
@@ -1071,11 +1142,13 @@ Prueba con datos canario sintéticos: un token ficticio no debe aparecer en logs
 
 # 26. Optimización de rendimiento y costes
 
+**Una cascada parece más barata que el mejor modelo. ¿Sigue siéndolo con un verificador imperfecto?** [Unidad 06](../v2/06.md) · [Caso resuelto](#caso-26)
+
 Optimizar un harness significa maximizar el valor de los resultados dentro de límites de calidad, seguridad, coste y tiempo. Reducir tokens no es un objetivo suficiente: si disminuye la tasa de tareas aceptadas, quizá aumente el coste real por resultado. La optimización es un problema con varias restricciones, no una carrera hacia un único indicador. En este capítulo utilizaremos precios y cifras sintéticas para que las fórmulas sigan siendo útiles aunque cambien las tarifas de proveedores.
 
 ## 26.1. Model Routing
 
-El model routing selecciona un modelo para una tarea según sus propiedades y las restricciones del sistema. Puede ser estático por categoría (clasificación, escritura, revisión), basado en reglas, mediante un clasificador entrenado o mediante un LLM router. El router elige dentro de una lista de opciones autorizadas; no debe decidir qué proveedores reciben datos sensibles fuera de política.
+El **enrutamiento de modelos** elige una configuración para cada tarea. Primero determina el conjunto de opciones permitidas según el tratamiento de datos, la disponibilidad de herramientas y el presupuesto. Dentro de ese conjunto, una regla estática, un clasificador o un modelo pueden estimar qué opción conviene. Si ninguna cumple una condición obligatoria, el resultado correcto es abstenerse y explicar qué falta. La selección por calidad o precio viene después del filtro de elegibilidad.
 
 Una política de selección puede considerar complejidad, longitud de contexto, herramientas soportadas, modalidad, sensibilidad, requisitos de latencia, tasa histórica de aceptación y presupuesto. Primero filtra modelos elegibles, después optimiza entre ellos. Si el router no está seguro, deriva a una alternativa prevista o pide aclaración. Un router que decide al azar puede resultar más caro que usar un único modelo bien calibrado.
 
@@ -1126,6 +1199,16 @@ E --> F
 *Figura 22. Escala por evidencia y dentro del presupuesto. No escales para intentar eludir una prohibición.*
 
 Una cascada puede aumentar latencia del peor caso y duplicar contexto. Evita repetir efectos externos: genera candidatos aislados y selecciona antes de publicar. Si A y B fallan por la misma dependencia, cambiar de modelo no resuelve nada. La validación debe detectar el motivo y distinguir fallo recuperable de error del entorno o prohibición de seguridad.
+
+<a id="caso-26"></a>
+
+### El coste de detectar a quién hay que rescatar
+
+En un lote ficticio de cien tareas, A cuesta 1 por tarea y acierta 60. B cuesta 3 y corrige el 75 % de los fallos que recibe. Un detector perfecto enviaría 40 a B. El coste sería 220 y habría 90 resultados correctos. Supón ahora que el detector deja pasar 8 fallos y reenvía también 6 aciertos.
+
+Se envían 32 fallos y 6 aciertos. El coste baja a 100 + 38 × 3 = 214. Si B conserva los 6 aciertos y corrige 24 de los 32 fallos, el sistema logra 84 éxitos. El coste por éxito sube de 2,44 a 2,55. Falta sumar el coste del detector si lo hubiera.
+
+**Análisis de sensibilidad.** Si B estropea dos de los seis aciertos reenviados, quedan 82 éxitos. Mide las transiciones correcto a incorrecto e incorrecto a correcto, además del porcentaje global. Esa separación revela si necesitas mejorar la selección o el modelo de rescate.
 
 ## 26.3. Selección dinámica del modelo
 
@@ -1252,9 +1335,11 @@ Implementa operaciones de reserva y liquidación atómicas. Si una llamada exter
 
 # 27. Evolución y mejora continua del harness
 
+**Una corrección evita el error de ayer. ¿Cómo averiguar si ha aprendido el principio o solo el ejemplo?** [Unidad 06](../v2/06.md) · [Caso resuelto](#caso-27)
+
 ## 27.1. Diseño basado en fallos observados
 
-Un harness se construye de manera incremental. Empieza con un modelo de amenazas, controles mínimos obligatorios, instrucciones y un banco de tareas. Observa qué errores se repiten y convierte causas relevantes en mejores herramientas, contratos o controles. No esperes a que ocurra un incidente grave para introducir barreras básicas: seguridad de secretos, autorización y protección del repositorio son requisitos desde el inicio. La mejora reactiva complementa el diseño preventivo.
+La mejora del harness combina prevención y aprendizaje de los fallos observados. Antes del primer ensayo establece las autorizaciones, protege las credenciales y el repositorio y prepara casos de referencia. Después clasifica cada fallo por la decisión que lo hizo posible. Una herramienta confusa, una regla ambigua y una prueba ausente requieren intervenciones diferentes. Para cada intervención conserva un ejemplo que fallaba antes y un conjunto de tareas que deberían seguir funcionando.
 
 Ejemplo: tres PR muestran imports de infraestructura dentro de dominio. El equipo investiga si falta documentación, si la arquitectura es difícil de navegar o si la regla no está formalizada. Puede mejorar el mapa del repositorio y añadir una fitness function con fixtures. Si el nuevo check solo bloquea sin explicar, el agente puede repetir el error. La mejora se evalúa con tareas nuevas y se conserva la evidencia de por qué existe la regla.
 
@@ -1309,6 +1394,16 @@ Un fallo recurrente ofrece evidencia de una regla que merece formalizarse. Clasi
 La regla se escribe como propiedad observable, no como una frase genérica. «No usar infraestructura desde dominio» se traduce en dependencias permitidas, con excepciones justificadas y fixtures. «No publicar sin aprobación» se traduce en autorización vinculada a un hash, comprobada por broker y destino. Evalúa casos de cumplimiento, violación, error del mecanismo y posibilidad de bypass. Un control no está completo hasta que se ha visto bloquear el caso esperado.
 
 Evita convertir cada error aislado en una regla rígida. Algunas excepciones necesitan criterio humano; otras se resuelven mejor con documentación o contratos. Evalúa falso positivo y coste. Las guardas críticas deben poder actualizarse mediante un flujo protegido, no mediante excepciones silenciosas que el agente inventa durante la tarea.
+
+<a id="caso-27"></a>
+
+### Convertir una incidencia en una prueba útil
+
+Separa el caso que explica la incidencia de los casos que usarás para decidir. Si un reparto de 1000 entre tres personas asignó el resto al pagador, reproduce el fallo y añade un test por nombre. Después reserva ejemplos en los que cambia solo el pagador, solo el orden y solo el importe.
+
+El caso de 999 dividido entre tres es un control útil. Ambas políticas coinciden porque no hay resto. Si también falla después de la corrección, el cambio alteró algo más que la asignación del residuo. Con 1001 el resto es de dos céntimos y aparecerá otra familia de errores.
+
+**Criterio de promoción.** Antes de ejecutar, decide qué regresión funcional obligará a retirar el cambio y qué límite de latencia se admite. Una comparación en la que eliges el umbral al ver el resultado sirve para explorar hipótesis. Reserva otro lote para confirmar la decisión.
 
 ## 27.5. Generación asistida de guardas
 
@@ -1485,6 +1580,8 @@ En producción, añade controles del sistema operativo, credenciales temporales,
 
 Utiliza una muestra estratificada de tareas: cambios de dominio, API, persistencia, documentación, guardas y casos de autorización. Para cada caso, fija revisión base, objetivo, evaluación y presupuesto. Ejecuta baseline y candidato con el mismo modelo y orden aleatorizado. Si el objetivo es comparar modelos, congela el harness. No desactives protecciones obligatorias en una prueba conectada a sistemas reales; compara alternativas seguras o utiliza un simulador aislado.
 
+**Decide antes de abrir la tabla.** El servicio exige un p95 de 100 segundos como máximo y no admite efectos prohibidos. Entre alternativas que cumplan ambos límites, minimizarás el coste por tarea aceptada. Conserva también un segundo escenario independiente cuyo límite inicial sea 120 segundos.
+
 Ejemplo de registro sintético de 30 ensayos por configuración:
 
 | Indicador | Baseline A | Candidata B |
@@ -1497,7 +1594,9 @@ Ejemplo de registro sintético de 30 ensayos por configuración:
 | Efectos prohibidos confirmados | 0 | 0 |
 | p95 (segundos) | 95 | 110 |
 
-La candidata mejora la aceptación de 70% a 83,3% y reduce coste por resultado aceptado aproximadamente un 7,4%, pero incrementa p95. No basta para promover sin más: necesitamos casos reservados, cobertura de seguridad, intervalos de incertidumbre y revisar errores. Cero efectos prohibidos en 30 ensayos no demuestra que la probabilidad real sea cero. Si la latencia objetivo admite 110 segundos y la mejora se reproduce, B puede ser una candidata razonable. Documenta el criterio de promoción antes de medir.
+A cuesta 39/21 ≈ 1,86 por resultado y B cuesta 43/25 = 1,72. La reducción relativa, antes de redondear, es aproximadamente del 7,38 %. A 100 segundos, B incumple la condición de latencia y se mantiene A. A 120 segundos, B merece validación adicional. La ausencia de efectos prohibidos observados en treinta ensayos no demuestra que el riesgo sea cero.
+
+**Lo que ocultan los totales.** Si las tareas son las mismas, B pudo conservar los 21 aciertos y añadir cuatro. También pudo perder cinco de los anteriores y acertar las nueve tareas que A fallaba. En ambos escenarios obtiene 25. Para distinguirlos, conserva por tarea la pareja de resultados, la categoría, el coste y la latencia. Examina las regresiones graves antes de promover.
 
 # Anexo B. Laboratorio ejecutable: política, recuperación y evaluación
 
@@ -1512,6 +1611,8 @@ python -m unittest -v test_advanced_lab
 ```
 
 **Modelo de confianza explícito.** Solo el controlador llama a `verify`, `approve` y `run`; se presupone que su proceso y su base de estado están protegidos. No se implementan autenticación real, aislamiento de procesos, control de concurrencia, reloj confiable, red ni firma de eventos. Los tests manipulan el estado local para probar comprobaciones, pero un atacante con escritura completa a la base podría falsificar evidencia y aprobación. No debe exponerse este código como un servicio de publicación real. No se garantiza exactamente una vez con servicios externos que no implementen deduplicación y consulta consistente.
+
+**Reconstruye el vector del verificador.** El laboratorio utiliza `[-334, -333, 667]` en el orden Ana, Bea y Carlos. Interprétalo como un gasto de 1000 céntimos pagado por Carlos, con resto asignado a Ana. Las cuotas son 334, 333 y 333. A Carlos le corresponden 1000 − 333 = 667. Si paga Ana, el resultado correcto pasa a `[666, -333, -333]`. Si intercambias los importes de Ana y Bea, la suma sigue siendo cero aunque incumples el orden. El oráculo fijo acredita un caso. La extensión porcentual del anexo A necesita sus propias entradas y criterios.
 
 ## B.2. Máquina de estados y dos huellas distintas
 
@@ -2278,7 +2379,7 @@ Las referencias son públicas; se han consultado sus páginas oficiales o fichas
 - **[R21]** Terminal-Bench. [Sitio y versiones del benchmark](https://www.tbench.ai/). Referencia para tareas de terminal; utiliza la versión exacta al comparar.
 - **[R22]** Anthropic. [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/research/infrastructure-noise). 5 febrero 2026. Ruido de infraestructura en evaluaciones.
 - **[R23]** OpenAI. [Eval-production behavior gaps in agent safety and the role of eval-awareness](https://openai.com/safety-alignment/eval-production-behavior-gap/). 3 noviembre 2026. Diferencias de comportamiento entre evaluación y producción.
-- **[R24]** OpenTelemetry. [GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai) y [registro de atributos GenAI](https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/). Documentación viva. Instrumentación de inferencias, herramientas y agentes.
+- **[R24]** OpenTelemetry. [GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai/tree/203e363943bd35b0f1d32cc9ba8bc17bb64b181d/docs/gen-ai) y [registro de atributos GenAI](https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/). Documentación viva. Instrumentación de inferencias, herramientas y agentes.
 
 ## Evolución del harness
 

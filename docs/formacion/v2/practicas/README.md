@@ -16,12 +16,12 @@ npm run check
 | Unidad | Orden | Qué observar |
 |---|---|---|
 | [01](../01.md) | `python docs/formacion/v2/lab.py 1` | Tres respuestas conservan el total y solo una es correcta. También puedes usar directamente `node docs/formacion/v2/practicas/v01.mjs`. |
-| [02](../02.md) y [03](../03.md) | `python docs/formacion/v2/lab.py 2` | Mini-harness original, dos límites de turnos, continuación y decisiones sobre Stop. |
+| [02](../02.md) y [03](../03.md) | `python docs/formacion/v2/lab.py 2` | Mini-harness de la edición 2.0, dos límites de turnos, continuación y decisiones sobre Stop. |
 | [04](../04.md) | `python docs/formacion/v2/lab.py 4` | Guardas del anexo y de la aplicación sobre dependencias equivalentes. |
 | [05](../05.md) | `python docs/formacion/v2/lab.py 3` | DAG, rechazo de presupuestos inválidos y conflicto semántico simulado. |
 | [06](../06.md) | `python docs/formacion/v2/lab.py 5` | Dos caídas, contabilidad de errores y métricas de éxito. |
 | [07](../07.md) | `python docs/formacion/v2/lab.py 6` | Contrato del mensaje MCP y reserva de presupuesto secuencial. |
-| [08](../08.md) | `python docs/formacion/v2/lab.py 7` | Estados omitidos en la figura original y una única integración local. |
+| [08](../08.md) | `python docs/formacion/v2/lab.py 7` | Transiciones de las figuras 27a y 27b y una única integración local. |
 
 Ejecuta `python docs/formacion/v2/lab.py todos` para comprobar los siete volúmenes en el orden de estudio. La unidad 03 comparte el laboratorio con la 02. La defensa final es independiente y la propuesta inicial está sin resolver.
 
