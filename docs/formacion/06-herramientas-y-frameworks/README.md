@@ -1,6 +1,10 @@
 # Harness Engineering — Volumen 06: Herramientas, frameworks y protocolos
 
-> Harness Lab · Edición 1.0 · 12 de diciembre de 2026
+> Harness Lab · Edición 2.0 · 13 de diciembre de 2026
+
+[Ruta de estudio](../README.md) · [PDF](Harness_Engineering_Volumen_06_Herramientas_Frameworks_Protocolos.pdf) · [Unidad 07](../v2/07.md) · [Repaso](../../auditoria-formacion/repaso-06.md) · [Laboratorio ZIP](Harness_Engineering_Volumen_06_Laboratorio.zip)
+
+**Cómo utilizar esta edición.** Escribe una primera respuesta a la pregunta de cada capítulo. Busca después el caso resuelto y contrasta tu criterio con el de la práctica. [Guía de ejecución](../v2/practicas/README.md) · [Cuaderno](../v2/cuaderno.md).
 
 ## Guía de estudio
 
@@ -38,19 +42,25 @@ v --> o
 
 ## Índice de capítulos
 
-- 28. Protocolos y estándares.
-- 29. Coding Agent Harnesses.
-- 30. SDK y frameworks de construcción de agentes.
-- 31. Ecosistema de herramientas complementarias.
-- Anexos: selección tecnológica, laboratorio, autoevaluación y glosario.
+- [28. Protocolos y estándares](#28-protocolos-y-estándares)
+- [29. Coding Agent Harnesses](#29-coding-agent-harnesses)
+- [30. SDK y frameworks de construcción de agentes](#30-sdk-y-frameworks-de-construcción-de-agentes)
+- [31. Ecosistema de herramientas complementarias](#31-ecosistema-de-herramientas-complementarias)
+- [Anexo A. Caso integrado: elegir tecnología para Harness Lab](#anexo-a-caso-integrado-elegir-tecnología-para-harness-lab)
+- [Anexo B. Laboratorio ejecutable: selección de backends y contratos](#anexo-b-laboratorio-ejecutable-selección-de-backends-y-contratos)
+- [Anexo C. Autoevaluación y soluciones razonadas](#anexo-c-autoevaluación-y-soluciones-razonadas)
+- [Anexo D. Glosario técnico](#anexo-d-glosario-técnico)
+- [Bibliografía y referencias](#bibliografía-y-referencias)
 
 # 28. Protocolos y estándares
+
+**La aplicación recibe una respuesta HTTP correcta pero la incidencia solicitada no aparece. ¿En qué capa buscarías el error?** [Unidad 07](../v2/07.md) · [Caso resuelto](#caso-28)
 
 Un protocolo define cómo cooperan componentes independientes. El harness sigue siendo responsable de las decisiones que toma y de los efectos que permite. Que dos productos hablen el mismo protocolo no garantiza que tengan las mismas capacidades, que puedan compartir sesiones, que entiendan idénticamente una skill o que apliquen la misma política de acceso.
 
 ## 28.1. Model Context Protocol (MCP)
 
-MCP es un contrato para conectar una aplicación que usa modelos con capacidades ofrecidas por servidores. En lugar de escribir un adaptador específico de Jira para cada asistente, se puede construir un servidor que publique operaciones como consultar una incidencia, buscar documentación o recuperar un esquema de datos. El host descubre esas operaciones y decide cuáles presenta al modelo. El modelo no obtiene acceso directo al servidor por conocer su descripción: solicita una acción y el cliente del host realiza la llamada si está permitida.
+MCP define cómo un cliente y un servidor intercambian peticiones, resultados y descripciones de capacidades. En un asistente de incidencias, el servidor publica una operación de consulta, el host decide si la ofrece al modelo y el cliente envía la solicitud autorizada. El servidor aplica además las reglas del recurso. Distinguir estos papeles permite cambiar de modelo sin trasladar la lógica de acceso a cada prompt y localizar en qué frontera se produjo un fallo.
 
 El problema original es la multiplicación de integraciones. Si existen cinco agentes y ocho sistemas externos, una solución específica para cada combinación podría requerir hasta cuarenta adaptadores. Con una interfaz común, idealmente se mantienen cinco integraciones cliente y ocho servidores; todavía quedan diferencias de autenticación, semántica y versión. No es una reducción de complejidad automática: se cambia un conjunto de adaptadores por un contrato compartido que necesita gobernanza.
 
@@ -89,11 +99,11 @@ h --> m
 
 El host posee la sesión del usuario, su política y su modelo. Puede gestionar varios clientes MCP; cada cliente adapta un servidor. El servidor publica capacidades y las implementa sobre sistemas reales. En una instalación local, el transporte stdio permite que un proceso cliente intercambie mensajes con un proceso hijo. En una integración remota, Streamable HTTP usa HTTP para transportar mensajes JSON-RPC. Se deben acordar la revisión de protocolo, el transporte y las capacidades que realmente soportan ambas partes.
 
-En la especificación 2025-11-25 se utilizaba una negociación inicial con `initialize`/`initialized`; en la revisión 2026-07-28 el núcleo abandona las sesiones de transporte obligatorias y la negociación inicial. Cada petición contiene su información de protocolo y cliente, con descubrimiento opcional mediante `server/discover`. Se introducen peticiones multivuelta (MRTR) para pedir información adicional, metadatos de caché y un marco de extensiones. Tasks pasa a una extensión. El anuncio también establece el camino de retirada de mecanismos anteriores [R1–R3].
+En la especificación 2025-11-25 se utilizaba una negociación inicial con `initialize`/`initialized`; en la revisión 2026-07-28 el núcleo abandona las sesiones de transporte obligatorias y la negociación inicial. Cada petición incluye su versión y sus capacidades de cliente. Para conocer las del servidor se puede consultar `server/discover`. El servidor debe implementar ese método aunque el cliente decida omitir la consulta. Véanse las [reglas de compatibilidad entre versiones](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning). Se introducen peticiones multivuelta (MRTR) para pedir información adicional, metadatos de caché y un marco de extensiones. Tasks pasa a una extensión. El anuncio también establece el camino de retirada de mecanismos anteriores [R1–R3].
 
 | Aspecto | Implementaciones anteriores | Revisión 2026-07-28 |
 | --- | --- | --- |
-| Inicio | Handshake de inicialización | Descubrimiento opcional; petición autocontenida |
+| Inicio | Handshake de inicialización | Método de descubrimiento obligatorio en el servidor, uso opcional por el cliente |
 | Estado | Posibles sesiones de transporte | Núcleo sin sesión de transporte; estado de aplicación explícito |
 | Petición adicional al cliente | Interacción iniciada por servidor | Continuación MRTR |
 | Catálogo | Consultas y notificaciones según revisión | Indicaciones de caché y orden estable |
@@ -103,16 +113,18 @@ En la especificación 2025-11-25 se utilizaba una negociación inicial con `init
 
 ### Flujo HTTP ilustrativo
 
-Este fragmento muestra el concepto de enrutamiento del nuevo protocolo, sin pretender ser una petición completa de producción. La identidad del cliente no sustituye al token de autorización. Los encabezados de enrutamiento deben contrastarse con el contenido del mensaje y el servidor debe validar la audiencia y los permisos del token.
+La [especificación de campos comunes](https://modelcontextprotocol.io/specification/2026-07-28/basic/index) exige la versión y las capacidades del cliente en los metadatos de cada solicitud de esta revisión. Se recomienda incluir la información del cliente. El [transporte Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) exige que el cliente anuncie los dos formatos de respuesta. En esta llamada el nombre y método de las cabeceras deben coincidir con el cuerpo.
+
+El ejemplo muestra las cabeceras de aplicación y el cuerpo por separado. Utiliza un dominio ficticio y omite credenciales y detalles del encuadre HTTP. Identificar el cliente no concede acceso a una incidencia.
 
 ```http
 POST /mcp HTTP/1.1
 Host: tools.example.invalid
+Content-Type: application/json
+Accept: application/json, text/event-stream
 MCP-Protocol-Version: 2026-07-28
 Mcp-Method: tools/call
 Mcp-Name: get_issue
-Content-Type: application/json
-Authorization: Bearer <token-de-prueba>
 ```
 
 ```json
@@ -122,15 +134,22 @@ Authorization: Bearer <token-de-prueba>
   "method": "tools/call",
   "params": {
     "name": "get_issue",
-    "arguments": {"issue_id": "LAB-41"},
+    "arguments": {
+      "issue_id": "LAB-41"
+    },
     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {},
       "io.modelcontextprotocol/clientInfo": {
-        "name": "harness-lab", "version": "0.1"
+        "name": "harness-lab",
+        "version": "0.2"
       }
     }
   }
 }
 ```
+
+**Prueba negativa.** Conserva la cabecera de versión y sustituye solo el valor de `io.modelcontextprotocol/protocolVersion` del cuerpo por `2025-11-25`. El comprobador local debe señalar una discordancia. Vuelve al ejemplo correcto y retira por separado `Accept`, la versión y las capacidades. Un objeto vacío de capacidades declara que el cliente no ofrece ninguna. Omitir el campo obligatorio es otro caso.
 
 En la respuesta se diferencian fallos del protocolo, fallos de la herramienta y resultados de dominio. Que el HTTP devuelva 200 no significa que la operación de negocio haya tenido éxito. Una consulta puede devolver `not_found`, un informe parcial o un error por permisos. El adaptador debe normalizar cada caso y no permitir que el agente deduzca que una escritura ocurrió a partir de texto ambiguo.
 
@@ -164,6 +183,21 @@ s --> e
 **Caché.** Las indicaciones de frescura y alcance del catálogo ayudan a evitar consultas repetidas, pero un catálogo autorizado para un usuario no se debe compartir con otro por comodidad. La caché nunca debe impedir que una revocación se aplique en la llamada real. Distingue cachear la descripción de una capacidad de cachear los datos obtenidos por ella.
 
 **Prueba de aceptación.** Conecta dos clientes compatibles a un servidor de pruebas. Usa dos identidades con permisos diferentes, solicita el mismo recurso, verifica que solo la autorizada puede acceder, desconecta y vuelve a intentar. Prueba también una capacidad no soportada, un timeout y una respuesta mal formada. Documenta el resultado junto a la revisión del protocolo.
+
+<a id="caso-28"></a>
+
+### Leer un fallo por la capa que lo produjo
+
+Para una lectura de LAB-41, reconstruye la secuencia desde fuera hacia dentro. Primero identifica revisión, transporte y formato. Después correlaciona el identificador de la respuesta JSON-RPC con la petición. Comprueba si hay error de protocolo, si la herramienta comunica un fallo y si el contenido describe realmente la incidencia autorizada.
+
+| Cambio en una copia del ejemplo | Primera evidencia que buscar |
+|---|---|
+| Se omite la versión de la petición | Validación de campos obligatorios de la revisión |
+| La cabecera indica otra herramienta | Discordancia entre ruta anunciada y contenido |
+| Responde un identificador de llamada ajeno | Error de correlación en el adaptador |
+| El cuerpo describe LAB-42 | Incumplimiento del contrato funcional de lectura |
+
+El comprobador de la unidad 07 ensaya cinco condiciones del mensaje de entrada. Las dos últimas filas requieren una prueba de respuesta que ese comprobador no realiza. Separa en el informe las afirmaciones demostradas por una inspección local de las que exigirían un intercambio entre procesos.
 
 ## 28.3. Agent2Agent Protocol (A2A)
 
@@ -396,11 +430,13 @@ Debes poder explicar por qué un servidor MCP puede ser stateless a nivel de tra
 
 # 29. Coding Agent Harnesses
 
+**¿Puede convenir adoptar la plataforma A y enviar una tarea concreta a B?** [Unidad 07](../v2/07.md) · [Caso resuelto](#caso-29)
+
 Un coding agent ya contiene, en mayor o menor grado, un loop, mecanismos de navegación y edición, ejecución de herramientas y gestión de contexto. Adoptar uno de estos sistemas permite concentrarse en el entorno de trabajo y en la validación del resultado. Sin embargo, el objetivo de un arquitecto no consiste en conseguir que todos los agentes se comporten igual: consiste en identificar sus diferencias y decidir qué garantías conservar fuera de ellos.
 
 ## 29.1. Comparativa de arquitecturas internas
 
-Las fichas siguientes describen capacidades documentadas y el análisis de sus implicaciones, no una auditoría de su código fuente. La disponibilidad de cada capacidad depende de producto, versión, modalidad de uso y licencia. Un IDE, un CLI y un servicio cloud de una misma marca pueden tener superficies distintas.
+Una comparación de asistentes de programación empieza por fijar la superficie de uso. La extensión del IDE, la CLI y el servicio remoto de la misma marca pueden ofrecer operaciones distintas. Registra producto, versión, modalidad, licencia, configuración efectiva y fecha de la prueba. Las fichas siguientes describen capacidades documentadas. Para atribuir una garantía a tu instalación conserva también una ejecución que demuestre la conducta esperada y un caso que deba rechazarse.
 
 ### Claude Code — harness de desarrollo extensible
 
@@ -672,13 +708,30 @@ No existe un ranking universal. En un desarrollo individual con tareas de edici�
 
 El producto que se utiliza para editar no debe convertirse en la fuente de verdad de la arquitectura. Los archivos, contratos, tests, restricciones y resultados de evaluación del repositorio son activos duraderos. La selección de un agente debe ser reversible y quedar respaldada por pruebas de la versión concreta.
 
+<a id="caso-29"></a>
+
+### Dos decisiones que producen ganadores diferentes
+
+Antes de puntuar, elimina las alternativas que incumplan un requisito obligatorio de ejecución o tratamiento de datos. Para dos alternativas elegibles, usa un ejemplo de puntuaciones entre cero y cien en el que un valor alto siempre es favorable, también cuando representa bajo coste.
+
+| Plataforma | Calidad 40 % | Retrabajo 20 % | Recuperación 15 % | Precio 15 % | Mantenimiento 10 % | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 85 | 75 | 70 | 65 | 80 | 77,25 |
+| B | 90 | 65 | 85 | 45 | 60 | 74,50 |
+
+Una decisión de adopción con estos pesos favorece A. El selector del anexo B ordena las configuraciones elegibles primero por calidad. Si ambas ya están disponibles para la tarea, elige B con estos valores. Una política que solo haya habilitado A cambia el conjunto elegible y excluye B antes de ordenar.
+
+**Prueba de sensibilidad.** Transfiere diez puntos de peso desde el precio a la calidad. La ventaja de A disminuye en 2,50 puntos y queda en 0,25. Una recomendación tan cercana exige revisar la precisión de las puntuaciones.
+
 # 30. SDK y frameworks de construcción de agentes
+
+**¿Cuándo deja de bastar una llamada desde un servicio Spring?** [Unidad 07](../v2/07.md) · [Caso resuelto](#caso-30)
 
 El capítulo anterior estudió runtimes ya orientados a realizar trabajo de software. Aquí analizamos las piezas que permiten construir una aplicación agéntica propia. Algunas reutilizan un coding harness, otras ofrecen un loop generalista, otras organizan un grafo de trabajo y otras se limitan a conectar modelos y herramientas. Combinarlas exige saber cuál es la propietaria de cada estado, transición y efecto.
 
 ## 30.1. Framework frente a SDK frente a harness
 
-Un SDK proporciona interfaces y componentes para consumir o construir una capacidad. Un framework suele organizar la estructura de la aplicación y controlar parte de su ejecución. Un harness es el conjunto operativo de mecanismos que rodean el modelo y gobiernan el trabajo; puede construirse con varios SDK o reutilizarse como un producto. Estas categorías se solapan y el nombre comercial no basta para decidir qué responsabilidad asume una herramienta.
+Para distinguir un SDK, un framework y un harness, sigue el control de una petición. Si tu servicio llama a una biblioteca para obtener una respuesta estructurada, el SDK proporciona la interfaz de integración. Si registras funciones que otro componente invoca al avanzar por un flujo, el framework organiza parte de la ejecución. El harness reúne las decisiones y comprobaciones que permiten llevar el encargo a término. Un producto puede desempeñar varios de estos papeles. Comprueba quién decide reintentar, quién persiste y quién puede detener el trabajo.
 
 Un cliente de modelos no se convierte en harness completo al añadir un bucle. Todavía necesita gestionar entradas, herramientas, políticas, terminación y errores. Un framework que ofrece un loop de agente puede no ofrecer aislamiento de comandos. Un motor durable puede persistir transiciones sin saber cómo debe seleccionar herramientas un modelo. Un gateway puede aplicar presupuestos a llamadas de modelos sin conocer qué tarea funcional ha sido aceptada.
 
@@ -1005,6 +1058,16 @@ Distingue cuatro almacenes: historial de conversación, estado de workflow, esta
 
 Una reanudación debe comprobar las relaciones entre ellos: el informe es del intento correcto, el commit base sigue siendo el esperado, la aprobación no ha caducado y el efecto aún no se ha aplicado. No almacenes secretos en el historial del workflow. Las referencias a credenciales temporales se resuelven en el entorno autorizado cuando se necesitan.
 
+<a id="caso-30"></a>
+
+### Separar una integración Java de una espera durable
+
+Para categorizar una incidencia, una operación síncrona puede validar el acceso, recuperar una versión del expediente, solicitar una propuesta y comprobar la categoría contra un catálogo. El adaptador de modelo puede sustituirse mientras respete el mismo contrato. La [documentación de herramientas de Spring AI](https://docs.spring.io/spring-ai/reference/api/tools.html) sirve para investigar esa interacción.
+
+Añade una aprobación funcional que puede tardar dos días. La unidad de trabajo pasa a ser el encargo durante varias ejecuciones. Persiste la identidad del expediente, la revisión consultada, la propuesta, el responsable autorizado y el vencimiento. Al aprobar, comprueba que la revisión sigue vigente y que la transición de pendiente a aprobada todavía es posible. Una actualización condicional puede impedir que dos respuestas simultáneas avancen el estado dos veces.
+
+**Elección.** Una tabla y un proceso de recuperación pueden cubrir una transición sencilla. Cuando se acumulan temporizadores, ramas y compensaciones, compara el coste de implementar esas garantías con un motor de workflows. En ambos candidatos reinicia el proceso durante la espera y duplica la respuesta de aprobación.
+
 ## 30.7. Evaluación y observabilidad
 
 El framework puede facilitar instrumentación de modelos y herramientas, pero no decide qué significa éxito para el negocio. Define el evento de resultado aceptado fuera de la llamada de modelo. Mantén un `run_id` correlacionado con task ID, commit, perfil, versión de prompt, modelo, política y resultado de evaluación.
@@ -1033,11 +1096,13 @@ Explica por qué Temporal puede coordinar un agente LangGraph o un CLI sin ser u
 
 # 31. Ecosistema de herramientas complementarias
 
+**¿Qué significa matar un mutante si la prueba y el código comparten un requisito equivocado?** [Unidad 07](../v2/07.md) · [Caso resuelto](#caso-31)
+
 El harness de un agente no debe contener toda la lógica necesaria para comprobar software, observar ejecuciones o aplicar políticas. En muchos casos, una herramienta especializada existe desde antes de los LLM y ofrece garantías más fuertes que un prompt. Este capítulo organiza el ecosistema en cuatro familias: plataformas de observación y evaluación, validadores del repositorio, motores de políticas y gateways. El objetivo es que cada herramienta produzca una evidencia que otro componente pueda utilizar.
 
 ## 31.1. Langfuse
 
-Langfuse ofrece una plataforma de ingeniería de IA con trazas, gestión de prompts, evaluaciones, datasets y experimentos. Puede utilizarse para analizar ejecuciones de agentes y convertir fallos observados en casos de regresión [R40]. Su utilidad no consiste únicamente en tener una interfaz agradable para ver tokens: permite relacionar una versión de prompt, modelo o aplicación con resultados reales.
+Una traza tiene valor práctico cuando ayuda a reproducir un fallo. Langfuse permite relacionar ejecuciones con versiones de prompts, modelos y aplicaciones, preparar conjuntos de datos y comparar experimentos [R40]. Para investigar una regresión, parte de una ejecución con un resultado conocido, extrae una entrada de prueba sin datos sensibles y compárala con la misma tarea en la versión anterior. Si también cambió el verificador, repite primero la comparación con un criterio común.
 
 ```mermaid
 flowchart TD
@@ -1299,7 +1364,7 @@ En un runner de CI, Testcontainers requiere un entorno de contenedores compatibl
 
 Mutation testing modifica el programa bajo prueba para comprobar si la suite detecta el cambio. PIT está orientado al ecosistema JVM y Stryker ofrece variantes para JavaScript/TypeScript, .NET y Scala [R53–R54]. Aporta una señal adicional sobre la capacidad de los tests de detectar fallos, más allá de la cobertura de líneas.
 
-Supón que el producto exige rechazar gastos de importe cero. La función contiene una condición `amount <= 0`. Un mutante la cambia por `amount < 0`. Si todos los tests siguen pasando, la suite no detecta el fallo de frontera, salvo que el mutante sea equivalente por otras restricciones. Añadir un test de cero mejora el contrato de aceptación.
+**Contrato hipotético.** Una API que solo admite gastos estrictamente positivos rechaza `amount <= 0`. Un mutante que lo sustituye por `amount < 0` admitiría cero. Si la suite lo deja pasar, comprueba si otra validación ya descartaba esa entrada. Para aislar la frontera, prueba también la función directamente.
 
 | Métrica didáctica | Valor | Interpretación |
 | --- | --- | --- |
@@ -1309,6 +1374,16 @@ Supón que el producto exige rechazar gastos de importe cero. La función contie
 | Mutation score simplificado | 85 % | 68 / 80; no equivale a corrección total |
 
 La herramienta tiene coste computacional. Ejecuta un subconjunto rápido sobre el código cambiado si la herramienta y el proyecto lo permiten, y una suite más amplia de forma programada. Conserva reglas claras para mutantes no cubiertos, timeouts y equivalentes. No optimices la métrica modificando la configuración para ocultar mutantes difíciles sin justificarlo.
+
+<a id="caso-31"></a>
+
+### Leer un mutante en el contexto de su contrato
+
+En el dominio actual de Cuentas claras, cero es un importe válido. Un caso válido de dos participantes y cero céntimos debe completarse con ambos saldos a cero. Si la condición que rechaza negativos pasa de `importe < 0` a `importe <= 0`, el test de cero debe fallar. En un producto que exija importes estrictamente positivos se espera la conducta inversa.
+
+Completa la matriz con −1 y 1. Ambos contratos rechazan el negativo y aceptan el positivo, por lo que solo cero permite distinguirlos. La cobertura de línea puede ser idéntica en las dos suites.
+
+**Para un backend Java.** Comprueba qué sucede al invocar el dominio directamente y qué sucede al recibir el mismo importe por HTTP. Si una restricción de entrada más estrecha descarta cero antes de llegar al servicio, documenta si esa diferencia es intencionada y prueba ambas fronteras.
 
 ## 31.14. Gateways y routers de modelos
 
@@ -1447,7 +1522,7 @@ La siguiente ficha es un ejemplo de cómo convertir una decisión de tecnología
 | Contrato de tarea | Resultado estructurado y referencias al snapshot |
 | Presupuesto | Límite demostrado, incluido el caso de fallo |
 
-Para candidatos elegibles, define una puntuación ponderada: calidad 40 %, retrabajo humano 20 %, recuperación 15 %, coste 15 % y mantenimiento 10 %. Utiliza escalas justificadas y conserva datos en bruto. En una comparación ficticia, A obtiene 85, 75, 70, 65 y 80; B obtiene 90, 65, 85, 45 y 60. El resultado de A es 77,25 y el de B, 74,5. El orden depende de prioridades y mediciones. No concluyas que A es intrínsecamente mejor; una diferencia pequeña puede no justificar una migración.
+Utiliza la tabla resuelta del §29.9. El ADR de plataforma conserva el coste de adopción y mantenimiento, el retrabajo y la recuperación. El selector de tareas del anexo B recibe exclusivamente las alternativas ya habilitadas. Indica en el ADR qué requisito obligatorio excluiría al ganador, quién conserva los datos originales y qué cambio de pesos justificaría repetir el piloto.
 
 ### ADR de ejemplo: utilizar un adaptador de coding harness
 
@@ -1506,6 +1581,8 @@ b --> x
 ```
 
 *Figura 26. Flujo del laboratorio. El catálogo describe una configuración aprobada; no constituye una autorización ni un sandbox.*
+
+**Reserva antes de enviar.** El verificador sintético compara una salida predeterminada. Eso permite ensayar el contrato del adaptador, pero no demuestra que un sistema real calcule bien los saldos. Prueba además una cuota compartida de 30 unidades. El primer envío reserva 20. Quedan 10 y otro envío de 20 debe rechazarse antes de llamar al proveedor. [La práctica local](../v2/practicas/v06.py) verifica el saldo y el número de llamadas. Si dos procesos consultan a la vez el saldo inicial, ambos podrían comprometer 20. La comprobación y el descuento requieren una actualización atómica compartida, seguida de una conciliación del coste real.
 
 ## B.2. Cómo ejecutarlo
 
@@ -2011,7 +2088,7 @@ Las referencias son fuentes oficiales de especificaciones, documentación de los
 - [R8] [AGENTS.md](https://agents.md/). Formato abierto de orientación a coding agents.
 - [R9] Agent Skills. [Specification](https://agentskills.io/specification). Formato de skills, metadatos y archivos.
 - [R10] JSON Schema. [Draft 2020-12](https://json-schema.org/draft/2020-12). Referencia del dialecto de esquema.
-- [R11] OpenTelemetry. [Generative AI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/). Página de referencia que dirige al nuevo repositorio de convenciones.
+- [R11] OpenTelemetry. [Generative AI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/). Para reproducir el análisis utiliza la [instantánea del 11 de diciembre de 2026](https://github.com/open-telemetry/semantic-conventions-genai/tree/203e363943bd35b0f1d32cc9ba8bc17bb64b181d/docs/gen-ai).
 - [R12] OpenTelemetry. [Building an Agent Harness for OTel Instrumentation with GenAI Semantic Conventions and Weaver](https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/). Nov. 2026. Conformidad de instrumentación.
 
 ## Coding agents y SDK

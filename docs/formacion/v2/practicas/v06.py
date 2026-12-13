@@ -27,6 +27,13 @@ def comprobar(peticion):
 
 correcta = json.loads(Path("v06.json").read_text(encoding="utf-8"))
 assert not comprobar(correcta)
+version_distinta = deepcopy(correcta)
+version_distinta["body"]["params"]["_meta"][VERSION] = "2025-11-25"
+assert comprobar(version_distinta) == {"version"}
+for clave, problema in [(CAPS, "capacidades"), (VERSION, "version")]:
+    sin_campo = deepcopy(correcta)
+    del sin_campo["body"]["params"]["_meta"][clave]
+    assert comprobar(sin_campo) == {problema}
 parcial = deepcopy(correcta)
 del parcial["headers"]["Accept"]
 for campo in [VERSION, CAPS]:

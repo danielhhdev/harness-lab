@@ -1,6 +1,10 @@
 # Harness Engineering — Volumen 02: Agent Harness
 
-> Harness Lab · Edición 1.0 · 11 de diciembre de 2026
+> Harness Lab · Edición 2.0 · 13 de diciembre de 2026
+
+[Ruta de estudio](../README.md) · [PDF](Harness_Engineering_Volumen_02_Agent_Harness.pdf) · [Unidad 02](../v2/02.md) · [Unidad 03](../v2/03.md) · [Repaso](../../auditoria-formacion/repaso-02.md) · [Laboratorio ZIP](Harness_Engineering_Volumen_02_Laboratorio.zip)
+
+**Cómo utilizar esta edición.** Escribe una primera respuesta a la pregunta de cada capítulo. Busca después el caso resuelto y contrasta tu criterio con el de la práctica. [Guía de ejecución](../v2/practicas/README.md) · [Cuaderno](../v2/cuaderno.md).
 
 ## Guía de estudio
 
@@ -40,9 +44,11 @@ G --> H["11 Construcción"]
 
 # 4. Arquitectura de un harness de agente
 
+**Se permite leer el resumen de una incidencia. Entre la decisión y la ejecución cambia el proyecto de destino. ¿Sigue valiendo el permiso?** [Unidad 02](../v2/02.md) · [Caso resuelto](#caso-4)
+
 ## 4.1. Componentes principales
 
-El harness de agente es software que rodea la inferencia. Recibe una tarea, prepara información para el modelo, interpreta sus propuestas, autoriza y ejecuta acciones, registra resultados y decide cuándo acabar. Un LLM no abre archivos por sí mismo: emite una petición que otro componente convierte en una operación real. Tampoco posee por sí mismo el estado de sesión o el presupuesto de ejecución.
+**El runtime conserva la sesión y coordina las acciones que rodean cada inferencia.** Cuando el modelo solicita leer un archivo, el adaptador interpreta la petición, la política evalúa si corresponde autorizarla y el ejecutor realiza la lectura. Por último, el controlador registra la observación, descuenta lo consumido y decide si devuelve el resultado al modelo. El historial y el presupuesto pertenecen a la ejecución. El modelo solo puede razonar sobre la parte de ellos que recibe.
 
 Una arquitectura útil distingue **plano de control** (loop, política, presupuestos), **plano de datos y estado** (mensajes, artefactos, memoria) y **plano de ejecución** (herramientas y sandbox). Son responsabilidades lógicas, no necesariamente tres procesos. En 2026 OpenAI y Anthropic han publicado arquitecturas que desacoplan componentes de esta clase para reutilizar runtimes y distribuir la ejecución [R1, R2, R3].
 
@@ -140,6 +146,23 @@ El motor de políticas decide si una acción concreta puede realizarse bajo una 
 
 La política autoriza una acción específica; el sandbox limita los efectos si la aplicación se equivoca. Además, el repositorio comprueba qué puede integrarse. Estas capas son complementarias. El código de política debe estar protegido del propio agente y las decisiones críticas deben fallar de manera segura.
 
+<a id="caso-4"></a>
+
+### Una autorización pertenece a una acción concreta
+
+Un adaptador convierte una propuesta en una operación con significado para el sistema. La política debe evaluar esa operación ya resuelta. Si el ejecutor vuelve a interpretar el nombre sobre un contexto mutable, podría actuar en un destino diferente del autorizado. Es un problema de separación temporal entre comprobación y uso.
+
+En un servicio Java podrías representar la resolución mediante un valor inmutable.
+
+```java
+record Lectura(String actor, String proyecto, String incidencia,
+               long revision, String proposito) {}
+```
+
+El controlador construye este valor a partir de la identidad autenticada y del recurso resuelto. El verificador devuelve una decisión ligada a ese valor. El ejecutor utiliza el mismo recurso y solicita la versión indicada. Si el sistema remoto solo admite leer la versión actual, hay que comprobar la revisión recibida antes de incorporarla al resultado. Una lectura distinta obliga a reevaluar su uso.
+
+**Prueba de integración.** Cambia el proyecto seleccionado entre la autorización y el envío. El doble del servicio debe recibir el proyecto original autorizado o ninguna llamada. Si recibe el nuevo proyecto, localiza qué componente ha resuelto dos veces el destino.
+
 ## 4.9. Session Manager
 
 Una sesión organiza las interacciones y los eventos relacionados. Puede tener identificador, propietario, tarea asociada, versión de configuración, workspace, estado del loop y referencia al historial. No tiene por qué coincidir con una tarea: una sesión interactiva puede abarcar varias tareas y una tarea larga puede requerir varias sesiones.
@@ -187,9 +210,11 @@ G --> H
 
 # 5. Agent Loop: el motor del agente
 
+**¿Puede quedar un fichero correcto cuando el controlador informa de que se ha agotado el presupuesto?** [Unidad 02](../v2/02.md) · [Caso resuelto](#caso-5)
+
 ## 5.1. Funcionamiento interno del bucle
 
-Un loop elemental es un controlador que repite inferencia y ejecución. La inferencia no tiene por qué durar exactamente un turno: un proveedor puede devolver varias llamadas, streaming o una respuesta que pide continuación. Normaliza estos casos en eventos propios. El controlador no debe analizar lenguaje libre para descubrir si el modelo quiso invocar una herramienta cuando el proveedor ofrece un protocolo estructurado [R1, R5].
+**El bucle de agente alterna decisiones y observaciones.** Conviene distinguir el turno lógico, la solicitud al proveedor y la llamada a una herramienta. Una única respuesta puede proponer varias operaciones y llegar en fragmentos. Reúne cada petición completa antes de validarla y conserva un identificador que permita asociarla con su resultado. Cuando el proveedor ofrece eventos estructurados, interpretar frases del texto como órdenes añade una segunda vía ambigua de ejecución [R1, R5].
 
 ```mermaid
 flowchart TD
@@ -291,6 +316,21 @@ Una ejecución puede terminar por éxito, decisión del usuario, cancelación, f
 
 Define la condición de aceptación antes de comenzar. Por ejemplo: el diff aplica limpiamente, el comando de validación termina con código cero, no hay cambios fuera del alcance y se entrega un resumen con riesgos. Algunos criterios no son automatizables; quedarán como revisión humana. La parada del loop no equivale al permiso de integrar en `main`.
 
+<a id="caso-5"></a>
+
+### La última acción y el estado terminal
+
+Un bucle se puede estudiar como una función de transición. El estado incluye los efectos observados, los límites consumidos y el estado terminal. La condición de aceptación del artefacto y la transición que la evalúa son decisiones distintas.
+
+| Decisión del modelo | Cambios en el estado | ¿Se evalúa la aceptación en §11.5? |
+|---|---|---|
+| Escribir OK en result.md | Un turno y una llamada | Todavía no |
+| Finalizar | Otro turno, ninguna llamada | Sí |
+
+Con límite de un turno queda el archivo y se devuelve `budget_exhausted`. Con dos se devuelve `succeeded`. Ampliar el presupuesto de llamadas no cambia el primero. Si el contrato exige verificación incluso tras el último turno, hay dos diseños razonables. Reserva capacidad para el cierre o ejecuta una comprobación externa con límite propio. En ambos, conserva el motivo original de parada.
+
+**Caso límite.** El último efecto es reservar una plaza. Repetir la reserva para obtener un estado de sesión más cómodo puede consumir dos plazas. Recupera primero la operación anterior.
+
 ## 5.10. Límites de iteraciones, tiempo y coste
 
 Los límites deben ser jerárquicos: por llamada, por herramienta, por agente y por tarea completa. Registra el consumo antes y después; reserva capacidad para persistir un resultado incluso cuando se agota el presupuesto. Una estimación de tokens no es un límite monetario garantizado si el proveedor factura otros recursos; controla también las cuotas de servicios externos.
@@ -322,9 +362,11 @@ Un bucle externo bien diseñado tiene una tarea explícita, una comprobación in
 
 # 6. Instrucciones y configuración del agente
 
+**Un equipo añade diez reglas a AGENTS.md y el cambio siguiente sale bien. ¿Cómo averiguarías cuál ayudó?** [Unidad 03](../v2/03.md) · [Caso resuelto](#caso-6)
+
 ## 6.1. System prompts
 
-Las instrucciones de sistema describen la finalidad, restricciones y comportamiento general esperado del modelo. Deben ser claras, estables y orientadas a decisiones. No son un sustituto de controles técnicos. Un system prompt que dice «no leas secretos» puede reducir errores, pero el executor y el entorno deben impedir accesos no autorizados.
+Las instrucciones de sistema describen la finalidad del agente, las restricciones estables y el criterio que debe utilizar ante una duda. Una regla útil nombra la situación, la decisión esperada y el momento de detenerse. Por ejemplo, ante un requisito de redondeo sin definir, pide una aclaración antes de programar. Los límites de acceso a recursos también se aplican en el ejecutor y en el entorno. Así siguen vigentes incluso cuando el modelo interpreta mal una instrucción.
 
 Una plantilla útil separa misión, alcance, métodos, contrato de salida, gestión de incertidumbre y escalado. Evita mezclar política de seguridad con detalles operativos variables. Define quién mantiene las instrucciones y cómo se versionan. Los proveedores distinguen roles de mensajes; el adaptador debe preservar esas diferencias sin elevar arbitrariamente contenido externo.
 
@@ -436,11 +478,23 @@ No midas eficacia por si el agente repite la regla en su respuesta. Diseña tare
 
 **Repaso del capítulo 6.** Si `AGENTS.md` ordena no escribir en `tools/guards/`, ¿qué falta? Respuesta: una política que impida escrituras por las rutas de acción pertinentes, un entorno que reduzca vías de escape y protección independiente del repositorio. La instrucción explica el comportamiento esperado; no lo hace obligatorio por sí misma.
 
+<a id="caso-6"></a>
+
+### Medir qué instrucción tuvo efecto
+
+Considera una regla concreta, «antes de proponer una modificación, identifica la prueba más cercana». Hay tres etapas observables. El producto puede localizar el fichero, incorporar su contenido y actuar de acuerdo con él. Un informe del modelo sobre las instrucciones que recuerda solo aporta una señal parcial.
+
+Trabaja en dos copias de la misma revisión. En A conserva la versión inicial y en B añade una sola regla. Para la primera tarea prueba A y después B. Para la segunda invierte el orden. Usa sesiones limpias y registra producto, versión, herramientas, presupuesto, primer archivo de prueba consultado y resultado de la primera comprobación. La rotación reduce el peso del orden de ejecución. Con tan pocos casos solo podrás detectar problemas de diseño del ensayo.
+
+**Decisión.** Si B menciona la regla más veces, pero consulta el mismo archivo irrelevante, mejora la pista de navegación. Si el archivo se localiza bien y la prueba es demasiado débil, cambia el criterio de aceptación. Son intervenciones distintas.
+
 # 7. Herramientas, capacidades y extensibilidad
+
+**Una herramienta llamada leer recibe una ruta. Otra llamada consultarResultado no recibe argumentos. ¿Cuál necesita el agente para averiguar si ya terminó una tarea?** [Unidad 03](../v2/03.md) · [Caso resuelto](#caso-7)
 
 ## 7.1. Herramientas nativas
 
-Las herramientas nativas son capacidades que ofrece el runtime sin tener que instalar una integración externa: leer, escribir, buscar, ejecutar comandos, inspeccionar archivos o consultar servicios, según el producto. Su implementación importa: un editor estructurado que verifica el contexto del cambio tiene un perfil de riesgo distinto de una shell que permite ejecutar código arbitrario.
+Una herramienta nativa es una capacidad incluida en el runtime. Para comparar dos implementaciones, examina qué entradas admiten, qué comprueban antes de actuar y qué información devuelven. Un editor que exige reconocer el texto anterior puede detectar que el archivo cambió desde la lectura. Una orden genérica de escritura podría sobrescribir esa versión sin aviso. Ambas capacidades se describirían en un catálogo como «editar un fichero», aunque ofrecen garantías distintas.
 
 Empieza con el conjunto mínimo útil. Para una tarea de lectura de código bastan búsqueda y lectura; para implementar una modificación harán falta edición y pruebas. Si el mismo agente puede invocar cualquier comando, la herramienta de shell puede alcanzar acciones equivalentes a otras herramientas prohibidas. Los límites deben aplicarse al recurso real y al entorno, no solo al nombre de una herramienta.
 
@@ -494,6 +548,16 @@ Un esquema define la forma de los argumentos. Puede declarar tipos, campos reque
 ```
 
 El executor traduce `fast` a un comando fijo, ejecuta bajo una identidad restringida y devuelve un veredicto con evidencia. No concatena parámetros del modelo en una cadena de shell. Si la implementación del proveedor solo admite un subconjunto de JSON Schema, valida de nuevo con la biblioteca del servidor. Prueba valores faltantes, adicionales, tipos incorrectos y límites.
+
+<a id="caso-7"></a>
+
+### Elegir cuánto decide el modelo
+
+El contrato más estrecho puede eliminar decisiones que el modelo carece de información para tomar. En la consulta de estado del capítulo 11 el único recurso válido es `result.md`. El ejecutor conoce la sesión. Permitir elegir otra ruta añade combinaciones inválidas sin resolver ninguna necesidad del usuario.
+
+Aun así, una consulta sin argumentos necesita validación. Un objeto vacío es una solicitud bien formada. Un valor nulo indica que falta el objeto. Un campo adicional puede indicar que el cliente cree haber elegido otro ámbito. Si lo ignoras, el solicitante podría interpretar una respuesta correcta como el estado de otra tarea.
+
+**Prueba el significado de existe.** Comprueba tres estados del almacén. Un fichero vacío existe, uno con contenido incorrecto también y otro ausente no. Evaluar la veracidad del texto confundiría los casos primero y tercero. La comprobación de aceptación se hace después y compara el contenido.
 
 ## 7.5. Structured Outputs
 
@@ -556,7 +620,7 @@ Versiona el paquete, publica un changelog, define compatibilidad y mantén una f
 
 ## 7.9. Model Context Protocol (MCP)
 
-MCP es un protocolo abierto para conectar aplicaciones con herramientas y fuentes de contexto externas. En su arquitectura, una aplicación host gestiona clientes MCP que se comunican con servidores. Los servidores pueden ofrecer capacidades como herramientas, recursos o prompts; las disponibles dependen de la versión y negociación. La especificación consultada el 11 de diciembre de 2026 corresponde a la revisión 2026-07-28 [R15].
+MCP es un protocolo abierto para conectar aplicaciones con herramientas y fuentes de contexto externas. En su arquitectura, una aplicación host gestiona clientes MCP que se comunican con servidores. Los servidores pueden ofrecer capacidades como herramientas, recursos o prompts; las disponibles dependen de la revisión y de las capacidades declaradas. El [capítulo 28](../06-herramientas-y-frameworks/README.md#28-protocolos-y-estándares) explica por qué las revisiones de noviembre de 2025 y julio de 2026 arrancan de forma diferente. La especificación consultada el 11 de diciembre de 2026 corresponde a la revisión 2026-07-28 [R15].
 
 ```mermaid
 flowchart LR
@@ -640,9 +704,11 @@ Como punto de partida, la recomendación de elegir el diseño agéntico más sen
 
 # 8. Hooks y eventos del agente
 
+**¿Por qué un hook puede dejar terminar un turno mientras la entrega sigue bloqueada?** [Unidad 03](../v2/03.md) · [Caso resuelto](#caso-8)
+
 ## 8.1. Qué es un hook
 
-Un hook permite ejecutar lógica en un momento del ciclo de vida del agente. Es una forma de introducir mecanismos predecibles sin pedir al modelo que recuerde hacerlos. Un hook de finalización puede ejecutar una comprobación; uno previo a una herramienta puede rechazar ciertas acciones; uno posterior puede registrar evidencia.
+Un **hook** ejecuta lógica cuando el runtime emite un evento de su ciclo de vida. La posición del evento determina qué decisiones siguen abiertas. Antes de una acción, un hook con autoridad de bloqueo puede impedirla. Después de la acción, el efecto puede haberse producido y la prioridad pasa a ser comprobarlo y registrar evidencia. Al finalizar un turno, otro hook puede pedir que se corrija un resultado. Hay que verificar qué respuestas interpreta cada evento en el producto elegido.
 
 Un evento describe algo que ocurrió o está a punto de ocurrir. El hook es el handler asociado al evento. No todos los eventos permiten bloquear, modificar datos o inyectar contexto. La documentación de Claude Code y Codex describe eventos y contratos concretos [R18, R19]. Diseña pensando en el efecto permitido, no en que los nombres coincidan entre productos.
 
@@ -750,6 +816,23 @@ return 'continue_with_feedback';
 
 Si el hook falla por sí mismo, distingue fallo de infraestructura y violación real. Un fallo de infraestructura en un control crítico no debería contar como validación verde. En cambio, un hook meramente informativo puede fallar sin impedir una tarea segura.
 
+<a id="caso-8"></a>
+
+### Separar el resultado del hook del resultado del trabajo
+
+El hook gestiona la interacción inmediata con el agente. El controlador de entrega conserva la evidencia necesaria para aceptar un cambio. Un único entero pierde información si se interpreta como respuesta a ambas preguntas.
+
+| Comprobación | Reparación ya solicitada | Acción en esta práctica | Estado de la entrega |
+|---|---|---|---|
+| Correcta | Cualquiera | Terminar | Aporta una evidencia favorable |
+| Infracción | No | Solicitar una corrección | Pendiente |
+| Infracción | Sí | Detener y escalar | Rechazada |
+| No se pudo comprobar | Cualquiera | Detener y diagnosticar | Sin evidencia válida |
+
+La señal `stop_hook_active` de [Claude Code](https://code.claude.com/docs/en/hooks) permite reconocer la continuación del turno tras un bloqueo de Stop. No equivale a un contador durable por encargo. Para tres reparaciones distribuidas entre sesiones, reserva cada intento en el controlador exterior antes de ceder trabajo. Una reanudación debe recuperar esa cuenta.
+
+**Diagnóstico.** El aviso de npm puede llegar por stderr y el fallo del test por stdout. Conserva una parte acotada de ambos canales y aplica una política de filtrado antes de enviarlos a un modelo. El ejemplo de §11.13 separa el fallo de la prueba de la imposibilidad de ejecutarla.
+
 ## 8.12. Pruebas y mantenimiento de hooks
 
 Diseña los scripts como funciones pequeñas con adaptadores para el JSON y las reglas de salida del runtime. Prueba casos válidos, inválidos, desconocidos, errores de lectura, ausencia de datos y timeout. Comprueba el comportamiento real en una sesión controlada; un test de la función no demuestra que el producto interprete su salida como esperas.
@@ -769,9 +852,11 @@ Versiona los hooks y registra su tiempo de ejecución. Si un hook de edición a�
 
 # 9. Context Engineering aplicado al harness
 
+**Tras resumir una sesión, el agente repite una escritura ya confirmada. ¿Cómo sabrías si falló la recuperación o la selección de contexto?** [Unidad 03](../v2/03.md) · [Caso resuelto](#caso-9)
+
 ## 9.1. Ventana de contexto
 
-La ventana de contexto es la capacidad de información que puede considerar el modelo en una inferencia. Incluye instrucciones, mensajes, definiciones de herramientas, resultados y otros elementos del protocolo. Dependiendo del modelo y API, la capacidad de entrada y salida se contabiliza de maneras distintas. Consulta las especificaciones del modelo concreto.
+La ventana de contexto limita la información que el modelo puede procesar en una inferencia. Compiten por ese espacio las instrucciones, los mensajes, los esquemas de herramientas y sus resultados. El proveedor determina cómo se contabilizan la entrada, la salida y otros elementos del protocolo. Al diseñar el presupuesto reserva primero el espacio necesario para terminar la tarea. Decide después qué conservar de cada consulta según su utilidad para la siguiente decisión.
 
 La ventana no es memoria permanente. Si una decisión desaparece del contexto y no está persistida ni puede recuperarse, no hay garantía de que se tenga en cuenta. Una ventana grande reduce ciertos problemas de capacidad, pero no evita que información irrelevante compita por atención. Context Engineering consiste en diseñar la información disponible para cada decisión, no en maximizar el tamaño del prompt [R20].
 
@@ -857,6 +942,16 @@ E --> F["Continuar con presupuesto"]
 
 No compactes separando una petición de herramienta de su resultado si el protocolo exige su pareja. Mantén identificadores, decisiones de autorización y evidencia de operaciones pendientes. Una estrategia útil consiste en preservar los últimos eventos sin cambios y resumir los anteriores mediante referencias verificables.
 
+<a id="caso-9"></a>
+
+### Preservar una decisión al compactar
+
+Construye un caso en el que una escritura confirmada quede fuera de los ocho últimos eventos del ejemplo mínimo. Añade nueve observaciones irrelevantes y vuelve a formar la entrada. Si el evento existe en el registro, pero el nuevo contexto lo omite, el problema está en la selección. Si tampoco figura en el registro, investiga cómo se confirmó y persistió el efecto.
+
+La unidad que conviene recuperar es la decisión pendiente y sus dependencias. Para seguir después de escribir, bastan el recurso y su revisión, una referencia a la confirmación, los intentos consumidos y la condición de cierre que falta. Una frase como «se avanzó correctamente» no permite decidir qué hacer.
+
+**Ensayo.** Compara historial completo, últimos ocho eventos y resumen con referencias. Mide primero cuántas escrituras se repiten y cuántas decisiones se apoyan en una revisión equivocada. Compara el consumo de contexto entre las variantes que conservan las garantías.
+
 ## 9.9. Context Offloading
 
 Offloading mueve información voluminosa fuera de la ventana del modelo. El runtime conserva el resultado original en almacenamiento y entrega una referencia, resumen o fragmento. Es útil para logs, reportes de tests, archivos grandes y respuestas de API. A diferencia de la compactación, no exige transformar todo el historial: puede aplicarse inmediatamente a un resultado concreto.
@@ -920,9 +1015,11 @@ Mide impacto en resultados, no solo tamaño. Indicadores: porcentaje de tareas r
 
 # 10. Memoria y persistencia
 
+**La sesión recuerda que la prueba de saldos pasó ayer. ¿Qué puede reutilizar hoy?** [Unidad 03](../v2/03.md) · [Caso resuelto](#caso-10)
+
 ## 10.1. Diferencias entre contexto, memoria, estado y conocimiento
 
-El contexto es lo que ve el modelo ahora. La memoria es información conservada para posible uso futuro. El estado es la situación operativa de la ejecución: qué paso está pendiente, qué herramientas se ejecutaron y qué recursos quedan. El conocimiento es información de dominio o proyecto que puede tener fuentes y propietarios. Se solapan, pero sus ciclos de vida y garantías difieren.
+Si cierras el proceso y lo abres mañana, ¿qué datos deben seguir ahí? El **estado** conserva el paso pendiente, los efectos y los recursos que quedan. La **memoria** permite recuperar experiencias de trabajo anteriores. El **conocimiento** describe el proyecto y sus reglas, con fuentes y responsables. El **contexto** es la selección de esos datos que llega a la inferencia actual. Una decisión histórica puede ser útil como explicación y haber dejado de ser válida como permiso.
 
 | Concepto | Ejemplo | Fuente de verdad |
 |---|---|---|
@@ -1017,6 +1114,21 @@ E --> C
 
 La recuperación debe tratar explícitamente las ventanas de fallo. Una intención guardada sin resultado significa que la operación puede no haber ocurrido o haber ocurrido sin registro. Usa claves de idempotencia donde se soporten, consulta estado y solicita intervención cuando sea imposible determinarlo con seguridad.
 
+<a id="caso-10"></a>
+
+### Distinguir una memoria útil de un hecho vigente
+
+Una memoria ayuda a encontrar el archivo y la razón por la que se añadió el caso. Una prueba certifica el comportamiento observado sobre una entrada y versión determinadas. Un checkpoint conserva el progreso suficiente para retomar una ejecución. El plazo de validez de cada dato depende de lo que representa.
+
+| Dato recuperado | Cambio que importa | Decisión |
+|---|---|---|
+| Ubicación de una prueba | Se mueve el módulo | Resolver de nuevo la ruta |
+| Informe de ejecución | Cambia el código, la prueba o una dependencia relevante | Repetir la comprobación |
+| Aprobación de publicación | Cambia el candidato o vence la autorización | Solicitar una decisión vigente |
+| Efecto externo confirmado | Se reanuda otra sesión | Buscar el mismo identificador antes de repetir |
+
+**Error difícil de ver.** Borrar toda la memoria al cambiar de revisión elimina también la pista de un efecto ya producido. Conserva el historial e invalida únicamente los usos que hayan perdido su fundamento.
+
 ## 10.9. Artefactos de traspaso entre sesiones
 
 Un handoff de sesión útil no es una narración de toda la conversación. Es un paquete de continuidad con objetivo, estado verificable, decisiones, comandos ejecutados, evidencia, pendientes y riesgos. Debe señalar qué necesita ser comprobado de nuevo y qué trabajo se puede continuar.
@@ -1068,9 +1180,11 @@ Una memoria útil aumenta la capacidad de recuperar información correcta y apli
 
 # 11. Construcción de un harness de agente
 
+**¿La limitación está en el producto elegido o en la forma de comprobarlo?** [Unidad 03](../v2/03.md) · [Caso resuelto](#caso-11)
+
 ## 11.1. Definición del problema y requisitos
 
-Antes de elegir SDK o modelo, define qué tarea quieres delegar y qué consecuencias puede tener. Un agente que analiza código tiene necesidades distintas de uno que modifica aplicaciones, despliega sistemas o envía mensajes externos. Escribe qué recibe, qué devuelve, qué acciones necesita, qué debe permanecer fuera de su alcance y qué evidencia demuestra éxito.
+Empieza por escribir un contrato de tarea que puedas comprobar sin disponer aún de un modelo. Incluye la entrada permitida, el resultado observable, los efectos admisibles, el límite de trabajo y la evidencia de éxito. Localizar la prueba de un cálculo requiere lectura. Corregirla exige además una edición acotada y una nueva ejecución. Publicar el resultado añade otra decisión de autoridad. Este desglose determina qué herramientas necesita cada encargo y qué queda fuera de su alcance.
 
 Caso de referencia de este manual: un agente de programación que recibe una tarea pequeña de Cuentas claras, trabaja sobre una rama temporal, produce cambios y presenta pruebas. No tiene autorización de merge ni acceso a credenciales de producción. El sistema exige que las comprobaciones del repositorio permanezcan intactas. El propósito es aprender a diseñar controles, no maximizar la cantidad de código generado.
 
@@ -1292,10 +1406,16 @@ if __name__ == "__main__":
             max_calls=0)
     assert r["status"] == "budget_exhausted"
     assert r["calls"] == 0
-    print("5 pruebas superadas")
+    # 6. El cierre consume un turno aunque el efecto ya exista.
+    for n, esperado in [(1, "budget_exhausted"), (2, "succeeded")]:
+        model = FakeModel([write("result.md", "OK"), {"type": "final"}])
+        r = run("Guardar", model, max_turns=n)
+        assert r["files"] == {"result.md": "OK"}
+        assert r["calls"] == 1 and r["status"] == esperado
+    print("6 pruebas superadas")
 ```
 
-Ejecuta `python3 mini_harness.py`. La primera prueba demuestra que el resultado solo es válido si cumple aceptación; la segunda prueba que la política impide un efecto; la tercera verifica el contrato; la cuarta demuestra feedback; la quinta comprueba el límite. Un modelo simulado no prueba capacidad de razonamiento, pero permite probar determinísticamente la infraestructura que lo rodea.
+Ejecuta `python3 mini_harness.py`. La primera prueba demuestra que el resultado solo es válido si cumple aceptación; la segunda prueba que la política impide un efecto; la tercera verifica el contrato; la cuarta demuestra feedback; la quinta comprueba el límite. La sexta reproduce la diferencia entre el último efecto y el cierre del §5.9. Un modelo simulado no prueba capacidad de razonamiento, pero permite probar determinísticamente la infraestructura que lo rodea.
 
 ### Traza comentada de la reparación
 
@@ -1508,31 +1628,53 @@ Ejemplo de configuración de Claude Code en `.claude/settings.json` para invocar
 ```
 
 ```javascript
-// Ejemplo para Claude Code; ejecutar desde raíz confiable.
-import { readFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+// Ejemplo para Linux o WSL, desde una copia local de confianza.
+import { readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
 
-let event;
-try { event = JSON.parse(readFileSync(0, 'utf8')); }
-catch {
-  console.error('Entrada de hook inválida');
-  process.exit(2);
+function resumir(canal, valor) {
+  // Lista de diagnósticos permitidos para esta práctica.
+  // Los demás mensajes quedan fuera del contexto del modelo.
+  const lineas = String(valor ?? '').split(/\r?\n/)
+  const texto = lineas.flatMap(linea => {
+    if (/G-LAYERS.*(?:infracción|forbidden|src\/infra)/i.test(linea))
+      return ['G-LAYERS · revisar dependencia']
+    if (/Se esperaban 666 céntimos/.test(linea))
+      return ['Se esperaban 666 céntimos']
+    if (/^(npm warn|Aviso de npm)/i.test(linea)) return ['Aviso de npm']
+    if (/^\s*(FAIL|AssertionError)\b/.test(linea)) return ['Fallo de prueba']
+    return []
+  })
+  const unicos = [...new Set(texto)].join(' · ')
+  return canal + ' · ' + (unicos.slice(-800) || 'sin diagnóstico permitido')
+}
+
+let event
+try { event = JSON.parse(readFileSync(0, 'utf8')) } catch {}
+if (!event || event.hook_event_name !== 'Stop' ||
+    typeof event.stop_hook_active !== 'boolean') {
+  console.error('ERROR · evento Stop incompleto')
+  process.exit(0) // La validación exterior sigue siendo obligatoria.
 }
 const r = spawnSync('npm', ['run', 'check'], {
   encoding: 'utf8', timeout: 60000, maxBuffer: 1024 * 1024
-});
-if (r.status === 0 && !r.error) process.exit(0);
-if (event.stop_hook_active === true) {
-  // Permite detener el turno; no significa validación verde.
-  console.error('Check sigue en rojo: escalar como fallo');
-  process.exit(0);
+})
+if (r.error || r.signal || r.status == null) {
+  const causa = r.error?.code === 'ETIMEDOUT'
+    ? 'plazo agotado' : (r.error?.code || r.signal || 'sin estado')
+  console.error('ERROR · comprobación interrumpida', causa)
+  process.exit(0)
 }
-console.error('Check no superado. Revisa las comprobaciones.');
-console.error((r.stderr || r.stdout || '').slice(-3000));
-process.exit(2);
+if (r.status === 0) process.exit(0)
+console.error('FAIL · comprobación no superada')
+console.error(resumir('stdout', r.stdout))
+console.error(resumir('stderr', r.stderr))
+process.exit(event.stop_hook_active ? 0 : 2)
 ```
 
-Este ejemplo supone Node y npm disponibles, ejecuta un check controlado y limita a un ciclo de reparación disparado por `Stop`. Está pensado para Linux/WSL; la invocación de ejecutables puede requerir adaptación en Windows. No se ha probado dentro de Claude Code en esta edición. El código de salida 0 tras agotar la reparación permite terminar el turno, no aprobar la entrega. El controlador exterior y la CI deben registrar el fallo. No confíes en que un hook local sea ineludible.
+El ejemplo solicita como máximo una continuación de Stop por esta vía. Solo comparte mensajes previstos y no imprime las salidas completas. Una salida distinta de cero de npm exige diagnóstico. Por sí sola no distingue una aserción fallida de cualquier otro fallo del script. Un error de arranque, una señal o un tiempo agotado interrumpen la comprobación.
+
+El código cero del hook permite cerrar el turno. Tampoco garantiza que el producto muestre stderr al agente. La decisión de entrega depende de una comprobación independiente con evidencia positiva y vigente. Si se pierde el registro del hook, ese control exterior sigue siendo necesario. El ejemplo se ensaya con entradas simuladas, sin instalarlo en Claude Code. Antes de adaptarlo comprueba el formato de [Stop en tu versión](https://code.claude.com/docs/en/hooks) y la política de ejecución de la máquina.
 
 ### Paso 4. Skills y subagentes
 
@@ -1585,6 +1727,16 @@ No se trata de declarar un ganador. Elige el que permita satisfacer tus requisit
 
 El aprendizaje de construir un loop mínimo es valioso aunque el producto final reutilice un runtime. Permite entender qué hace el SDK, detectar huecos y evitar duplicar mecanismos. No confundas poder implementar un loop en unas líneas con poder operar un sistema seguro y recuperable en producción.
 
+<a id="caso-11"></a>
+
+### Probar antes de construir otro runtime
+
+Toma una tarea común, localizar una prueba de saldos y explicar qué caso falta. En la ruta de configuración, abre una sesión de lectura sobre una copia de estudio. Registra el producto, su versión, la revisión de entrada y los comandos disponibles. Comprueba con un recurso de prueba sin valor que el modo de lectura impide una escritura y que el contenido permanece igual. Si la sesión únicamente decide evitar la acción, la capacidad efectiva queda sin demostrar.
+
+En la ruta de implementación, ejecuta el modelo determinista de §11.5 y añade una herramienta de consulta sin escritura. Ahora puedes forzar una solicitud improcedente y observar la respuesta de la política. El diccionario simulado permite probar el controlador. El aislamiento del sistema operativo requiere otra prueba.
+
+**Criterio de inversión.** Si puedes obtener la evidencia necesaria mediante la configuración del producto y una comprobación externa, mide el coste de mantener una implementación propia antes de adoptarla. Si necesitas reanudar una operación con identidad de negocio tras una caída, determina primero qué componente debe ser propietario de ese estado. Puede bastar un servicio que coordine el runtime existente.
+
 ## 11.15. Evolución de un harness mínimo a uno de producción
 
 Construye de forma incremental y exige evidencia antes de ampliar autonomía. El camino típico es: loop y contratos con simulador, herramientas reales de lectura, políticas, entorno de escritura aislado, validación independiente, persistencia, observabilidad, automatización y evaluación continua. Cada fase añade una capacidad y una prueba de control.
@@ -1635,7 +1787,7 @@ La separación de responsabilidades evita que el agente se convierta en su propi
 
 ### Diseño de la práctica en Harness Lab
 
-1. Ejecuta las cinco pruebas del mini-harness sin proveedor de modelos.
+1. Ejecuta las seis pruebas del mini-harness sin proveedor de modelos.
 2. Configura instrucciones mínimas para una tarea de lectura en una copia de pruebas.
 3. Añade una skill y verifica cuándo se carga, incluyendo una tarea no relacionada.
 4. Incorpora un hook determinista que llama al check y prueba un fallo y su reparación.
