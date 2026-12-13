@@ -1,0 +1,312 @@
+Vol,Inicio,Final,Lenguaje,Archivo reproducido,Alcance
+1,17,24,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,82,87,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,109,116,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,136,144,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,221,227,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,245,252,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,299,306,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,375,382,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,450,465,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,487,496,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,508,516,python,,AST · puede ser pseudocódigo
+1,530,536,json,,Sintaxis válida
+1,540,546,json,,Sintaxis válida
+1,564,571,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,575,582,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,625,635,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,709,716,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,738,746,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,766,773,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,795,802,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,824,831,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,878,884,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,904,913,mermaid,,Sintaxis válida · Mermaid 12.4.1
+1,980,989,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,30,39,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,49,62,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,93,105,typescript,,Inspección estructural
+2,127,133,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,173,184,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,194,206,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,214,223,json,,Sintaxis válida
+2,237,245,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,277,284,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,335,341,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,355,372,markdown,,Inspección estructural
+2,380,386,markdown,,Inspección estructural
+2,451,462,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,485,494,json,,Sintaxis válida
+2,502,510,json,,Sintaxis válida
+2,518,526,text,,Inspección estructural
+2,528,539,markdown,,Inspección estructural
+2,561,569,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,585,591,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,599,605,python,,AST · puede ser pseudocódigo
+2,613,622,json,,Sintaxis válida
+2,657,671,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,685,693,typescript,,Inspección estructural
+2,707,716,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,742,749,typescript,,Inspección estructural
+2,798,808,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,828,834,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,848,856,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,901,909,json,,Sintaxis válida
+2,954,961,text,,Inspección estructural
+2,975,983,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,991,1001,json,,Sintaxis válida
+2,1009,1016,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,1024,1033,markdown,,Inspección estructural
+2,1049,1057,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,1089,1098,json,,Sintaxis válida
+2,1106,1116,text,,Inspección estructural
+2,1118,1127,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,1143,1296,python,mini_harness.py,Ejecutado
+2,1330,1340,json,,Sintaxis válida
+2,1350,1361,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,1371,1388,python,,AST · puede ser pseudocódigo
+2,1412,1420,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,1430,1443,text,,Inspección estructural
+2,1451,1458,json,,Sintaxis válida
+2,1464,1466,bash,,Inspección estructural
+2,1472,1476,toml,,Sintaxis válida
+2,1482,1489,json,,Sintaxis válida
+2,1497,1508,json,,Sintaxis válida
+2,1510,1533,javascript,,Ejecutado fuera de Claude con npm simulado
+2,1541,1549,markdown,,Inspección estructural
+2,1557,1561,bash,,Inspección estructural
+2,1592,1600,mermaid,,Sintaxis válida · Mermaid 12.4.1
+2,1608,1621,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,32,42,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,61,67,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,71,77,python,,AST · puede ser pseudocódigo
+3,87,94,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,98,100,json,,Sintaxis válida
+3,110,121,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,133,143,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,155,163,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,175,182,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,194,202,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,214,222,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,234,239,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,251,257,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,269,277,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,289,298,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,310,319,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,331,340,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,352,361,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,373,380,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,392,401,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,413,421,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,433,441,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,453,462,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,505,514,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,541,550,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,566,575,json,,Sintaxis válida
+3,665,673,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,719,727,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,757,764,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,776,789,json,,Sintaxis válida
+3,791,803,json,,Sintaxis válida
+3,813,819,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,845,854,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,890,899,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,903,911,bash,,Inspección estructural
+3,931,941,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,971,979,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,1036,1049,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,1059,1066,python,,AST · puede ser pseudocódigo
+3,1072,1080,python,,AST · puede ser pseudocódigo
+3,1086,1098,python,,AST · puede ser pseudocódigo
+3,1104,1114,python,,AST · puede ser pseudocódigo
+3,1120,1131,python,,AST · puede ser pseudocódigo
+3,1137,1146,python,,AST · puede ser pseudocódigo
+3,1152,1158,python,,AST · puede ser pseudocódigo
+3,1164,1172,python,,AST · puede ser pseudocódigo
+3,1184,1195,mermaid,,Sintaxis válida · Mermaid 12.4.1
+3,1201,1332,python,orchestrator.py,Ejecutado
+3,1342,1417,python,test_orchestrator.py,Ejecutado
+3,1440,1454,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,15,29,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,61,74,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,98,110,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,122,135,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,168,181,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,191,204,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,229,241,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,274,288,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,314,331,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,347,359,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,367,378,json,,Sintaxis válida
+4,404,425,text,,Inspección estructural
+4,433,442,markdown,,Inspección estructural
+4,464,476,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,484,493,markdown,,Inspección estructural
+4,509,523,yaml,,Sintaxis válida
+4,546,560,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,576,582,text,,Inspección estructural
+4,608,619,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,649,662,js,,Inspección estructural
+4,678,690,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,696,705,java,,Inspección estructural
+4,709,715,js,,Inspección estructural
+4,753,764,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,772,781,text,,Inspección estructural
+4,797,809,json,,Sintaxis válida
+4,817,829,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,850,863,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,871,882,rego,,Inspección estructural
+4,900,914,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,935,941,js,,Inspección estructural
+4,957,969,js,,Inspección estructural
+4,977,990,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1037,1050,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1062,1073,json,,Sintaxis válida
+4,1101,1116,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1126,1149,yaml,,Sintaxis válida
+4,1153,1164,yaml,,Sintaxis válida
+4,1180,1188,text,,Inspección estructural
+4,1204,1217,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1225,1241,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1257,1270,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1286,1299,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1365,1383,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1391,1416,text,,Inspección estructural
+4,1432,1445,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1461,1465,sh,,Inspección estructural
+4,1489,1501,json,,Sintaxis válida
+4,1537,1550,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1562,1579,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,1610,1803,js,harness.mjs,Ejecutado
+4,1812,1864,js,fixtures.mjs,Ejecutado
+4,1873,1994,js,harness.test.mjs,Ejecutado
+4,2003,2018,js,demo.mjs,Ejecutado
+4,2021,2026,sh,,Inspección estructural
+4,2030,2036,text,,Inspección estructural
+4,2060,2077,mermaid,,Sintaxis válida · Mermaid 12.4.1
+4,2087,2106,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,15,34,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,71,87,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,107,120,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,168,182,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,210,223,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,265,276,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,369,385,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,409,422,json,,Sintaxis válida
+5,430,444,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,454,467,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,487,501,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,549,561,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,589,605,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,638,651,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,693,701,python,,AST · puede ser pseudocódigo
+5,711,724,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,742,754,json,,Sintaxis válida
+5,794,808,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,848,862,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,899,912,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,938,949,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,959,971,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,981,994,json,,Sintaxis válida
+5,1040,1054,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,1082,1099,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,1111,1124,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,1166,1178,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,1230,1243,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,1267,1283,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,1333,1349,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,1399,1411,yaml,,Sintaxis válida
+5,1440,1463,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,1510,1512,bash,,Inspección estructural
+5,1518,1537,mermaid,,Sintaxis válida · Mermaid 12.4.1
+5,1547,1786,python,advanced_lab.py,Ejecutado · igual al ZIP
+5,1792,2016,python,test_advanced_lab.py,Ejecutado · igual al ZIP
+5,2039,2051,python,ab.py,Ejecutado
+6,17,35,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,67,82,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,108,116,http,,Incompleto · véase V06-01
+6,118,133,json,,Incompleto · véase V06-01
+6,145,158,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,182,197,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,213,225,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,239,252,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,268,276,markdown,,Inspección estructural
+6,284,291,text,,Inspección estructural
+6,293,298,yaml,,Cabecera SKILL.md delimitada · validar interior
+6,316,328,json,,Sintaxis válida
+6,340,358,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,409,423,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,439,454,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,470,484,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,520,533,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,607,620,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,632,647,python,,AST · puede ser pseudocódigo
+6,694,710,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,750,766,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,796,810,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,822,836,python,,AST · puede ser pseudocódigo
+6,848,862,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,868,889,java,,Inspección estructural
+6,914,932,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,964,975,yaml,,Sintaxis válida
+6,1042,1056,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,1092,1102,yaml,,Sintaxis válida
+6,1110,1123,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,1135,1152,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,1176,1193,java,,Inspección estructural
+6,1197,1208,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,1218,1230,yaml,,Sintaxis válida
+6,1252,1266,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,1272,1286,rego,,Inspección estructural
+6,1317,1333,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,1369,1385,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,1408,1428,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,1487,1506,mermaid,,Sintaxis válida · Mermaid 12.4.1
+6,1514,1517,bash,,Inspección estructural
+6,1524,1682,python,selection_lab.py,Ejecutado · igual al ZIP
+6,1699,1845,python,test_selection_lab.py,Ejecutado · igual al ZIP
+7,17,32,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,89,109,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,125,141,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,147,158,python,,AST · puede ser pseudocódigo
+7,180,203,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,215,229,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,241,256,yaml,,Sintaxis válida
+7,282,291,python,,AST · puede ser pseudocódigo
+7,303,319,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,329,342,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,373,386,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,400,414,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,443,461,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,471,486,yaml,,Sintaxis válida
+7,494,507,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,538,547,gherkin,,Inspección estructural
+7,557,577,yaml,,Sintaxis válida
+7,603,616,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,626,640,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,654,664,json,,Sintaxis válida
+7,680,696,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,714,732,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,752,768,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,790,806,python,,AST · puede ser pseudocódigo
+7,816,831,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,843,854,json,,Sintaxis válida
+7,868,884,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,931,945,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,957,971,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,1019,1033,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,1045,1064,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,1074,1089,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,1117,1130,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,1219,1233,text,,Inspección estructural
+7,1251,1268,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,1296,1313,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,1321,1324,bash,,Inspección estructural
+7,1330,1336,text,,Inspección estructural
+7,1350,1377,mermaid,,Sintaxis válida · Mermaid 12.4.1
+7,1387,1392,python,,AST · puede ser pseudocódigo
+7,1398,1403,python,,AST · puede ser pseudocódigo
+7,1411,1420,python,,AST · puede ser pseudocódigo
+7,1428,1435,python,,AST · puede ser pseudocódigo
+7,1443,1448,python,,AST · puede ser pseudocódigo
+7,1486,1512,mermaid,,Sintaxis válida · Mermaid 12.4.1

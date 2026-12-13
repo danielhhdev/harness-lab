@@ -1,0 +1,175 @@
+ID,Apariciones,URL,Título devuelto o tema,Alcance
+1,"V01 L1138, V02 L1736",https://openai.com/index/unrolling-the-codex-agent-loop/,Unrolling the Codex agent loop | OpenAI,Apertura web · sin certificar todas las afirmaciones
+2,"V01 L1139, V02 L1741, V04 L2261, V05 L2288, V06 L2066, V07 L1693",https://openai.com/index/harness-engineering/,Harness engineering: leveraging Codex in an agent-first world | OpenAI,Apertura web · sin certificar todas las afirmaciones
+3,"V01 L1140, V02 L1767, V03 L1619",https://www.anthropic.com/research/building-effective-agents,Building effective AI agents \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+4,"V01 L1141, V02 L1768",https://arxiv.org/abs/2210.03629,[2210.03629] ReAct: Synergizing Reasoning and Acting in Language Models,Apertura web · sin certificar todas las afirmaciones
+5,"V01 L1142, V02 L1755",https://www.anthropic.com/research/effective-context-engineering-for-ai-agents,Effective context engineering for AI agents \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+6,"V01 L1143, V02 L1756, V03 L1623, V05 L2266, V07 L1694",https://www.anthropic.com/research/effective-harnesses-for-long-running-agents,Effective harnesses for long-running agents \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+7,"V01 L1144, V02 L1738, V05 L2269, V07 L1695",https://www.anthropic.com/research/managed-agents,Scaling Managed Agents with stable interfaces \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+8,"V01 L1145, V06 L2022, V07 L1696",https://developers.openai.com/blog/codex-as-a-platform,Codex as a platform: build on the open agent harness | OpenAI Developers,Apertura web · sin certificar todas las afirmaciones
+9,"V01 L1146, V04 L2263",https://arxiv.org/abs/2609.00006,"[2609.00006] Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents -- A Source-Code Study of Eleven Systems",Apertura web · sin certificar todas las afirmaciones
+10,V01 L1147,https://martinfowler.com/articles/harness-engineering.html,Harness engineering for coding agent users,Apertura web · sin certificar todas las afirmaciones
+11,"V01 L1148, V05 L2252",https://www.cyber.gov.au/publication/agentic-ai-harnesses,Agentic AI harnesses | cyber.gov.au,Apertura web · sin certificar todas las afirmaciones
+12,V01 L1149,https://arxiv.org/abs/2612.05657,[2612.05657] HarnessTax: How Much Does the Harness Matter for Coding Agents?,Apertura web · sin certificar todas las afirmaciones
+13,V01 L1150,https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html,"Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl",Apertura web · sin certificar todas las afirmaciones
+14,V01 L1151,https://intentdrivendevelopment.org/,Intent-Driven Development (IDD) | Where Human Intent Meets Machine Execution,Apertura web · sin certificar todas las afirmaciones
+15,V01 L1152,https://arxiv.org/abs/2612.14807,[2612.14807] Preserving Developer Intent in AI-Assisted Software Engineering: A Vision and a Research Roadmap,Apertura web · sin certificar todas las afirmaciones
+16,"V01 L1153, V05 L2274, V07 L1703",https://www.anthropic.com/research/demystifying-evals-for-ai-agents,Demystifying evals for AI agents \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+17,"V01 L1154, V02 L1739",https://openai.com/index/inside-the-codex-sandbox/,Inside the Codex sandbox | OpenAI,Apertura web · sin certificar todas las afirmaciones
+18,"V02 L1737, V06 L2021, V07 L1697",https://openai.com/index/unlocking-the-codex-harness/,Unlocking the Codex harness: how we built the App Server | OpenAI,Apertura web · sin certificar todas las afirmaciones
+19,V02 L1740,https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works,How tool use works - Claude Platform Docs,Apertura web · sin certificar todas las afirmaciones
+20,"V02 L1742, V06 L2020",https://code.claude.com/docs/en/settings,Settings files and precedence - Claude Code Docs,Apertura web · sin certificar todas las afirmaciones
+21,V02 L1743,https://developers.openai.com/codex/guides/agents-md,Custom instructions with AGENTS.md | ChatGPT Learn,Apertura web · sin certificar todas las afirmaciones
+22,V02 L1744,https://code.claude.com/docs/en/memory,How Claude remembers your project - Claude Code Docs,Apertura web · sin certificar todas las afirmaciones
+23,V02 L1745,https://opencode.ai/docs/agents,Agents | OpenCode,Apertura web · sin certificar todas las afirmaciones
+24,"V02 L1745, V06 L2025",https://opencode.ai/docs/permissions/,Permissions | OpenCode,Apertura web · sin certificar todas las afirmaciones
+25,V02 L1746,https://www.anthropic.com/research/writing-tools-for-agents,Writing effective tools for AI agents \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+26,"V02 L1747, V06 L2012",https://agentskills.io/specification,Specification - Agent Skills,Apertura web · sin certificar todas las afirmaciones
+27,V02 L1748,https://code.claude.com/docs/en/skills,Extend Claude with skills - Claude Code Docs,Apertura web · sin certificar todas las afirmaciones
+28,V02 L1749,https://developers.openai.com/plugins/concepts/plugins,Plugin architecture – Plugins | OpenAI Developers,Apertura web · sin certificar todas las afirmaciones
+29,V02 L1750,https://modelcontextprotocol.io/specification/2026-07-28,Specification - Model Context Protocol,Apertura web · sin certificar todas las afirmaciones
+30,V02 L1751,https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context,Manage tool context - Claude Platform Docs,Apertura web · sin certificar todas las afirmaciones
+31,V02 L1752,https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling,Programmatic tool calling - Claude Platform Docs,Apertura web · sin certificar todas las afirmaciones
+32,V02 L1753,https://code.claude.com/docs/en/hooks,Hooks reference - Claude Code Docs,Apertura web · sin certificar todas las afirmaciones
+33,V02 L1754,https://developers.openai.com/codex/hooks,Hooks | ChatGPT Learn,Apertura web · sin certificar todas las afirmaciones
+34,"V02 L1757, V03 L1624, V05 L2267, V07 L1694",https://www.anthropic.com/research/harness-design-long-running-apps,Harness design for long-running apps \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+35,V02 L1758,https://www.anthropic.com/research/components-of-agent-memory,The components of agent memory \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+36,V02 L1759,https://openai.com/index/the-next-evolution-of-the-agents-sdk/,The next evolution of the Agents SDK | OpenAI,Apertura web · sin certificar todas las afirmaciones
+37,V02 L1760,https://developers.openai.com/api/docs/guides/agents/sdk,Agents SDK | OpenAI API,Apertura web · sin certificar todas las afirmaciones
+38,"V02 L1760, V06 L2023",https://developers.openai.com/api/docs/guides/agents-api/architecture,Architecture | OpenAI API,Apertura web · sin certificar todas las afirmaciones
+39,V02 L1761,https://code.claude.com/docs/en/headless,Run Claude Code programmatically - Claude Code Docs,Apertura web · sin certificar todas las afirmaciones
+40,V02 L1762,https://code.claude.com/docs/en/permissions,Configure permissions - Claude Code Docs,Apertura web · sin certificar todas las afirmaciones
+41,V02 L1763,https://developers.openai.com/codex/noninteractive,Non-interactive mode | ChatGPT Learn,Apertura web · sin certificar todas las afirmaciones
+42,V02 L1764,https://developers.openai.com/codex/security,Codex Security | ChatGPT Learn,Apertura web · sin certificar todas las afirmaciones
+43,V02 L1765,https://opencode.ai/docs/config/,Config | OpenCode,Apertura web · sin certificar todas las afirmaciones
+44,V02 L1766,https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop,"Build an Agent Improvement Loop with Traces, Evals, and Codex",Apertura web · sin certificar todas las afirmaciones
+45,V02 L1769,https://learn.chatgpt.com/docs/config-file/config-basic,Config basics | ChatGPT Learn,Apertura web · sin certificar todas las afirmaciones
+46,V03 L1620,https://developers.openai.com/api/docs/guides/agents/orchestration,Orchestration and handoffs | OpenAI API,Apertura web · sin certificar todas las afirmaciones
+47,V03 L1621,https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns/,AI Agent Orchestration Patterns - Azure Architecture Center | Microsoft Learn,Apertura web · sin certificar todas las afirmaciones
+48,V03 L1622,https://www.anthropic.com/research/multi-agent-research-system,How we built our multi-agent research system \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+49,V03 L1625,https://www.research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/,Towards a science of scaling agent systems: When and why agent systems work,Apertura web · sin certificar todas las afirmaciones
+50,V03 L1626,https://www.nature.com/articles/s42256-026-01268-y,Nature · colaboración de LLM,Localizado en buscador y DOI
+51,V03 L1627,https://www.anthropic.com/research/building-c-compiler,Building a C compiler with parallel Claudes \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+52,V03 L1628,https://py.sdk.modelcontextprotocol.io/get-started/first-steps/,First steps - MCP Python SDK,Apertura web · sin certificar todas las afirmaciones
+53,V03 L1629,https://a2a-protocol.org/latest/specification/agent-card/,Redirecting...,Redirección · fijar versión
+54,"V03 L1630, V07 L1709",https://git-scm.com/docs/git-worktree,Git - git-worktree Documentation,Apertura web · sin certificar todas las afirmaciones
+55,V03 L1631,https://proceedings.mlr.press/v306/ke26c.html,MAS-Orchestra: Understanding and Improving Multi-Agent Reasoning Through Holistic Orchestration and Controlled Benchmarks,Apertura web · sin certificar todas las afirmaciones
+56,V03 L1632,https://arxiv.org/abs/2610.16120,[2610.16120] Scaling Multi-Agent Intelligence with Substrate-Centric Coordination,Apertura web · sin certificar todas las afirmaciones
+57,V03 L1633,https://arxiv.org/abs/2609.32662,AsynCodeBench,Alternativa · asyncodebench.org
+58,V03 L1634,https://arxiv.org/abs/2612.03504,[2612.03504] Code as Orchestration: Self-Evolving Multi-Agent Collaboration through Executable Scripts,Apertura web · sin certificar todas las afirmaciones
+59,V03 L1635,https://arxiv.org/abs/2611.12856,[2611.12856] WorkflowArena: Benchmarking Executable Workflow Orchestration in LLM-Based Multi-Agent Systems,Apertura web · sin certificar todas las afirmaciones
+60,"V03 L1636, V06 L2015",https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/,Building an Agent Harness for OTel Instrumentation with GenAI Semantic Conventions and Weaver | OpenTelemetry,Apertura web · sin certificar todas las afirmaciones
+61,"V04 L2262, V05 L2285",https://marmelab.com/blog/2026/09/24/the-state-of-ai-harness-engineering-2026.html,The State Of AI Harness Engineering 2026,Apertura web · sin certificar todas las afirmaciones
+62,V04 L2264,https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-04-Poisoned-Pipeline-Execution,CICD-SEC-4: Poisoned Pipeline Execution (PPE) | OWASP Foundation,Apertura web · sin certificar todas las afirmaciones
+63,"V04 L2265, V07 L1702",https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches,About protected branches - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+64,"V04 L2266, V07 L1704",https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets,Available rules for rulesets - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+65,V04 L2266,https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets,Available rules for rulesets - GitHub Enterprise Cloud Docs,Apertura web · sin certificar todas las afirmaciones
+66,V04 L2267,https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks,Troubleshooting required status checks - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+67,V04 L2267,https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue,Managing a merge queue - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+68,"V04 L2268, V07 L1706",https://docs.github.com/en/actions/reference/security/secure-use,Secure use reference - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+69,"V04 L2268, V07 L1706",https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target,Securely using pull_request_target - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+70,V04 L2269,https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners,About code owners - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+71,V04 L2270,https://docs.gitlab.com/user/project/repository/branches/protected/,Protected branches | GitLab Docs,Apertura web · sin certificar todas las afirmaciones
+72,V04 L2270,https://docs.gitlab.com/user/project/merge_requests/approvals/rules/,Merge request approval rules | GitLab Docs,Apertura web · sin certificar todas las afirmaciones
+73,V04 L2270,https://docs.gitlab.com/user/application_security/policies/pipeline_execution_policies/,Pipeline execution policies | GitLab Docs,Apertura web · sin certificar todas las afirmaciones
+74,V04 L2271,https://docs.gitlab.com/ci/pipelines/pipeline_types/,Types of pipelines | GitLab Docs,Apertura web · sin certificar todas las afirmaciones
+75,V04 L2271,https://docs.gitlab.com/ci/pipelines/merge_trains/,Merge trains | GitLab Docs,Apertura web · sin certificar todas las afirmaciones
+76,V04 L2272,https://docs.github.com/en/code-security/concepts/secret-security/about-alerts,About secret scanning alerts - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+77,V04 L2272,https://docs.github.com/en/code-security/concepts/code-scanning/merge-protection,Code scanning merge protection - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+78,V04 L2273,https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-dependency-changes-in-a-pull-request,Reviewing dependency changes in a pull request - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+79,V04 L2274,https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html,CI CD Security - OWASP Cheat Sheet Series,Apertura web · sin certificar todas las afirmaciones
+80,"V04 L2275, V07 L1707",https://slsa.dev/spec/v1.2/build-track-basics,SLSA • Build: Track Basics,Apertura web · sin certificar todas las afirmaciones
+81,V04 L2276,https://slsa.dev/spec/v1.2/build-provenance,SLSA • Build: Provenance,Apertura web · sin certificar todas las afirmaciones
+82,"V04 L2277, V06 L2056",https://www.archunit.org/userguide/html/000_Index.html,ArchUnit User Guide,Apertura web · sin certificar todas las afirmaciones
+83,V04 L2278,https://github.com/sverweij/dependency-cruiser,"GitHub - sverweij/dependency-cruiser: Validate and visualize dependencies. Your rules. JavaScript, TypeScript, CoffeeScript. ES6, CommonJS, AMD. · GitHub",Apertura web · sin certificar todas las afirmaciones
+84,V04 L2279,https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations,Using artifact attestations to establish provenance for builds - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+85,"V04 L2280, V05 L2257",https://docs.github.com/en/actions/reference/security/oidc,OpenID Connect reference - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+86,V04 L2281,https://arxiv.org/abs/2612.02421,"[2612.02421] Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",Apertura web · sin certificar todas las afirmaciones
+87,V04 L2281,https://huggingface.co/papers/2612.02421,"Paper page - Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",Apertura web · sin certificar todas las afirmaciones
+88,V04 L2282,https://arxiv.org/abs/2612.01448,"[2612.01448] Measuring an Autonomous Issue-to-Merge Pipeline in Production: Cost, Autonomy, and What the Instrumentation Missed",Apertura web · sin certificar todas las afirmaciones
+89,V04 L2282,https://scixplorer.org/abs/2026arXiv261201448C/abstract?ads_compat=1&fromADS=true,scixplorer.org,Apertura web · sin certificar todas las afirmaciones
+90,V04 L2283,https://www.openpolicyagent.org/docs/policy-language,Policy Language | Open Policy Agent,Apertura web · sin certificar todas las afirmaciones
+91,V04 L2284,https://stryker-mutator.io/docs/,What is mutation testing? | Stryker Mutator,Apertura web · sin certificar todas las afirmaciones
+92,V05 L2253,https://www.anthropic.com/research/claude-code-auto-mode,How we built Claude Code auto mode \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+93,V05 L2254,https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai,Securing persistent agents like OpenClaw at OpenAI,Apertura web · sin certificar todas las afirmaciones
+94,V05 L2255,https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/basic/authorization/security-considerations.mdx,modelcontextprotocol/docs/specification/2026-07-28/basic/authorization/security-considerations.mdx at main · modelcontextprotocol/modelcontextprotocol · GitHub,Apertura web · sin certificar todas las afirmaciones
+95,V05 L2256,https://developers.openai.com/blog/eval-skills,Testing Agent Skills Systematically with Evals | OpenAI Developers,Apertura web · sin certificar todas las afirmaciones
+96,V05 L2258,https://owasp.org/projects/top-10-cicd-security-risks,OWASP Top 10 CI/CD Security Risks | OWASP Foundation,Apertura web · sin certificar todas las afirmaciones
+97,"V05 L2259, V07 L1713",https://genai.owasp.org/top-10-for-agentic-applications-2026/,Top 10 For Agentic Applications 2026 - OWASP Gen AI Security Project,Apertura web · sin certificar todas las afirmaciones
+98,V05 L2260,https://genai.owasp.org/resource/agent-control-standard-acs/,Agent Control Standard (ACS) - OWASP Gen AI Security Project,Apertura web · sin certificar todas las afirmaciones
+99,V05 L2261,https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services,Careful adoption of agentic AI services | cyber.gov.au,Apertura web · sin certificar todas las afirmaciones
+100,V05 L2262,https://arxiv.org/abs/2612.09954,[2612.09954] More Than Just a Model: Evaluating the Effect of Agent Harnesses on Safety,Apertura web · sin certificar todas las afirmaciones
+101,"V05 L2268, V07 L1698",https://docs.temporal.io/durable-execution,What is Durable Execution? | Temporal Documentation,Apertura web · sin certificar todas las afirmaciones
+102,V05 L2270,https://developers.openai.com/api/docs/guides/agents/sandboxes,Sandbox Agents | OpenAI API,Apertura web · sin certificar todas las afirmaciones
+103,V05 L2275,https://developers.openai.com/api/docs/guides/trace-grading,Evaluate agent traces | OpenAI API,Apertura web · sin certificar todas las afirmaciones
+104,V05 L2276,https://developers.openai.com/api/docs/guides/evaluation-best-practices,Evaluation best practices | OpenAI API,Apertura web · sin certificar todas las afirmaciones
+105,V05 L2277,https://www.swebench.com/verified.html,SWE-bench Verified,Apertura web · sin certificar todas las afirmaciones
+106,V05 L2277,https://www.swebench.com/SWE-bench/guides/datasets/,Datasets - SWE-bench,Apertura web · sin certificar todas las afirmaciones
+107,V05 L2278,https://www.tbench.ai/,TERMINAL-BENCH,Apertura web · sin certificar todas las afirmaciones
+108,V05 L2279,https://www.anthropic.com/research/infrastructure-noise,Infrastructure noise in agentic coding evals \ Anthropic,Apertura web · sin certificar todas las afirmaciones
+109,V05 L2280,https://openai.com/safety-alignment/eval-production-behavior-gap/,Eval-production behavior gaps in agent safety and the role of eval-awareness | OpenAI,Apertura web · sin certificar todas las afirmaciones
+110,V05 L2281,https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai,OpenTelemetry · semconv GenAI,Confirmado vía API de GitHub
+111,V05 L2281,https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/,Gen AI | OpenTelemetry,Apertura web · sin certificar todas las afirmaciones
+112,V05 L2286,https://arxiv.org/abs/2607.12227,[2607.12227] Rethinking the Evaluation of Harness Evolution for Agents,Apertura web · sin certificar todas las afirmaciones
+113,V05 L2287,https://arxiv.org/abs/2611.06254,[2611.06254] HarnessFlow: MCTS-Guided Harness Optimization for LLM Agents,Apertura web · sin certificar todas las afirmaciones
+114,V06 L2004,https://blog.modelcontextprotocol.io/posts/2026-07-28/,The 2026-07-28 Specification | Model Context Protocol Blog,Apertura web · sin certificar todas las afirmaciones
+115,V06 L2005,https://ts.sdk.modelcontextprotocol.io/v2/,MCP TypeScript SDK,Apertura web · sin certificar todas las afirmaciones
+116,V06 L2006,https://py.sdk.modelcontextprotocol.io/client/caching/,Caching hints - MCP Python SDK,Apertura web · sin certificar todas las afirmaciones
+117,V06 L2007,https://a2a-protocol.org/v1.0.1/specification/,Overview - A2A Protocol,Apertura web · sin certificar todas las afirmaciones
+118,V06 L2008,https://a2a-protocol.org/v1.0.1/topics/key-concepts/,Core Concepts - A2A Protocol,Apertura web · sin certificar todas las afirmaciones
+119,V06 L2009,https://agentclientprotocol.com/get-started/introduction,Introduction - Agent Client Protocol,Apertura web · sin certificar todas las afirmaciones
+120,V06 L2010,https://docs.ag-ui.com/introduction,AG-UI Overview - Agent User Interaction Protocol,Apertura web · sin certificar todas las afirmaciones
+121,V06 L2011,https://agents.md/,AGENTS.md,Apertura web · sin certificar todas las afirmaciones
+122,V06 L2013,https://json-schema.org/draft/2020-12,JSON Schema - Draft 2020-12,Apertura web · sin certificar todas las afirmaciones
+123,V06 L2014,https://opentelemetry.io/docs/specs/semconv/gen-ai/,Moved: Generative AI semantic conventions | OpenTelemetry,Traslado anunciado
+124,V06 L2019,https://code.claude.com/docs/en/how-claude-code-works,How Claude Code works - Claude Code Docs,Apertura web · sin certificar todas las afirmaciones
+125,V06 L2024,https://opencode.ai/docs/agents/,Agents | OpenCode,Apertura web · sin certificar todas las afirmaciones
+126,V06 L2026,https://opencode.ai/docs/migrate-v1,Migrate from V1 | OpenCode,Apertura web · sin certificar todas las afirmaciones
+127,V06 L2027,https://docs.github.com/en/copilot/concepts/customizations/comparing-customizations,Comparing Copilot customization features - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+128,V06 L2028,https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/custom-agents,Custom agents and sub-agent orchestration - GitHub Docs,Apertura web · sin certificar todas las afirmaciones
+129,V06 L2029,https://code.claude.com/docs/en/agent-sdk/overview,Agent SDK overview - Claude Code Docs,Apertura web · sin certificar todas las afirmaciones
+130,V06 L2030,https://cursor.com/blog/agent-best-practices,Best practices for coding with agents · Cursor,Apertura web · sin certificar todas las afirmaciones
+131,V06 L2031,https://geminicli.com/docs/,Gemini CLI documentation | Gemini CLI,Apertura web · sin certificar todas las afirmaciones
+132,V06 L2032,https://docs.openhands.dev/sdk,Software Agent SDK - OpenHands Docs,Apertura web · sin certificar todas las afirmaciones
+133,V06 L2033,https://pi.dev/,Pi,Apertura web · sin certificar todas las afirmaciones
+134,V06 L2034,https://docs.pi.dev/latest/extensions,Extensions · Pi Documentation,Apertura web · sin certificar todas las afirmaciones
+135,V06 L2035,https://aider.chat/docs/repomap.html,Repository map | aider,Apertura web · sin certificar todas las afirmaciones
+136,V06 L2036,https://docs.openclaw.ai/,OpenClaw Docs,Apertura web · sin certificar todas las afirmaciones
+137,V06 L2037,https://openai.github.io/openai-agents-python/,OpenAI Agents SDK,Apertura web · sin certificar todas las afirmaciones
+138,V06 L2038,https://docs.langchain.com/oss/python/langgraph/overview,LangGraph overview - Docs by LangChain,Apertura web · sin certificar todas las afirmaciones
+139,V06 L2039,https://adk.dev/,Agent Development Kit (ADK) - Agent Development Kit (ADK),Apertura web · sin certificar todas las afirmaciones
+140,V06 L2040,https://learn.microsoft.com/en-us/agent-framework/overview/,Microsoft Agent Framework Overview | Microsoft Learn,Apertura web · sin certificar todas las afirmaciones
+141,V06 L2041,https://docs.crewai.com/en/introduction,Introduction - CrewAI,Apertura web · sin certificar todas las afirmaciones
+142,V06 L2042,https://pydantic.dev/docs/ai/overview/,Pydantic AI | Pydantic Docs,Apertura web · sin certificar todas las afirmaciones
+143,V06 L2043,https://docs.spring.io/spring-ai/reference/,Introduction :: Spring AI Reference,Apertura web · sin certificar todas las afirmaciones
+144,V06 L2044,https://docs.langchain4j.dev/,Java library for LLM-powered applications and agents | LangChain4j,Apertura web · sin certificar todas las afirmaciones
+145,V06 L2045,https://docs.temporal.io/workflows,Temporal Workflow | Temporal Documentation,Apertura web · sin certificar todas las afirmaciones
+146,V06 L2049,https://langfuse.com/docs,(https://langfuse.com/docs),Apertura web · sin certificar todas las afirmaciones
+147,V06 L2050,https://docs.langchain.com/langsmith/observability,LangSmith Observability - Docs by LangChain,Apertura web · sin certificar todas las afirmaciones
+148,V06 L2051,https://arize.com/docs/phoenix,What is Arize Phoenix? - Phoenix,Apertura web · sin certificar todas las afirmaciones
+149,V06 L2052,https://www.promptfoo.dev/docs/intro/,Intro | Promptfoo,Apertura web · sin certificar todas las afirmaciones
+150,V06 L2053,https://inspect.aisi.org.uk/,Inspect,Apertura web · sin certificar todas las afirmaciones
+151,V06 L2054,https://grafana.com/docs/,Technical documentation | Grafana Labs,Apertura web · sin certificar todas las afirmaciones
+152,V06 L2055,https://docs.sonarsource.com/sonarqube-community-build/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates,(https://docs.sonarsource.com/sonarqube-community-build/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates),Apertura web · sin certificar todas las afirmaciones
+153,V06 L2057,https://docs.semgrep.dev/,Semgrep Docs - Semgrep,Apertura web · sin certificar todas las afirmaciones
+154,V06 L2058,https://gitleaks.io/,Gitleaks,Apertura web · sin certificar todas las afirmaciones
+155,V06 L2059,https://www.openpolicyagent.org/docs/deploy,How to Deploy OPA | Open Policy Agent,Apertura web · sin certificar todas las afirmaciones
+156,V06 L2060,https://www.conftest.dev/,Conftest,Apertura web · sin certificar todas las afirmaciones
+157,V06 L2061,https://testcontainers.com/,Testcontainers,Apertura web · sin certificar todas las afirmaciones
+158,V06 L2062,https://pitest.org/,PIT Mutation Testing,Apertura web · sin certificar todas las afirmaciones
+159,V06 L2063,https://stryker-mutator.io/,Stryker Mutator,Apertura web · sin certificar todas las afirmaciones
+160,V06 L2064,https://docs.litellm.ai/docs/proxy/virtual_keys,Virtual Keys | LiteLLM,Apertura web · sin certificar todas las afirmaciones
+161,V06 L2065,https://docs.litellm.ai/docs/routing,Router - Load Balancing | LiteLLM,Apertura web · sin certificar todas las afirmaciones
+162,V07 L1691,https://platformengineering.org/blog/ai-software-factory-next-stage-evolution-of-platforms,The AI software factory is the next stage in the evolution of platforms,Apertura web · sin certificar todas las afirmaciones
+163,V07 L1692,https://upsun.com/blog/ai-software-factory/,What is an AI software factory? | Upsun,Apertura web · sin certificar todas las afirmaciones
+164,V07 L1704,https://docs.github.com/en/repositories/configuring-pull-request-merges/managing-a-merge-queue,GitHub · Merge queue,Usar URL 67 del registro
+165,V07 L1705,https://csrc.nist.gov/pubs/sp/800/218/final,"SP 800-218, Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities | CSRC",Apertura web · sin certificar todas las afirmaciones
+166,V07 L1708,https://docs.temporal.io/activities,What is a Temporal Activity? | Temporal Documentation,Apertura web · sin certificar todas las afirmaciones
+167,V07 L1710,https://docs.github.com/es/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers,Configurar OpenID Connect en los proveedores de servicios en la nube - Documentación de GitHub,Apertura web · sin certificar todas las afirmaciones
+168,V07 L1711,https://opentelemetry.io/docs/concepts/signals/,Signals | OpenTelemetry,Apertura web · sin certificar todas las afirmaciones
+169,V07 L1712,https://martinfowler.com/bliki/StranglerFigApplication.html,Strangler Fig,Apertura web · sin certificar todas las afirmaciones
+170,V07 L1712,https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html,Strangler fig pattern - AWS Prescriptive Guidance,Apertura web · sin certificar todas las afirmaciones
+171,V07 L1714,https://dora.dev/research/2025/dora-report/,DORA | State of AI-assisted Software Development 2025,Apertura web · sin certificar todas las afirmaciones
+172,V07 L1714,https://dora.dev/ai/capabilities-model/report/,DORA | Download the DORA AI Capabilities Model report,Apertura web · sin certificar todas las afirmaciones
+173,V07 L1716,https://dora.dev/ai/roi/calculator/,DORA | ROI of AI-assisted software development calculator,Apertura web · sin certificar todas las afirmaciones
+174,V07 L1716,https://dora.dev/ai/roi/errata/,DORA | DORA ROI of AI-assisted Software Development report errata,Apertura web · sin certificar todas las afirmaciones

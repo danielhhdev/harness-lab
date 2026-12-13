@@ -1,0 +1,460 @@
+Vol,Página,Palabras extraídas,Enlaces,Mínimo interior (pt),Muestra de tamaño mínimo,Extremo respecto al borde derecho (pt),Inspección
+1,1,40,0,10.0,HARNESS LAB   /   COLECCIÓN DE FORMACIÓN TÉCN,-142.7,Sin aviso de tamaño
+1,2,289,0,9.0,CÓMO ESTUDIAR,-47.9,Sin aviso de tamaño
+1,3,173,22,10.0,1.1,-48.0,Sin aviso de tamaño
+1,4,156,19,10.0,3.1,-48.0,Sin aviso de tamaño
+1,5,337,0,8.5,Petición y resultado,-47.9,Sin aviso de tamaño
+1,6,327,0,9.0,PREGUNTA DE DISEÑO,-47.9,Sin aviso de tamaño
+1,7,282,0,9.0,CÓMO LEER LA ACTUALIDAD,-47.8,Sin aviso de tamaño
+1,8,311,0,9.0,LÍMITE,-48.1,Sin aviso de tamaño
+1,9,329,0,9.0,REGLA,-47.9,Sin aviso de tamaño
+1,10,306,0,9.0,ANTIPATRÓN,-52.2,Sin aviso de tamaño
+1,11,311,0,9.0,ARTEFACTO ÚTIL,-47.9,Sin aviso de tamaño
+1,12,287,0,9.0,PREGUNTA CLAVE,-47.9,Sin aviso de tamaño
+1,13,312,0,9.0,ANTIPATRÓN,-48.2,Sin aviso de tamaño
+1,14,297,0,9.0,COMPETENCIA CLAVE,-47.9,Sin aviso de tamaño
+1,15,279,0,9.0,RESULTADO DE APRENDIZAJE,-49.3,Sin aviso de tamaño
+1,16,304,0,9.0,REFERENCIA CONCEPTUAL,-48.7,Sin aviso de tamaño
+1,17,298,0,9.0,DIAGNÓSTICO,-47.9,Sin aviso de tamaño
+1,18,301,0,9.0,DECISIÓN DE DISEÑO,-47.8,Sin aviso de tamaño
+1,19,273,0,9.0,NO CONFUNDAS PIEZAS Y DESPLIEGUE,-47.9,Sin aviso de tamaño
+1,20,321,0,8.7,for turno in range(MAX_TURNOS):,-47.8,Sin aviso de tamaño
+1,21,245,0,8.7,{,-47.9,Sin aviso de tamaño
+1,22,271,0,9.0,ERROR FRECUENTE,-47.9,Sin aviso de tamaño
+1,23,277,0,9.0,CRITERIO,-47.9,Sin aviso de tamaño
+1,24,291,0,9.0,INDIVIDUAL,-48.3,Sin aviso de tamaño
+1,25,303,0,9.0,PRINCIPIO DE SEGURIDAD,-47.9,Sin aviso de tamaño
+1,26,283,0,9.0,RESULTADO DE APRENDIZAJE,-47.9,Sin aviso de tamaño
+1,27,317,0,9.0,LÍMITE DE RESPONSABILIDAD,-47.9,Sin aviso de tamaño
+1,28,315,0,9.0,DIFERENCIA FUNDAMENTAL,-50.6,Sin aviso de tamaño
+1,29,302,0,9.0,DOS PREGUNTAS,-47.9,Sin aviso de tamaño
+1,30,300,0,9.0,PREGUNTA DE CONTROL,-47.9,Sin aviso de tamaño
+1,31,313,0,9.0,ANTIPATRÓN,-47.9,Sin aviso de tamaño
+1,32,277,0,9.0,DEFENSA EN PROFUNDIDAD,-47.9,Sin aviso de tamaño
+1,33,309,0,9.0,REGLA,-51.3,Sin aviso de tamaño
+1,34,285,0,9.0,DISTINCIÓN,-47.9,Sin aviso de tamaño
+1,35,296,0,9.0,CRITERIO,-47.9,Sin aviso de tamaño
+1,36,297,0,9.0,PREGUNTA DE ARQUITECTURA,-47.9,Sin aviso de tamaño
+1,37,274,0,9.0,MODELO MENTAL FINAL,-50.2,Sin aviso de tamaño
+1,38,279,0,9.0,RESULTADO DE APRENDIZAJE,-47.9,Sin aviso de tamaño
+1,39,287,0,9.0,ANTES DE EJECUTAR,-51.5,Sin aviso de tamaño
+1,40,283,0,9.0,QUÉ ESTAMOS APRENDIENDO,-50.0,Sin aviso de tamaño
+1,41,286,0,9.0,ENTREGABLE SUGERIDO,-48.3,Sin aviso de tamaño
+1,42,215,0,11.2,Agent Harness.,-47.9,Sin aviso de tamaño
+1,43,206,0,11.2,Observabilidad.,-50.1,Sin aviso de tamaño
+1,44,187,9,9.4,23 ene. 2026 · Ingeniería del runtime,-98.4,Sin aviso de tamaño
+1,45,228,8,9.4,2 abr. 2026 · Perspectiva práctica,-66.0,Sin aviso de tamaño
+2,1,35,0,10.0,EDICIÓN 1.0   /   DICIEMBRE 2026,-237.9,Sin aviso de tamaño
+2,2,281,0,7.04,4 Arquitectura,-48.8,Ampliar figura
+2,3,290,117,9.4,4.1. Componentes principales,-48.2,Sin aviso de tamaño
+2,4,324,129,9.4,6.12. Evaluación de la eficacia de las instru,-48.2,Sin aviso de tamaño
+2,5,293,105,9.4,9.14. Gestión del contexto entre agentes,-48.2,Sin aviso de tamaño
+2,6,246,0,8.2,Figura 02 · Esquema de elaboración propia,-51.8,Sin aviso de tamaño
+2,7,432,0,8.5,"// Contrato conceptual, no SDK de un proveedo",-51.2,Sin aviso de tamaño
+2,8,389,0,8.2,Figura 03 · Esquema de elaboración propia,-48.5,Sin aviso de tamaño
+2,9,502,0,9.31,read_file,-48.7,Sin aviso de tamaño
+2,10,281,0,5.97,"No cumple, queda",-49.0,Ampliar figura
+2,11,255,0,7.97,Tool calls,-49.8,Sin aviso de tamaño
+2,12,413,0,6.91,Cambio necesario,-49.1,Ampliar figura
+2,13,345,0,8.09,read_file,-48.7,Sin aviso de tamaño
+2,14,381,0,8.2,Figura 07 · Esquema de elaboración propia,-49.1,Sin aviso de tamaño
+2,15,301,0,9.3,Error,-52.0,Sin aviso de tamaño
+2,16,247,0,8.2,Figura 08 · Esquema de elaboración propia,-52.9,Sin aviso de tamaño
+2,17,382,0,8.5,# Cuentas claras,-49.8,Sin aviso de tamaño
+2,18,470,0,10.7,La importación no hace que una regla se convi,-48.5,Sin aviso de tamaño
+2,19,309,0,8.09,AGENTS.md,-49.9,Sin aviso de tamaño
+2,20,275,0,8.14,Contexto + definición de herramientas,-49.5,Sin aviso de tamaño
+2,21,293,0,8.09,execute(query),-48.7,Sin aviso de tamaño
+2,22,308,0,8.5,{,-48.9,Sin aviso de tamaño
+2,23,421,0,8.2,Figura 10 · Esquema de elaboración propia,-49.3,Sin aviso de tamaño
+2,24,297,0,8.2,Figura 11 · Esquema de elaboración propia,-50.3,Sin aviso de tamaño
+2,25,326,0,8.09,/revisar-diff,-49.0,Sin aviso de tamaño
+2,26,176,0,9.3,Pieza,-53.7,Sin aviso de tamaño
+2,27,277,0,7.32,Contexto grande,-48.7,Sin aviso de tamaño
+2,28,420,0,8.5,"// Lógica pura, independiente del producto.",-48.8,Sin aviso de tamaño
+2,29,296,0,8.2,Figura 13 · Esquema de elaboración propia,-48.8,Sin aviso de tamaño
+2,30,367,0,8.5,// Política didáctica de reparación.,-50.6,Sin aviso de tamaño
+2,31,131,0,9.3,Caso de prueba,-61.9,Sin aviso de tamaño
+2,32,338,0,9.3,Partida,-50.8,Sin aviso de tamaño
+2,33,358,0,6.75,Instrucciones confiables,-48.1,Ampliar figura
+2,34,257,0,8.2,Figura 15 · Esquema de elaboración propia,-58.9,Sin aviso de tamaño
+2,35,420,0,9.31,"read_artifact(id, filter, limit)",-48.4,Sin aviso de tamaño
+2,36,349,0,8.09,calculateBalance,-49.0,Sin aviso de tamaño
+2,37,115,0,10.7,Experimento propuesto.,-51.2,Sin aviso de tamaño
+2,38,369,0,9.3,Concepto,-49.1,Sin aviso de tamaño
+2,39,331,0,8.5,workspace/,-48.7,Sin aviso de tamaño
+2,40,195,0,8.2,Figura 17 · Esquema de elaboración propia,-49.7,Sin aviso de tamaño
+2,41,366,0,7.2,Caída,-53.0,Sin aviso de tamaño
+2,42,247,0,7.82,Experiencias registradas,-48.6,Sin aviso de tamaño
+2,43,124,0,10.7,Ejercicio.,-53.6,Sin aviso de tamaño
+2,44,325,0,8.5,{,-48.2,Sin aviso de tamaño
+2,45,221,0,8.2,Figura 20 · Esquema de elaboración propia,-48.2,Sin aviso de tamaño
+2,46,266,0,8.5,# mini_harness.py,-53.1,Sin aviso de tamaño
+2,47,190,0,8.5,"    return {""status"": ""ok""}",-196.4,Sin aviso de tamaño
+2,48,266,0,8.5,"            state.events.append({""type"": ""fee",-48.3,Sin aviso de tamaño
+2,49,406,0,8.09,acceptance(),-49.9,Sin aviso de tamaño
+2,50,241,0,8.5,{,-49.6,Sin aviso de tamaño
+2,51,230,0,6.09,No,-51.3,Ampliar figura
+2,52,353,0,8.5,def load_snapshot(path):,-51.9,Sin aviso de tamaño
+2,53,247,0,8.2,Figura 22 · Esquema de elaboración propia,-50.6,Sin aviso de tamaño
+2,54,371,0,8.5,{,-49.4,Sin aviso de tamaño
+2,55,304,0,8.5,"    {""action"": ""edit"", ""resource"": ""*"", ""effe",-48.4,Sin aviso de tamaño
+2,56,346,0,8.09,CLAUDE.md,-49.3,Sin aviso de tamaño
+2,57,262,0,8.09,claude -p,-51.1,Sin aviso de tamaño
+2,58,133,0,8.06,1 Simulador y contratos,-53.1,Sin aviso de tamaño
+2,59,179,0,5.96,Propone finalizar,-61.1,Ampliar figura
+2,60,236,0,10.7,La separación de responsabilidades evita que ,-53.1,Sin aviso de tamaño
+2,61,379,0,9.31,final,-49.5,Sin aviso de tamaño
+2,62,432,0,9.31,AGENTS.md,-48.2,Sin aviso de tamaño
+2,63,272,0,9.0,Término,-132.0,Sin aviso de tamaño
+2,64,408,29,10.7,Las fuentes primarias se consultaron el 11 de,-49.5,Sin aviso de tamaño
+2,65,144,7,9.31,codex exec,-49.7,Sin aviso de tamaño
+3,1,35,0,10.0,EDICIÓN 1.0   /   DICIEMBRE 2026,-241.3,Sin aviso de tamaño
+3,2,311,0,10.7,Harness Lab · Edición 1.0 · 12 de diciembre d,-48.6,Sin aviso de tamaño
+3,3,229,117,9.4,12.1. Sequential / Prompt Chaining,-48.2,Sin aviso de tamaño
+3,4,208,87,9.4,14.1. Orquestación determinista frente a orqu,-48.2,Sin aviso de tamaño
+3,5,274,0,8.2,Figura 01 · Esquema de elaboración propia,-48.5,Sin aviso de tamaño
+3,6,359,0,8.2,Figura 02 · Esquema de elaboración propia,-53.1,Sin aviso de tamaño
+3,7,351,0,8.2,Figura 03 · Esquema de elaboración propia,-48.4,Sin aviso de tamaño
+3,8,297,0,8.2,Figura 04 · Esquema de elaboración propia,-48.3,Sin aviso de tamaño
+3,9,294,0,8.2,Figura 05 · Esquema de elaboración propia,-50.8,Sin aviso de tamaño
+3,10,288,0,8.2,Figura 06 · Esquema de elaboración propia,-47.8,Sin aviso de tamaño
+3,11,274,0,8.2,Figura 07 · Esquema de elaboración propia,-56.4,Sin aviso de tamaño
+3,12,262,0,8.2,Figura 08 · Esquema de elaboración propia,-50.2,Sin aviso de tamaño
+3,13,282,0,8.2,Figura 09 · Esquema de elaboración propia,-49.9,Sin aviso de tamaño
+3,14,388,0,8.2,Figura 10 · Esquema de elaboración propia,-50.0,Sin aviso de tamaño
+3,15,236,0,8.2,Figura 12 · Esquema de elaboración propia,-49.3,Sin aviso de tamaño
+3,16,310,0,8.2,Figura 13 · Esquema de elaboración propia,-48.3,Sin aviso de tamaño
+3,17,234,0,8.2,Figura 14 · Esquema de elaboración propia,-51.7,Sin aviso de tamaño
+3,18,265,0,7.26,cambio de alcance,-53.6,Sin aviso de tamaño
+3,19,251,0,8.2,Figura 16 · Esquema de elaboración propia,-50.5,Sin aviso de tamaño
+3,20,259,0,8.2,Figura 17 · Esquema de elaboración propia,-52.8,Sin aviso de tamaño
+3,21,251,0,8.2,Figura 18 · Esquema de elaboración propia,-54.7,Sin aviso de tamaño
+3,22,252,0,8.2,Figura 19 · Esquema de elaboración propia,-49.0,Sin aviso de tamaño
+3,23,257,0,8.2,Figura 20 · Esquema de elaboración propia,-49.0,Sin aviso de tamaño
+3,24,254,0,6.41,fallo reparable,-53.5,Ampliar figura
+3,25,191,0,9.3,Patrón,-51.5,Sin aviso de tamaño
+3,26,229,0,8.2,Figura 22 · Esquema de elaboración propia,-50.8,Sin aviso de tamaño
+3,27,322,0,9.3,Campo,-50.9,Sin aviso de tamaño
+3,28,287,0,8.14,Plan propuesto,-49.9,Sin aviso de tamaño
+3,29,425,0,8.4,{,-49.6,Sin aviso de tamaño
+3,30,482,0,9.31,criterion,-50.4,Sin aviso de tamaño
+3,31,409,0,10.7,se solapen. El contenido recuperado puede inc,-53.0,Sin aviso de tamaño
+3,32,378,0,9.3,Concepto,-53.9,Sin aviso de tamaño
+3,33,334,0,8.2,Figura 24 · Esquema de elaboración propia,-48.6,Sin aviso de tamaño
+3,34,136,0,9.3,Rol,-66.4,Sin aviso de tamaño
+3,35,373,0,9.3,Decisión,-50.6,Sin aviso de tamaño
+3,36,311,0,8.2,Figura 25 · Esquema de elaboración propia,-48.6,Sin aviso de tamaño
+3,37,246,0,8.2,Figura 26 · Esquema de elaboración propia,-51.2,Sin aviso de tamaño
+3,38,317,0,8.4,{,-53.2,Sin aviso de tamaño
+3,39,361,0,8.2,Figura 27 · Esquema de elaboración propia,-48.5,Sin aviso de tamaño
+3,40,282,0,9.3,Aspecto,-55.6,Sin aviso de tamaño
+3,41,339,0,8.2,Figura 28 · Esquema de elaboración propia,-49.5,Sin aviso de tamaño
+3,42,364,0,9.3,Tipo de conflicto,-51.5,Sin aviso de tamaño
+3,43,287,0,8.2,Figura 29 · Esquema de elaboración propia,-48.2,Sin aviso de tamaño
+3,44,305,0,7.64,lease vencido,-49.8,Sin aviso de tamaño
+3,45,417,0,9.3,Fallo,-51.6,Sin aviso de tamaño
+3,46,306,0,7.64,obsoleto,-48.3,Sin aviso de tamaño
+3,47,446,0,9.3,Métrica,-49.6,Sin aviso de tamaño
+3,48,295,0,9.3,Necesidad observada,-49.6,Sin aviso de tamaño
+3,49,275,0,7.25,sí,-49.1,Sin aviso de tamaño
+3,50,277,0,8.4,"proposal = planner.propose(objective, catalog",-49.6,Sin aviso de tamaño
+3,51,264,0,8.4,feedback = None,-49.6,Sin aviso de tamaño
+3,52,64,0,8.4,"approvals.require_valid(request, proposal_ref",-74.0,Sin aviso de tamaño
+3,53,259,0,7.25,sin tareas pendientes,-48.7,Sin aviso de tamaño
+3,54,219,0,8.4,from dataclasses import dataclass,-215.5,Sin aviso de tamaño
+3,55,237,0,8.4,                                      reason=,-165.0,Sin aviso de tamaño
+3,56,289,0,8.4,"if __name__ == ""__main__"":",-48.5,Sin aviso de tamaño
+3,57,259,0,8.4,"                 Task(""B"", ""reader"", (""A"",))]",-50.7,Sin aviso de tamaño
+3,58,126,0,10.7,consolidan de forma determinista. No comparta,-56.2,Sin aviso de tamaño
+3,59,307,0,4.51,fallo reparable,-51.7,Ampliar figura
+3,60,198,0,9.3,Fase,-76.7,Sin aviso de tamaño
+3,61,352,0,9.3,Variante,-48.4,Sin aviso de tamaño
+3,62,363,0,10.7,Intenta responder sin mirar el capítulo. Desp,-49.0,Sin aviso de tamaño
+3,63,480,0,10.7,2.,-48.2,Sin aviso de tamaño
+3,64,209,0,10.7,19.,-48.2,Sin aviso de tamaño
+3,65,205,0,9.3,Término,-133.9,Sin aviso de tamaño
+3,66,242,16,9.3,Ref,-50.7,Sin aviso de tamaño
+3,67,126,3,9.3,Ref,-48.3,Sin aviso de tamaño
+4,1,37,0,10.0,EDICIÓN 1.0   /   DICIEMBRE 2026,-273.1,Sin aviso de tamaño
+4,2,391,0,7.12,Issue y criterios de aceptación,-50.0,Sin aviso de tamaño
+4,3,339,129,9.3,Guía de estudio,-48.2,Sin aviso de tamaño
+4,4,372,147,9.3,18.5. Guardas de tamaño y complejidad,-48.2,Sin aviso de tamaño
+4,5,221,81,9.3,21.7. Implementación de las primeras guardas,-48.2,Sin aviso de tamaño
+4,6,405,0,9.3,Responsabilidad,-52.5,Sin aviso de tamaño
+4,7,263,0,8.2,Figura 02. 15.3. Diferencias respecto al harn,-48.4,Sin aviso de tamaño
+4,8,412,0,8.2,Figura 03. 15.5. Agent Legibility: legibilida,-48.1,Sin aviso de tamaño
+4,9,338,0,8.2,Figura 04. 15.6. Arquitecturas preparadas par,-49.2,Sin aviso de tamaño
+4,10,376,0,9.3,Mecanismo,-49.7,Sin aviso de tamaño
+4,11,215,0,8.2,Figura 05. 15.9. Shift-Left Testing y feedbac,-48.6,Sin aviso de tamaño
+4,12,246,0,8.2,Figura 06. 15.10. Defense in Depth.,-50.3,Sin aviso de tamaño
+4,13,319,0,8.2,Figura 07. 15.12. Autoprotección del harness.,-56.8,Sin aviso de tamaño
+4,14,388,0,9.3,Herramienta,-50.1,Sin aviso de tamaño
+4,15,308,0,8.2,Figura 08. 16.3. Capa de validación local.,-51.3,Sin aviso de tamaño
+4,16,310,0,9.31, rule_id,-48.4,Sin aviso de tamaño
+4,17,313,0,8.2,Figura 09. 16.6. Capa de integración continua,-50.4,Sin aviso de tamaño
+4,18,253,0,8.1,{,-50.4,Sin aviso de tamaño
+4,19,380,0,9.3,Métrica,-51.5,Sin aviso de tamaño
+4,20,357,0,8.1,harness-lab/,-49.6,Sin aviso de tamaño
+4,21,295,0,8.09,src/domain/,-49.0,Sin aviso de tamaño
+4,22,462,0,8.1,# ADR-003 — Dinero en céntimos enteros,-48.5,Sin aviso de tamaño
+4,23,296,0,8.1,# Fragmento didáctico de OpenAPI,-49.0,Sin aviso de tamaño
+4,24,261,0,8.2,Figura 12. 17.9. Wikis y bases de conocimient,-53.8,Sin aviso de tamaño
+4,25,440,0,8.1,G-INSTR/missing-reference,-48.5,Sin aviso de tamaño
+4,26,236,0,9.3,Señal,-49.8,Sin aviso de tamaño
+4,27,226,0,8.2,Figura 13. 18.1. Qué es una guarda (guard).,-48.4,Sin aviso de tamaño
+4,28,450,0,8.1,// Regla sobre un grafo ya normalizado y vali,-50.0,Sin aviso de tamaño
+4,29,317,0,8.2,Figura 14. 18.6. Guardas de dependencias y ca,-53.7,Sin aviso de tamaño
+4,30,374,0,8.1,"'@AnalyzeClasses(packages = ""com.example.expen",-49.1,Sin aviso de tamaño
+4,31,378,0,9.3,Riesgo,-48.6,Sin aviso de tamaño
+4,32,293,0,8.1,.github/workflows/**,-49.8,Sin aviso de tamaño
+4,33,405,0,8.1,{,-48.7,Sin aviso de tamaño
+4,34,309,0,8.09,src/domain/saldo.ts,-52.0,Sin aviso de tamaño
+4,35,374,0,8.1,# Ejemplo didáctico de Rego v1 sobre evidenci,-50.3,Sin aviso de tamaño
+4,36,300,0,10.7,Repaso del capítulo 18. Diseña G-MIGRATIONS c,-49.4,Sin aviso de tamaño
+4,37,232,0,8.2,Figura 18. 19.2. Selftests.,-51.5,Sin aviso de tamaño
+4,38,504,0,8.1,import assert from 'node:assert/strict';,-51.4,Sin aviso de tamaño
+4,39,257,0,8.1,// Fragmento de test de propiedad con fast-ch,-49.8,Sin aviso de tamaño
+4,40,453,0,9.3,Sonda,-51.0,Sin aviso de tamaño
+4,41,425,0,9.3,Estado real / guarda,-51.0,Sin aviso de tamaño
+4,42,257,0,8.2,Figura 20. 19.12. Pruebas de regresión del ha,-48.4,Sin aviso de tamaño
+4,43,357,0,8.1,{,-48.2,Sin aviso de tamaño
+4,44,353,0,8.2,Figura 21. 20.4. Pipelines y Quality Gates.,-48.7,Sin aviso de tamaño
+4,45,264,0,8.1,name: repository-check,-58.9,Sin aviso de tamaño
+4,46,489,0,8.1,# Ejemplo: equipos hipotéticos de una organiz,-49.8,Sin aviso de tamaño
+4,47,320,0,8.2,Figura 22. 20.9. Required Status Checks.,-50.6,Sin aviso de tamaño
+4,48,325,0,8.2,Figura 23. 20.10. Merge Queues y Merge Trains,-48.7,Sin aviso de tamaño
+4,49,361,0,8.2,Figura 24. 20.12. Pipelines gestionados exter,-51.8,Sin aviso de tamaño
+4,50,304,0,10.7,Secret scanning busca posibles credenciales e,-54.2,Sin aviso de tamaño
+4,51,253,0,8.2,Figura 25. 20.14. Trazabilidad de los cambios,-49.1,Sin aviso de tamaño
+4,52,459,0,9.3,Amenaza / fallo,-49.0,Sin aviso de tamaño
+4,53,393,0,9.3,Amenaza / fallo,-48.3,Sin aviso de tamaño
+4,54,193,0,8.08,Issue con aceptación,-50.5,Sin aviso de tamaño
+4,55,353,0,8.1,    runner.test.mjs,-52.4,Sin aviso de tamaño
+4,56,332,0,8.2,Figura 27. 21.7. Implementación de las primer,-48.3,Sin aviso de tamaño
+4,57,546,0,8.1,#!/bin/sh,-48.9,Sin aviso de tamaño
+4,58,377,0,8.1,{,-51.0,Sin aviso de tamaño
+4,59,364,0,9.3,Escenario sintético,-49.6,Sin aviso de tamaño
+4,60,253,0,8.2,Figura 28. 21.15. Incorporación del harness a,-51.3,Sin aviso de tamaño
+4,61,225,0,8.08,Snapshot candidato y base,-48.4,Sin aviso de tamaño
+4,62,402,0,8.09,src/,-49.8,Sin aviso de tamaño
+4,63,314,0,8.1,const nonempty = s => isText(s) && s.trim().l,-153.7,Sin aviso de tamaño
+4,64,291,0,8.1,"  ],",-148.9,Sin aviso de tamaño
+4,65,297,0,8.1,  implementations = rules) {,-55.9,Sin aviso de tamaño
+4,66,332,0,8.1,import { ids } from './harness.mjs';,-51.6,Sin aviso de tamaño
+4,67,332,0,8.1,import test from 'node:test';,-158.6,Sin aviso de tamaño
+4,68,329,0,8.1,"  assert.equal(gate(r, 'candidate-A'), 'PASS'",-50.7,Sin aviso de tamaño
+4,69,295,0,8.09,good,-48.6,Sin aviso de tamaño
+4,70,387,0,8.2,Figura 30. A.8. Qué le falta para ser un harn,-49.4,Sin aviso de tamaño
+4,71,272,0,8.08,Issue: autorización de borrado,-48.9,Sin aviso de tamaño
+4,72,385,0,9.3,Etapa,-49.1,Sin aviso de tamaño
+4,73,282,0,9.3,Nº,-65.6,Sin aviso de tamaño
+4,74,431,0,9.3,Nº,-48.9,Sin aviso de tamaño
+4,75,522,0,10.7,8.,-49.5,Sin aviso de tamaño
+4,76,367,0,9.3,Término,-49.4,Sin aviso de tamaño
+4,77,237,0,9.3,Término,-69.2,Sin aviso de tamaño
+4,78,408,26,10.7,Las referencias siguientes sirven para profun,-51.0,Sin aviso de tamaño
+4,79,252,9,10.7,[R19],-49.8,Sin aviso de tamaño
+5,1,37,0,10.0,EDICIÓN 1.0   /   DICIEMBRE 2026,-282.9,Sin aviso de tamaño
+5,2,358,0,7.2,Objetivo y límites autorizados,-49.8,Sin aviso de tamaño
+5,3,370,147,9.2,Guía de estudio,-48.2,Sin aviso de tamaño
+5,4,391,159,9.2,24.10. Evaluadores humanos,-48.2,Sin aviso de tamaño
+5,5,235,102,9.2,"A.1. Objetivo, alcance y criterio de aceptaci",-48.2,Sin aviso de tamaño
+5,6,336,0,9.3,Amenaza,-49.5,Sin aviso de tamaño
+5,7,284,0,8.2,Figura 2. El contenido externo y las propuest,-49.0,Sin aviso de tamaño
+5,8,316,0,8.2,Figura 3. Separación de decisión y aplicación,-50.7,Sin aviso de tamaño
+5,9,470,0,9.22,Ask,-48.4,Sin aviso de tamaño
+5,10,368,0,8.2,Figura 4. La red y los datos sensibles no se ,-48.9,Sin aviso de tamaño
+5,11,500,0,9.22,get_schema,-51.1,Sin aviso de tamaño
+5,12,310,0,8.2,"Figura 5. La memoria es un dato gobernado, no",-53.4,Sin aviso de tamaño
+5,13,542,0,9.22,new-guard,-49.1,Sin aviso de tamaño
+5,14,343,0,8.2,Figura 6. Identidad de workload y credencial ,-52.7,Sin aviso de tamaño
+5,15,554,0,9.22,id-token: write,-48.9,Sin aviso de tamaño
+5,16,440,0,8.09,action.proposed,-48.1,Sin aviso de tamaño
+5,17,162,0,9.3,Familia de riesgo,-52.7,Sin aviso de tamaño
+5,18,511,0,9.22,claude -p,-48.8,Sin aviso de tamaño
+5,19,308,0,8.2,Figura 7. La cola desacopla petición y ejecuc,-48.4,Sin aviso de tamaño
+5,20,343,0,8.09,task.json,-48.8,Sin aviso de tamaño
+5,21,186,0,8.2,Figura 8. Ejemplo de DAG. Paralelizar dominio,-48.5,Sin aviso de tamaño
+5,22,311,0,8.2,Figura 9. El replay reconstruye decisiones de,-49.0,Sin aviso de tamaño
+5,23,329,0,8.2,Figura 10. Tras un timeout no sabemos si el e,-50.1,Sin aviso de tamaño
+5,24,485,0,9.22,BLOCKED,-50.3,Sin aviso de tamaño
+5,25,353,0,8.2,Figura 11. El estado lógico no depende de la ,-48.5,Sin aviso de tamaño
+5,26,232,0,10.6,Un agente persistente puede mantener objetivo,-51.2,Sin aviso de tamaño
+5,27,296,0,8.2,Figura 12. El ejecutor recibe la tarea; el ev,-50.0,Sin aviso de tamaño
+5,28,458,0,9.22,case,-49.0,Sin aviso de tamaño
+5,29,269,0,8.2,Figura 13. El entorno de evaluación se restab,-48.6,Sin aviso de tamaño
+5,30,462,0,9.3,Propiedad de trayectoria,-48.4,Sin aviso de tamaño
+5,31,399,0,8.2,"def grade_balance(expected_total, balances):",-48.5,Sin aviso de tamaño
+5,32,324,0,8.2,Figura 14. El juez se calibra y sus evidencia,-49.5,Sin aviso de tamaño
+5,33,403,0,8.2,{,-48.9,Sin aviso de tamaño
+5,34,496,0,10.6,Para interpretar una puntuación pregunta: ¿qu,-48.4,Sin aviso de tamaño
+5,35,378,0,8.2,"Figura 15. La comparación conserva tarea, ent",-51.7,Sin aviso de tamaño
+5,36,475,0,9.3,p por intento,-51.1,Sin aviso de tamaño
+5,37,244,0,8.2,Figura 16. Las evaluaciones apoyan una promoc,-48.5,Sin aviso de tamaño
+5,38,399,0,8.09,policy.denied,-51.9,Sin aviso de tamaño
+5,39,365,0,8.2,Figura 17. La instrumentación produce señales,-48.2,Sin aviso de tamaño
+5,40,325,0,8.2,Figura 18. El efecto confirmado se registra a,-48.6,Sin aviso de tamaño
+5,41,260,0,8.2,Figura 19. El linaje del resultado global per,-56.5,Sin aviso de tamaño
+5,42,554,0,10.6,Reproducir no siempre significa obtener exact,-49.7,Sin aviso de tamaño
+5,43,285,0,8.2,Figura 20. El dashboard agrega; la alerta con,-52.1,Sin aviso de tamaño
+5,44,307,0,9.22,UNKNOWN_EFFECT,-49.0,Sin aviso de tamaño
+5,45,336,0,8.2,Figura 21. La política restringe las alternat,-48.7,Sin aviso de tamaño
+5,46,390,0,8.2,Figura 22. Escala por evidencia y dentro del ,-48.7,Sin aviso de tamaño
+5,47,544,0,10.6,Evita trasladar conversaciones completas entr,-48.3,Sin aviso de tamaño
+5,48,359,0,8.2,Figura 23. Ejemplo: ejecución secuencial 18 m,-49.1,Sin aviso de tamaño
+5,49,458,0,9.3,Configuración (datos sintéticos),-48.8,Sin aviso de tamaño
+5,50,335,0,8.2,Figura 24. Ejemplo de asignación. La reserva ,-54.0,Sin aviso de tamaño
+5,51,342,0,10.6,Idea central:,-49.6,Sin aviso de tamaño
+5,52,282,0,8.2,Figura 25. El ciclo de mejora contiene una fr,-52.1,Sin aviso de tamaño
+5,53,470,0,9.3,Síntoma,-49.1,Sin aviso de tamaño
+5,54,334,0,8.2,Figura 26. El optimizador no accede al conjun,-48.9,Sin aviso de tamaño
+5,55,511,0,9.22,new-guard,-48.7,Sin aviso de tamaño
+5,56,506,0,8.2,harness_release: 1.4.0,-49.8,Sin aviso de tamaño
+5,57,145,0,8.2,verifier_version: 3,-54.1,Sin aviso de tamaño
+5,58,215,0,9.3,Etapa,-52.8,Sin aviso de tamaño
+5,59,265,0,8.2,Figura 27. Diseño propuesto. La creación de u,-54.2,Sin aviso de tamaño
+5,60,299,0,9.3,Situación,-48.9,Sin aviso de tamaño
+5,61,257,0,8.2,python -m unittest -v test_advanced_lab,-49.6,Sin aviso de tamaño
+5,62,268,0,8.2,Figura 28. El estado IN_FLIGHT no significa q,-51.5,Sin aviso de tamaño
+5,63,227,0,8.2,"RESOURCE = ""lab/candidate""",-149.1,Sin aviso de tamaño
+5,64,256,0,8.2,"            task TEXT NOT NULL, kind TEXT NOT",-154.0,Sin aviso de tamaño
+5,65,248,0,8.2,"            raise Conflict(""candidate not eli",-139.2,Sin aviso de tamaño
+5,66,289,0,8.2,"            raise SimulatedCrash(""after inten",-52.3,Sin aviso de tamaño
+5,67,146,0,8.2,        self.h.close(),-158.9,Sin aviso de tamaño
+5,68,152,0,8.2,"        self.assertEqual(self.r.count(), 0)",-144.1,Sin aviso de tamaño
+5,69,153,0,8.2,    def test_conflicting_remote_evidence(self,-154.0,Sin aviso de tamaño
+5,70,309,0,8.09,test_conservation_not_sufficient,-48.8,Sin aviso de tamaño
+5,71,165,0,8.2,"from advanced_lab import aggregate, pass_metr",-57.8,Sin aviso de tamaño
+5,72,381,0,10.6,Responde sin consultar el manual. Después com,-53.3,Sin aviso de tamaño
+5,73,394,0,9.22,tool.execute,-48.8,Sin aviso de tamaño
+5,74,509,0,10.6,1.,-48.4,Sin aviso de tamaño
+5,75,532,0,9.22, tool.execute,-48.2,Sin aviso de tamaño
+5,76,505,0,10.6,25.,-48.4,Sin aviso de tamaño
+5,77,306,0,9.3,Término,-90.2,Sin aviso de tamaño
+5,78,193,0,9.3,Término,-92.6,Sin aviso de tamaño
+5,79,396,16,10.6,Las referencias son públicas; se han consulta,-48.5,Sin aviso de tamaño
+5,80,365,14,10.6,[R17],-48.6,Sin aviso de tamaño
+6,1,37,0,10.0,EDICIÓN 1.0   /   DICIEMBRE 2026,-237.3,Sin aviso de tamaño
+6,2,389,0,8.11,Usuario / IDE / interfaz web,-49.2,Sin aviso de tamaño
+6,3,341,141,9.2,Guía de estudio,-48.2,Sin aviso de tamaño
+6,4,166,66,9.2,A.1. Diseñar antes de comprar o instalar,-48.2,Sin aviso de tamaño
+6,5,386,0,8.09,get_issue,-48.9,Sin aviso de tamaño
+6,6,268,0,8.2,Figura 2. El modelo solicita; el host decide;,-48.3,Sin aviso de tamaño
+6,7,307,0,8.2,POST /mcp HTTP/1.1,-52.0,Sin aviso de tamaño
+6,8,307,0,8.2,Figura 3. La política de dominio se aplica an,-48.9,Sin aviso de tamaño
+6,9,234,0,8.2,Figura 4. A2A cruza la frontera de un servici,-48.8,Sin aviso de tamaño
+6,10,377,0,8.2,Figura 5. ACP normaliza parte de la interacci,-50.0,Sin aviso de tamaño
+6,11,419,0,8.2,Figura 6. Separación entre las actualizacione,-48.5,Sin aviso de tamaño
+6,12,396,0,8.2,# Cuentas claras,-48.9,Sin aviso de tamaño
+6,13,402,0,8.2,{,-48.3,Sin aviso de tamaño
+6,14,324,0,8.2,Figura 7. Instrumentar la ejecución no implic,-48.8,Sin aviso de tamaño
+6,15,329,0,9.3,Dimensión,-48.6,Sin aviso de tamaño
+6,16,266,0,8.2,Figura 8. Arquitectura funcional simplificada,-48.9,Sin aviso de tamaño
+6,17,401,0,8.2,Figura 9. Distintas superficies de integració,-49.5,Sin aviso de tamaño
+6,18,356,0,8.2,Figura 10. Un perfil combina decisiones de co,-49.3,Sin aviso de tamaño
+6,19,564,0,10.6,Caso.,-48.3,Sin aviso de tamaño
+6,20,372,0,8.2,Figura 11. Descomposición funcional del SDK O,-48.9,Sin aviso de tamaño
+6,21,495,0,9.3,Familia,-48.6,Sin aviso de tamaño
+6,22,392,0,9.3,Familia,-54.1,Sin aviso de tamaño
+6,23,346,0,8.2,Figura 12. Tres modalidades de ejecución. El ,-48.8,Sin aviso de tamaño
+6,24,431,0,8.2,"# Contrato interno, no API de un proveedor.",-53.4,Sin aviso de tamaño
+6,25,275,0,9.3,Necesidad dominante,-53.8,Sin aviso de tamaño
+6,26,318,0,9.3,Capa,-50.2,Sin aviso de tamaño
+6,27,343,0,8.2,"Figura 13. Cada caja representa un contrato, ",-52.9,Sin aviso de tamaño
+6,28,442,0,9.22,consultar_factura,-50.5,Sin aviso de tamaño
+6,29,346,0,8.2,Figura 14. Grafo conceptual con bucle de repa,-53.6,Sin aviso de tamaño
+6,30,339,0,8.2,Figura 15. El flow gobierna las transiciones;,-48.6,Sin aviso de tamaño
+6,31,438,0,8.2,# Ejemplo conceptual de contrato de dominio. ,-48.7,Sin aviso de tamaño
+6,32,209,0,8.2,Figura 16. Arquitectura Java empresarial. Spr,-51.0,Sin aviso de tamaño
+6,33,370,0,9.3,Dimensión,-51.7,Sin aviso de tamaño
+6,34,359,0,8.2,Figura 17. Temporal puede controlar fases dur,-52.5,Sin aviso de tamaño
+6,35,377,0,8.2,"# Contrato interno ilustrativo, no config de ",-52.1,Sin aviso de tamaño
+6,36,452,0,9.22,run_id,-49.4,Sin aviso de tamaño
+6,37,443,0,9.3,Proyecto,-48.1,Sin aviso de tamaño
+6,38,306,0,8.2,Figura 18. Convertir señales de producción en,-50.5,Sin aviso de tamaño
+6,39,457,0,9.3,Criterio,-49.6,Sin aviso de tamaño
+6,40,332,0,8.2,"# Ejemplo didáctico de caso de evaluación, no",-48.7,Sin aviso de tamaño
+6,41,292,0,8.2,Figura 20. Arquitectura típica de telemetría.,-51.0,Sin aviso de tamaño
+6,42,390,0,8.2,import com.tngtech.archunit.core.importer.Cla,-50.2,Sin aviso de tamaño
+6,43,248,0,8.2,Figura 21. Una fitness function transforma un,-51.8,Sin aviso de tamaño
+6,44,429,0,8.2,Figura 22. OPA decide; el servicio y el gatew,-50.5,Sin aviso de tamaño
+6,45,387,0,8.2,package harness.publish,-49.6,Sin aviso de tamaño
+6,46,289,0,8.2,Figura 23. Filtrar restricciones duras antes ,-53.3,Sin aviso de tamaño
+6,47,361,0,9.3,Mecanismo,-48.9,Sin aviso de tamaño
+6,48,291,0,8.2,Figura 24. Primera arquitectura de Harness La,-49.9,Sin aviso de tamaño
+6,49,333,0,8.2,Figura 25. Arquitectura de migración ilustrat,-50.6,Sin aviso de tamaño
+6,50,492,0,9.22,TaskSpec,-48.6,Sin aviso de tamaño
+6,51,305,0,9.3,Prueba,-48.8,Sin aviso de tamaño
+6,52,279,0,8.2,Figura 26. Flujo del laboratorio. El catálogo,-49.8,Sin aviso de tamaño
+6,53,162,0,8.2,"""""""Didactic backend selector. No external cal",-144.1,Sin aviso de tamaño
+6,54,270,0,8.2,    if type(t.budget_cents) is not int or t.b,-99.7,Sin aviso de tamaño
+6,55,364,0,8.2,        self.artifact = artifact,-52.9,Sin aviso de tamaño
+6,56,198,0,8.2,from dataclasses import replace,-50.2,Sin aviso de tamaño
+6,57,174,0,8.2,"        self.assertIs(choose(self.task, [a, b",-75.0,Sin aviso de tamaño
+6,58,402,0,8.2,        class Wrong:,-48.2,Sin aviso de tamaño
+6,59,489,0,10.6,¿Por qué un servidor MCP no es un agente? ¿Có,-51.0,Sin aviso de tamaño
+6,60,500,0,10.6,"¿Qué diferencia hay entre el CLI de Codex, su",-50.2,Sin aviso de tamaño
+6,61,499,0,10.6,¿Qué debería contener un adaptador de backend,-50.2,Sin aviso de tamaño
+6,62,482,0,10.6,"En el laboratorio, dos backends pasan el filt",-50.3,Sin aviso de tamaño
+6,63,389,0,8.9,Término,-81.9,Sin aviso de tamaño
+6,64,492,35,9.2,[R1] MCP Blog. ,-52.7,Sin aviso de tamaño
+6,65,340,23,9.2,[R35] CrewAI. ,-52.5,Sin aviso de tamaño
+7,1,35,0,10.0,EDICIÓN 1.0   /   DICIEMBRE 2026,-287.3,Sin aviso de tamaño
+7,2,455,0,8.2,Figura 1. Visión de conjunto: el resultado de,-48.3,Sin aviso de tamaño
+7,3,425,147,9.2,Guía de estudio,-48.2,Sin aviso de tamaño
+7,4,264,90,9.2,"35.7. Incidencias, mantenimiento y soporte de",-48.2,Sin aviso de tamaño
+7,5,434,0,9.3,Elemento,-48.8,Sin aviso de tamaño
+7,6,428,0,9.3,Dimensión,-49.4,Sin aviso de tamaño
+7,7,408,0,8.2,Figura 2. El plano de ejecución produce artef,-48.2,Sin aviso de tamaño
+7,8,237,0,8.2,Figura 3. Patrón híbrido: el modelo propone l,-52.2,Sin aviso de tamaño
+7,9,238,0,7.5,Recibido,-53.5,Sin aviso de tamaño
+7,10,305,0,8.2,Figura 5. DAG de ejemplo para migración. La p,-48.9,Sin aviso de tamaño
+7,11,379,0,8.2,# Ejemplo didáctico; no es configuración de u,-48.6,Sin aviso de tamaño
+7,12,446,0,8.2,from typing import Protocol,-48.5,Sin aviso de tamaño
+7,13,226,0,8.2,Figura 6. El conocimiento se publica con revi,-54.1,Sin aviso de tamaño
+7,14,326,0,8.2,Figura 7. Ciclo del entorno. Las credenciales,-48.2,Sin aviso de tamaño
+7,15,359,0,8.2,Figura 8. La política no se limita a devolver,-51.0,Sin aviso de tamaño
+7,16,314,0,8.2,Figura 9. La aprobación de una revisión no se,-48.3,Sin aviso de tamaño
+7,17,324,0,9.22,run_id,-51.8,Sin aviso de tamaño
+7,18,279,0,7.51,Requisito / incidencia,-50.0,Sin aviso de tamaño
+7,19,281,0,8.2,  - id: AC-1,-51.1,Sin aviso de tamaño
+7,20,459,0,9.22,saldo = aportado - parte asignada,-49.8,Sin aviso de tamaño
+7,21,385,0,8.2,Feature: Saldos del grupo,-50.6,Sin aviso de tamaño
+7,22,324,0,9.3,Señal,-48.3,Sin aviso de tamaño
+7,23,192,0,8.2,Figura 12. Asignación. La disponibilidad de u,-51.6,Sin aviso de tamaño
+7,24,318,0,8.2,Figura 13. Inner loop de desarrollo frente al,-48.8,Sin aviso de tamaño
+7,25,232,0,8.2,"  ""checks"": {""contract"": ""PASS"", ""architectur",-50.1,Sin aviso de tamaño
+7,26,369,0,10.6,"Limita el número de intentos, coste acumulado",-49.3,Sin aviso de tamaño
+7,27,288,0,8.2,Figura 15. Integración y entrega son hitos di,-48.8,Sin aviso de tamaño
+7,28,257,0,8.2,Figura 16. Integración de los tres harnesses.,-49.1,Sin aviso de tamaño
+7,29,430,0,8.2,# Pseudocódigo: los argumentos concretos depe,-48.8,Sin aviso de tamaño
+7,30,353,0,8.2,Figura 17. El código de prueba puede ejecutar,-51.0,Sin aviso de tamaño
+7,31,370,0,8.2,{,-49.4,Sin aviso de tamaño
+7,32,298,0,8.2,Figura 18. Recuperación ante una respuesta pe,-49.4,Sin aviso de tamaño
+7,33,440,0,9.3,Punto,-51.0,Sin aviso de tamaño
+7,34,291,0,8.2,Figura 19. La aceptación de componentes no im,-60.8,Sin aviso de tamaño
+7,35,372,0,8.2,Figura 20. Ciclo de mejora de la fábrica. El ,-48.2,Sin aviso de tamaño
+7,36,429,0,9.22,run_task,-48.1,Sin aviso de tamaño
+7,37,272,0,8.2,Figura 21. Entrega por verticales: primero un,-51.6,Sin aviso de tamaño
+7,38,330,0,8.2,Figura 22. Migración basada en evidencias. La,-48.8,Sin aviso de tamaño
+7,39,370,0,8.2,Figura 23. Coexistencia progresiva. El routin,-49.4,Sin aviso de tamaño
+7,40,333,0,8.2,Figura 24. Los tests son artefactos de ingeni,-48.4,Sin aviso de tamaño
+7,41,527,0,10.6,Una estrategia para un bug: reproduce primero,-48.2,Sin aviso de tamaño
+7,42,436,0,9.3,Etapa de madurez (propuesta,-48.3,Sin aviso de tamaño
+7,43,355,0,9.22,"(180 - 131,52) / 180",-51.8,Sin aviso de tamaño
+7,44,438,0,8.2,harness-lab/,-52.8,Sin aviso de tamaño
+7,45,296,0,9.22,factory/,-55.8,Sin aviso de tamaño
+7,46,261,0,7.51,AC-1 a AC-5: aceptación aprobada,-50.6,Sin aviso de tamaño
+7,47,378,0,7.89,Factory: métodos de transición,-49.4,Sin aviso de tamaño
+7,48,224,0,6.65,RECEIVED,-51.6,Ampliar figura
+7,49,403,0,8.2,# Fragmento del código del laboratorio.,-50.2,Sin aviso de tamaño
+7,50,355,0,8.2,approval = {,-49.0,Sin aviso de tamaño
+7,51,453,0,9.22,rounded-wrong,-49.9,Sin aviso de tamaño
+7,52,199,0,7.51,Fuentes legacy y destino,-57.2,Sin aviso de tamaño
+7,53,409,0,9.3,ID,-48.8,Sin aviso de tamaño
+7,54,517,0,9.22,passed,-48.7,Sin aviso de tamaño
+7,55,476,0,10.6,14. ¿Puede un agente modificar un test de ace,-48.6,Sin aviso de tamaño
+7,56,439,0,8.9,Término,-48.1,Sin aviso de tamaño
+7,57,371,2,8.9,Término,-48.8,Sin aviso de tamaño
+7,58,490,27,9.2,[R3] OpenAI. ,-48.2,Sin aviso de tamaño
