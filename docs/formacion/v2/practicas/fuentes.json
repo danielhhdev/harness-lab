@@ -2,14 +2,14 @@
   "2": {
     "archivo": "02-agent-harness/README.md",
     "huellas": {
-      "mini_harness.py": "a315a7b2646f36a262c3f3049621465c30e071eac3ee781c5a7fcd6ec9fe2ad4"
+      "mini_harness.py": "4c206810ecb8a4c71d53302b3b317985d73a6477c3d8ff43c0f4f00e90e1fa33"
     }
   },
   "3": {
     "archivo": "03-patrones-de-agentes/README.md",
     "huellas": {
-      "orchestrator.py": "c3692b048580b977f7a3ca4edbd44f074c977d70c064a73d5c29d51184cc9c42",
-      "test_orchestrator.py": "611d2cc0018689b63d0a19182d7bcbdf06e0647ad7d54e74aeefcb4f4e63c49a"
+      "orchestrator.py": "bb660639135132331d5e1ecd1c32f0cb3d1a4315319237241acd1606e0c3725d",
+      "test_orchestrator.py": "a0f0574f3b1a7945cb8878a8c152265113c97787f9d282e67350c5ac1f33bc83"
     }
   },
   "4": {
