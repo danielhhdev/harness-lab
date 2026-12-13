@@ -62,7 +62,7 @@ Como primera tarea de banco, una sesión nueva de Codex añadió `GET /version` 
 
 ## Fase 1 · Dominio y primeras guardas
 
-**En curso.** La primera regla de [`G-LAYERS`](../tools/guards/layers.mjs) comprueba que un archivo TypeScript de `src/domain/` no importe desde `src/infra/` mediante una ruta relativa. El dominio se encargará de calcular los repartos. Mantener fuera el acceso a datos permite probar ese cálculo por sí solo y cambiar la persistencia sin tocarlo.
+**En curso.** La primera regla de [`G-LAYERS`](../tools/guards/layers.mjs) comprueba que un archivo TypeScript de `src/domain/` no importe desde `src/infra/` mediante una ruta relativa. El dominio ya incluye los tipos Grupo y Gasto y la función [calcularSaldos](../src/domain/saldos.ts). [Sus pruebas](../test/saldos.test.ts) cubren casos concretos y una propiedad de conservación sobre 1000 listas de gastos generadas. La API todavía no expone este cálculo por HTTP. Mantener fuera el acceso a datos permite probar ese cálculo por sí solo y cambiar la persistencia sin tocarlo.
 
 ### Cómo funciona la primera guarda
 
@@ -74,7 +74,9 @@ Esta primera regla se puede ejecutar por separado con `npm run guards`. El coman
 
 ### Próximas piezas
 
-Quedan por incorporar el dominio de gastos y repartos en céntimos, las guardas de dinero y tamaño y el hook de fin de turno. El hook ejecutará el mismo check del repositorio para que el agente reciba el fallo y pueda corregirlo antes de entregar.
+Quedan por incorporar el registro de guardas, las reglas de dinero y tamaño y el hook de fin de turno. El hook ejecutará el mismo check del repositorio para que el agente reciba el fallo y pueda corregirlo antes de entregar.
+
+Para estudiar esta fase, abre la [ruta de formación](formacion/README.md) o ve directamente a la [práctica sobre el alcance de G-LAYERS](formacion/v2/04.md).
 
 ## Fase 2 · SQLite y checks obligatorios
 

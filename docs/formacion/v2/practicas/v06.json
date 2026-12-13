@@ -1,0 +1,26 @@
+{
+  "method": "POST",
+  "path": "/mcp",
+  "headers": {
+    "Host": "tools.example.invalid",
+    "Content-Type": "application/json",
+    "Accept": "application/json, text/event-stream",
+    "MCP-Protocol-Version": "2026-07-28",
+    "Mcp-Method": "tools/call",
+    "Mcp-Name": "get_issue"
+  },
+  "body": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "method": "tools/call",
+    "params": {
+      "name": "get_issue",
+      "arguments": {"issue_id": "LAB-41"},
+      "_meta": {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientCapabilities": {},
+        "io.modelcontextprotocol/clientInfo": {"name": "harness-lab", "version": "0.2"}
+      }
+    }
+  }
+}

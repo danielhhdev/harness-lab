@@ -1,0 +1,45 @@
+{
+  "2": {
+    "archivo": "02-agent-harness/README.md",
+    "huellas": {
+      "mini_harness.py": "a315a7b2646f36a262c3f3049621465c30e071eac3ee781c5a7fcd6ec9fe2ad4"
+    }
+  },
+  "3": {
+    "archivo": "03-patrones-de-agentes/README.md",
+    "huellas": {
+      "orchestrator.py": "c3692b048580b977f7a3ca4edbd44f074c977d70c064a73d5c29d51184cc9c42",
+      "test_orchestrator.py": "611d2cc0018689b63d0a19182d7bcbdf06e0647ad7d54e74aeefcb4f4e63c49a"
+    }
+  },
+  "4": {
+    "archivo": "04-repository-harness/README.md",
+    "huellas": {
+      "demo.mjs": "9cbfcdb7ede1d43f86374eb274e8a62ab9eb2fcc99267783e0449387c3210ae5",
+      "fixtures.mjs": "15d7fdda98d7364e312e96278ed75ab6f467e595b1f527b804451ddd8fae4826",
+      "harness.mjs": "d400c2793e9d927d7cc966979a9abfd55642bcd104c77504570c81afb22692f5",
+      "harness.test.mjs": "178f2857a6faac86f9968874b00cc23b29f4fd1d03120242ab2790bd44ad3661"
+    }
+  },
+  "5": {
+    "archivo": "05-advanced-harness/Harness_Engineering_Volumen_05_Laboratorio.zip",
+    "huellas": {
+      "advanced_lab.py": "77e2c8df70615f292da87811fdd946251aae0ce36f69140e7c13b5109fa85d27",
+      "test_advanced_lab.py": "c03e8cb5b43a723b2d78a47b46777fc4cfe16e642564a1104d51e10bff098741"
+    }
+  },
+  "6": {
+    "archivo": "06-herramientas-y-frameworks/Harness_Engineering_Volumen_06_Laboratorio.zip",
+    "huellas": {
+      "selection_lab.py": "05820726a336a16ca198b4fe4a08e3da6c4d7bbe3728166586f2d89da9b61003",
+      "test_selection_lab.py": "3a6b7ea721168fbb8e26300501a31a45d395662dcce0f2a6adfc143a982cd553"
+    }
+  },
+  "7": {
+    "archivo": "07-ai-software-factory/Harness_Engineering_Volumen_07_Laboratorio.zip",
+    "huellas": {
+      "factory.py": "3591582159519adddbc81b1c35d0ca17d4ea8589da17a467e008c773620db881",
+      "test_factory.py": "2ac1ad728a0d035df0ef506d909391994df3f15bb512675c15dd15f13a473d08"
+    }
+  }
+}
